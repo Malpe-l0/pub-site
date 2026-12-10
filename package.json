@@ -14,7 +14,8 @@
     "backup": "node --env-file-if-exists=.env.local scripts/backup.ts",
     "backup:restore": "node --env-file-if-exists=.env.local scripts/backup.ts restore",
     "maintenance": "node --env-file-if-exists=.env.local scripts/maintenance.ts",
-    "test:integration": "node tests/http.integration.ts"
+    "test:integration": "node tests/http.integration.ts",
+    "demo:dabaffo": "node scripts/demo-dabaffo.ts"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.0",
