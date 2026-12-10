@@ -1,39 +1,68 @@
 'use client'
 
-import { useId, useState } from 'react'
-import type { CategoriaConVoci, VoceMenu } from '@/lib/tipi'
+import { useState } from 'react'
+import type { CategoriaConVoci } from '@/lib/tipi'
+import { prezzoVoce } from '@/lib/prezzi'
 
-function Riga({ v, euro }: { v: VoceMenu; euro: Intl.NumberFormat }) {
-  return (
-    <li className="pub-menu-item">
-      <div className="pub-menu-item-top"><h4>{v.nome}</h4><span aria-hidden className="pub-menu-dots" /><span className="pub-price">{euro.format(v.prezzoCentesimi / 100)}</span></div>
-      {v.descrizione && <p>{v.descrizione}</p>}
-    </li>
-  )
+type Filtro = { nome: string; bevanda: boolean; categorie: CategoriaConVoci[] }
+
+/** Categorie con lo stesso "filtro" del pannello stanno sotto un solo pulsante, nell'ordine del menu. */
+export function filtriMenu(categorie: CategoriaConVoci[]): Filtro[] {
+  const filtri: Filtro[] = []
+  for (const c of categorie) {
+    const nome = c.gruppo || c.nome
+    const esistente = filtri.find((f) => f.nome === nome && f.bevanda === c.bevanda)
+    if (esistente) esistente.categorie.push(c)
+    else filtri.push({ nome, bevanda: c.bevanda, categorie: [c] })
+  }
+  return filtri
 }
 
-export function CartaMenu({ categorie, locale, vediTutto, hrefMenu }: {
+/**
+ * Menu del design: filtri dei cibi a sinistra e delle bevande a destra (casella
+ * "È una categoria di bevande" nel pannello), poi le categorie del filtro scelto.
+ */
+export function CartaMenu({ categorie, etichette }: {
   categorie: CategoriaConVoci[]
-  locale: string
-  vediTutto: string
-  hrefMenu: string
+  etichette: { cibo: string; bevande: string }
 }) {
-  const [attiva, setAttiva] = useState(categorie[0]?.id)
-  const id = useId()
-  const corrente = categorie.find((c) => c.id === attiva) ?? categorie[0]
+  const filtri = filtriMenu(categorie)
+  const [attivo, setAttivo] = useState(0)
+  const corrente = filtri[attivo] ?? filtri[0]
   if (!corrente) return null
-  const euro = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' })
+  const pulsante = (f: Filtro) => {
+    const i = filtri.indexOf(f)
+    return (
+      <button key={`${f.nome}-${i}`} type="button" aria-pressed={f === corrente} aria-controls="db-menu-voci"
+        className={`db-btn db-btn-sm ${f === corrente ? 'db-btn-green' : 'db-btn-outline'}`} onClick={() => setAttivo(i)}>
+        {f.nome}
+      </button>
+    )
+  }
 
-  return (
-    <div className="pub-menu-preview">
-      <div className="pub-categories" role="group" aria-label={locale.startsWith('it') ? 'Categorie del menu' : 'Menu categories'}>
-        {categorie.map((c) => <button key={c.id} type="button" aria-pressed={c.id === corrente.id} aria-controls={`${id}-content`} onClick={() => setAttiva(c.id)}>{c.nome}</button>)}
-      </div>
-      <section id={`${id}-content`} aria-labelledby={`${id}-title`}>
-        <h3 id={`${id}-title`} className="pub-menu-category-title">{corrente.nome}</h3>
-        <ul className="pub-menu-rows">{corrente.voci.map((v) => <Riga key={v.id} v={v} euro={euro} />)}</ul>
-      </section>
-      <div className="pub-menu-more"><a href={hrefMenu} className="pub-button pub-button-outline">{vediTutto}<span aria-hidden>→</span></a></div>
+  return <>
+    <div className="db-filtri">
+      <div role="group" aria-label={etichette.cibo} className="db-filtri-gruppo">{filtri.filter((f) => !f.bevanda).map(pulsante)}</div>
+      <div role="group" aria-label={etichette.bevande} className="db-filtri-gruppo">{filtri.filter((f) => f.bevanda).map(pulsante)}</div>
     </div>
-  )
+    <div id="db-menu-voci" className="db-menu-gruppi" aria-live="polite">
+      {corrente.categorie.map((c) => (
+        <section key={c.id} className="db-menu-gruppo" aria-labelledby={`db-cat-${c.id}`}>
+          <h3 id={`db-cat-${c.id}`}>{c.nome}</h3>
+          {c.nota && <p className="db-menu-nota">{c.nota}</p>}
+          <ul className="db-menu-voci">
+            {c.voci.map((v) => (
+              <li key={v.id} className="db-voce">
+                <div className="db-voce-riga">
+                  <h4 className="db-voce-nome">{v.nome}</h4>
+                  <span className="db-voce-prezzo">{prezzoVoce(v)}</span>
+                </div>
+                {v.descrizione && <p className="db-voce-desc">{v.descrizione}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </>
 }

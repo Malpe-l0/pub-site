@@ -1,14 +1,21 @@
 import type { Metadata } from 'next'
+import { Fragment } from 'react'
 import Image from 'next/image'
-import { Clock, MapPin, Phone } from 'lucide-react'
-import { getImpostazioni, getMenuPubblico, getGalleriaPubblica, getEventiFuturi, getServiziAttivi } from '@/lib/dati'
+import { getEventiFuturi, getGalleriaPubblica, getImpostazioni, getMenuPubblico } from '@/lib/dati'
 import { dizionario, percorso, type Lang } from '@/lib/dizionario'
-import { MuroBirre } from '@/components/sito/MuroBirre'
-import { CartaMenu } from '@/components/sito/CartaMenu'
-import { fotoDelLocale } from '@/components/sito/foto'
 import { testoBrand } from '@/lib/branding'
+import { quandoEvento } from '@/lib/dataora'
+import { prezzoVoce } from '@/lib/prezzi'
+import { mappeHref, righeIndirizzo, telefonoHref } from '@/lib/contatti'
+import { Barra, type VoceBarra } from '@/components/sito/Barra'
+import { CartaMenu } from '@/components/sito/CartaMenu'
+import { Piede } from '@/components/sito/Piede'
+import { fotoDelLocale } from '@/components/sito/foto'
 
 export const metadata: Metadata = { alternates: { languages: { it: '/', en: '/en' } } }
+
+const LOGO_PREDEFINITO = '/dabaffo/baffi.svg'
+const INSTAGRAM_PREDEFINITO = 'https://www.instagram.com/dabaffo_britishpub/'
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const lang = (await params).lang as Lang
@@ -16,47 +23,217 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const imp = getImpostazioni()
   const brand = imp.branding
   const copia = (key: string, fallback: string) => testoBrand(brand, lang, key, fallback)
-  const nome = imp.nomePub || 'Il nostro pub'
-  const categorie = getMenuPubblico().filter((c) => c.voci.length > 0)
-  const foto = fotoDelLocale(getGalleriaPubblica().foto, brand.legacy, lang).slice(0, 3)
+  const nome = imp.nomePub || 'da Baffo'
+  const logo = brand.logo || LOGO_PREDEFINITO
+  const instagram = imp.instagram || INSTAGRAM_PREDEFINITO
+
+  const menu = getMenuPubblico().filter((c) => c.voci.length > 0)
+  const riquadro = brand.riquadroCategoria ? menu.find((c) => c.id === brand.riquadroCategoria) : undefined
+  const carta = menu.filter((c) => c !== riquadro)
   const eventi = brand.sezioni.eventi ? getEventiFuturi() : []
-  const servizi = brand.sezioni.servizi ? getServiziAttivi() : []
-  const racconto = copia('home.raccontoDefault', (lang === 'it' && imp.descrizione) || (brand.legacy && lang === 'en' ? 'Draught beer, late-night food and thirty years of good company, brick and dark wood.' : t.home.raccontoDefault))
-  const contatto = imp.telefono ? { href: `tel:${imp.telefono.replace(/\s/g, '')}`, testo: t.menu.chiama } : imp.instagram ? { href: imp.instagram, testo: t.menu.chiedi } : null
-  const fatti = [
-    ...(imp.orari.length ? [{ icona: Clock, nome: t.footer.orari, righe: imp.orari.map((f) => [f.giorni, f.orario].filter(Boolean).join(' · ')), href: '' }] : []),
-    ...(imp.indirizzo ? [{ icona: MapPin, nome: t.dove.indirizzo, righe: [imp.indirizzo], href: percorso(lang, '/dove') }] : []),
-    ...(imp.telefono ? [{ icona: Phone, nome: t.dove.telefono, righe: [imp.telefono], href: `tel:${imp.telefono.replace(/\s/g, '')}` }] : []),
+  const foto = fotoDelLocale(getGalleriaPubblica().foto, brand.legacy, lang).slice(0, 6)
+  const mostra = {
+    birre: brand.sezioni.birre && brand.birre.length > 0,
+    menu: brand.sezioni.menu,
+    galleria: brand.sezioni.galleria && foto.length > 0,
+    eventi: brand.sezioni.eventi,
+  }
+
+  const voci: VoceBarra[] = [
+    ...(mostra.birre ? [{ testo: t.nav.voci[0], href: '#birre' }] : []),
+    ...(mostra.menu ? [{ testo: t.nav.voci[1], href: '#menu' }] : []),
+    ...(mostra.galleria ? [{ testo: t.nav.voci[2], href: '#galleria' }] : []),
+    { testo: t.nav.voci[3], href: '#dove' },
+    ...(mostra.eventi ? [{ testo: t.nav.eventi, href: '#eventi', eventi: true }] : []),
   ]
+  const primo = eventi[0]
 
   return <>
-    <section className={`pub-hero${brand.hero ? '' : ' pub-hero-no-photo'}`} aria-labelledby="pub-title">
-      {brand.hero && <Image className="pub-hero-photo" src={brand.hero} alt={brand.heroAlt || t.home.altSala} fill sizes="100vw" preload />}
-      <div className="pub-hero-shade" />
-      <div className="pub-hero-frame" aria-hidden />
-      <div className="pub-hero-content">
-        <p className="pub-kicker">{copia('home.kicker', t.home.kicker)}</p>
-        <h1 id="pub-title">{nome}</h1>
-        <div className="pub-ornament" aria-hidden><span />✦<span /></div>
-        <p className="pub-hero-description">{racconto}</p>
-        <div className="pub-actions"><a href={brand.sezioni.menu ? '#menu' : percorso(lang, '/menu')} className="pub-button">{t.home.vediMenu}</a><a href={percorso(lang, '/dove')} className="pub-button pub-button-outline">{t.nav.dove}</a></div>
-      </div>
-    </section>
+    <Barra voci={voci} t={t.nav} lang={lang} logo={logo} nome={nome} telefono={imp.telefono} home="#top" />
+    <main id="contenuto" className="db-main" tabIndex={-1}>
+      <section id="top" className="db-apertura">
+        <h1 className="db-vh">{t.apertura.titolo}</h1>
+        <div className="db-meta">
+          {brand.hero && <Image className="db-meta-foto" src={brand.hero} alt={brand.heroAlt || t.apertura.altMenu} fill sizes="(max-width: 859px) 100vw, 50vw" preload />}
+          <div className="db-meta-velo" />
+          <div className="db-meta-testo">
+            <h2>{t.apertura.menu}</h2>
+            <p>{t.apertura.menuFrase}</p>
+            <a href="#menu" className="db-btn">{t.apertura.vediMenu}</a>
+          </div>
+        </div>
+        <div className="db-meta">
+          {brand.fotoEventi && <Image className="db-meta-foto" src={brand.fotoEventi} alt={t.apertura.altEventi} fill sizes="(max-width: 859px) 100vw, 50vw" preload />}
+          <div className="db-meta-velo" />
+          <div className="db-meta-testo">
+            <h2>{t.apertura.eventi}</h2>
+            {primo && mostra.eventi
+              ? <><p>{primo.titolo}</p><a href="#eventi" className="db-btn">{t.apertura.scopriEvento}</a></>
+              : <><p>{t.apertura.nessunEvento}</p><a href={instagram} className="db-btn" rel="noopener noreferrer">Instagram ↗</a></>}
+          </div>
+        </div>
+      </section>
 
-    {fatti.length > 0 && <div className="pub-service-strip"><div className="pub-container pub-service-grid">{fatti.map((f) => <div key={f.nome} className="pub-service-item"><f.icona size={19} strokeWidth={1.5} aria-hidden /><div><p className="pub-service-label">{f.nome}</p>{f.righe.map((r) => f.href ? <a key={r} href={f.href}>{r}</a> : <p key={r}>{r}</p>)}</div></div>)}</div></div>}
+      {imp.orari.length > 0 && (
+        <section id="orari" className="db-orari" aria-labelledby="orari-titolo">
+          <div className="db-orari-box">
+            <h2 id="orari-titolo" className="db-kicker">{t.orari.titolo}</h2>
+            <p className="db-orari-sotto">{t.orari.pub}</p>
+            <div className="db-orari-righe">
+              {imp.orari.map((o, i) => <Fragment key={i}><span>{o.giorni}</span><span>{o.orario}</span></Fragment>)}
+            </div>
+          </div>
+        </section>
+      )}
 
-    {brand.legacy && <section className="pub-story pub-container">
-      <div><h2>{t.home.titoloStoria}</h2><p>{t.home.raccontoDefault}</p><a href={percorso(lang, '/galleria')} className="pub-text-link">{t.galleria.titolo}<span aria-hidden>→</span></a></div>
-      <figure><Image src="/taproom/foto-spine.jpg" alt={t.home.altPinta} width={960} height={660} sizes="(max-width: 600px) 90vw, 45vw" loading="lazy" /><figcaption>{lang === 'it' ? 'Una buona pinta. Il posto giusto.' : 'A good pint. The right place.'}</figcaption></figure>
-    </section>}
+      <section id="storia" className="db-storia" data-nav-zone="light" aria-labelledby="storia-titolo">
+        <h2 id="storia-titolo" className="db-kicker">{copia('home.kicker', t.storia.kicker)}</h2>
+        <p>{copia('home.raccontoDefault', t.storia.testo)}</p>
+        {brand.fotoStoria && (
+          <div className="db-storia-foto">
+            <Image src={brand.fotoStoria} alt={t.storia.altFoto} width={920} height={1636} sizes="(max-width: 520px) 100vw, 460px"
+              style={brand.fotoStoria === '/taproom/dabaffo-guinness.jpg' ? { objectPosition: '75% center' } : undefined} />
+          </div>
+        )}
+      </section>
 
-    {brand.sezioni.birre && brand.birre.length > 0 && <section id="birre" className="pub-paper pub-section"><div className="pub-container"><div className="pub-section-heading"><h2>{copia('home.nostreBirre', t.home.nostreBirre)}</h2><p>{copia('home.birreBlurb', t.home.birreBlurb)}</p></div><MuroBirre birre={brand.birre} /></div></section>}
+      {mostra.birre && (
+        <section id="birre" className="db-birre" data-nav-zone="light">
+          <div className="db-birre-box">
+            <header className="db-heading">
+              <h2>{copia('home.nostreBirre', t.birre.titolo)}</h2>
+              <p>{copia('home.birreBlurb', t.birre.lede)}</p>
+            </header>
+            <div className="db-spine">
+              <div className="db-spine-testa" aria-hidden="true">
+                <span /><span>{t.birre.vol}</span><span>{t.birre.piccola}</span><span>{t.birre.media}</span>
+              </div>
+              <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
+                {brand.birre.map((b, i) => (
+                  <li key={`${b.nome}-${i}`} className="db-spina">
+                    <div className="db-spina-info">
+                      <div className="db-spina-logo">
+                        {b.logo
+                          // eslint-disable-next-line @next/next/no-img-element -- loghi piccoli, PNG o SVG del pannello
+                          ? <img src={b.logo} alt="" loading="lazy" />
+                          : <svg viewBox="0 0 40 56" aria-hidden="true"><path d="M6 4h28l-4 48H10z" fill="#c9a44a" /><path d="M6 4h28l-.9 10H6.9z" fill="#fbf7ee" /><path d="M6 4h28l-4 48H10z" fill="none" stroke="#34533b" strokeWidth="1.5" strokeLinejoin="round" /></svg>}
+                      </div>
+                      <div className="db-spina-testi">
+                        <h3 className="db-spina-nome">{b.nome}</h3>
+                        {(b.descrizione || b.stile) && <p className="db-spina-desc">{b.descrizione || b.stile}</p>}
+                      </div>
+                    </div>
+                    <span className="db-spina-num db-spina-vol"><span className="db-vh">{t.birre.vol} </span>{b.gradazione}</span>
+                    <span className="db-spina-num db-spina-prezzo"><span className="db-vh">{t.birre.piccola} </span>{b.piccola}</span>
+                    <span className="db-spina-num db-spina-prezzo"><span className="db-vh">{t.birre.media} </span>{b.media}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="db-spine-nota">{copia('home.birreNota', t.birre.nota)}</p>
+            </div>
+            {riquadro && (
+              <div className="db-riquadro" data-nav-zone="dark">
+                <div>
+                  <h3>{riquadro.nome}</h3>
+                  <p>{copia('home.riquadroTesto', t.birre.riquadro)}</p>
+                </div>
+                <div className="db-riquadro-righe">
+                  {riquadro.voci.map((v) => (
+                    <div key={v.id} className="db-riquadro-riga">
+                      <span>{v.nome}{v.descrizione && <> <small>{v.descrizione}</small></>}</span>
+                      <span>{prezzoVoce(v)}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
-    {brand.sezioni.menu && <section id="menu" className="pub-section pub-menu-section"><div className="pub-container"><div className="pub-section-heading"><p className="pub-kicker">{t.home.laCarta}</p><h2>{copia('home.ilMenu', t.home.ilMenu)}</h2><p>{copia('home.menuBlurb', t.home.menuBlurb)}</p></div>{categorie.length > 0 ? <CartaMenu categorie={categorie} locale={t.locale} vediTutto={t.menu.vediTutto} hrefMenu={percorso(lang, '/menu')} /> : <div className="pub-empty"><p>{t.menu.inAggiornamento}</p>{contatto && <a href={contatto.href} className="pub-button">{contatto.testo}</a>}</div>}</div></section>}
+      {mostra.menu && (
+        <section id="menu" className="db-menu" data-nav-zone="light">
+          <div className="db-menu-box">
+            <header className="db-heading">
+              <h2>{copia('home.ilMenu', t.menu.titolo)}</h2>
+              <p>{copia('home.menuBlurb', t.menu.lede)}</p>
+            </header>
+            {carta.length > 0
+              ? <CartaMenu categorie={carta} etichette={{ cibo: t.menu.cibo, bevande: t.menu.bevande }} />
+              : <p className="db-voce-desc">{t.menu.inAggiornamento}</p>}
+            <p className="db-allergeni">{t.menu.allergeni}</p>
+          </div>
+        </section>
+      )}
 
-    {brand.sezioni.galleria && foto.length > 0 && <section className="pub-paper pub-section"><div className="pub-container"><div className="pub-gallery-heading"><div><h2>{copia('home.laSala', t.home.laSala)}</h2><p>{lang === 'it' ? 'Legno scuro, luci calde e un tavolo per te.' : 'Dark wood, warm lights and a table for you.'}</p></div><a href={percorso(lang, '/galleria')} className="pub-text-link">{t.home.tuttaGalleria}<span aria-hidden>→</span></a></div><div className="pub-gallery-preview">{foto.map((f) => <Image key={f.src} src={f.src} alt={f.didascalia || t.home.altFoto(nome)} width={960} height={720} sizes="(max-width: 600px) 90vw, (max-width: 859px) 45vw, 33vw" loading="lazy" />)}</div></div></section>}
+      {mostra.galleria && (
+        <section id="galleria" className="db-galleria" aria-labelledby="galleria-titolo">
+          <h2 id="galleria-titolo" className="db-kicker">{copia('home.laSala', t.galleria.titolo)}</h2>
+          <p>{t.galleria.lede}</p>
+          <ul className="db-galleria-griglia">
+            {foto.map((f, i) => (
+              <li key={`${f.src}-${i}`}>
+                <Image src={f.src} alt={f.didascalia || t.galleria.altFoto} fill sizes="(max-width: 859px) 50vw, 330px" />
+              </li>
+            ))}
+          </ul>
+          <div className="db-galleria-link">
+            <a href={percorso(lang, '/galleria')} className="db-sottolinea">{t.galleria.tutta} →</a>
+            <a href={instagram} className="db-sottolinea" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r=".6" fill="currentColor" /></svg>
+              <span>Instagram</span>
+            </a>
+          </div>
+        </section>
+      )}
 
-    {eventi.length > 0 && <section className="pub-section pub-container"><div className="pub-section-heading"><h2>{lang === 'it' ? 'Al pub' : 'At the pub'}</h2></div><ul className="pub-events">{eventi.map((e) => <li key={e.id}>{e.immagine && <Image src={`/uploads/${e.immagine}`} alt="" width={640} height={480} sizes="(max-width: 600px) 90vw, 240px" loading="lazy" />}<div><p className="pub-event-date">{e.dataOra.replace('T', ' · ')}</p><h3>{e.titolo}</h3><p>{e.descrizione}</p></div></li>)}</ul></section>}
-    {servizi.length > 0 && <section className="pub-section pub-container"><div className="pub-section-heading"><h2>{lang === 'it' ? 'Da noi' : 'At our pub'}</h2></div><ul className="pub-services">{servizi.map((s) => <li key={s.id}>{s.logo && <Image src={`/uploads/${s.logo}`} alt="" width={140} height={70} loading="lazy" />}<p>{s.nome}</p></li>)}</ul></section>}
+      <section id="dove" className="db-dove" data-nav-zone="light">
+        <div className="db-dove-testo">
+          <header className="db-heading">
+            <h2>{t.dove.titolo}</h2>
+            <p>{copia('dove.presentazione', t.dove.lede)}</p>
+          </header>
+          <dl className="db-dove-dati">
+            {imp.indirizzo && <div><dt>{t.dove.indirizzo}</dt><dd>{righeIndirizzo(imp.indirizzo).join('\n')}</dd></div>}
+            {imp.telefono && <div><dt>{t.dove.telefono}</dt><dd><a href={telefonoHref(imp.telefono)}>{imp.telefono}</a></dd></div>}
+          </dl>
+          <div className="db-dove-azioni">
+            {imp.indirizzo && <a href={mappeHref(imp.indirizzo)} className="db-btn db-btn-green" rel="noopener noreferrer">{t.dove.apriMaps} ↗</a>}
+            {imp.telefono && <a href={telefonoHref(imp.telefono)} className="db-btn db-btn-outline">{t.nav.chiama}</a>}
+          </div>
+        </div>
+        {/* Spazio della mappa: per ora resta vuoto. */}
+        <div className="db-mappa" aria-hidden="true" />
+      </section>
+
+      {mostra.eventi && (
+        <section id="eventi" className="db-eventi" data-nav-zone="light" aria-labelledby="eventi-titolo">
+          <h2 id="eventi-titolo" className="db-kicker">{t.eventi.titolo}</h2>
+          {eventi.length > 0
+            ? (
+              <ul className="db-eventi-griglia">
+                {eventi.map((e) => (
+                  <li key={e.id}>
+                    <article className="db-evento">
+                      <div className="db-evento-foto">
+                        {e.immagine
+                          ? <Image className="db-evento-locandina" src={`/uploads/${e.immagine}`} alt={t.eventi.locandina + e.titolo} fill sizes="(max-width: 420px) 100vw, 360px" />
+                          // eslint-disable-next-line @next/next/no-img-element -- logo colorato con un filtro
+                          : <img className="db-evento-baffi" src={logo} alt="" />}
+                      </div>
+                      <p className="db-evento-quando">{quandoEvento(e.prossima, e.settimanale, e.oraFine, lang)}</p>
+                      <h3>{e.titolo}</h3>
+                      {e.descrizione && <p>{e.descrizione}</p>}
+                    </article>
+                  </li>
+                ))}
+              </ul>
+            )
+            : <p className="db-eventi-vuoto">{t.eventi.nessuno}</p>}
+          <a href={instagram} className="db-eventi-link" rel="noopener noreferrer">{t.eventi.tutti} ↗</a>
+        </section>
+      )}
+    </main>
+    <Piede t={t} nome={nome} indirizzo={imp.indirizzo} telefono={imp.telefono} instagram={instagram} voci={voci.filter((v) => !v.eventi)} logo={logo} />
   </>
 }

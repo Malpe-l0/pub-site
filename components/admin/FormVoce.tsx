@@ -45,6 +45,18 @@ export function FormVoce({
       </p>
       <p>
         <label>
+          Secondo prezzo (€, facoltativo: es. bottiglia, o bibita grande)
+          <input
+            type="number"
+            name="prezzo2"
+            step="0.01"
+            min="0"
+            defaultValue={voce?.prezzo2Centesimi != null ? (voce.prezzo2Centesimi / 100).toFixed(2) : ''}
+          />
+        </label>
+      </p>
+      <p>
+        <label>
           Categoria
           <select
             name="categoriaId"

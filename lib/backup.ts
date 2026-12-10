@@ -18,7 +18,7 @@ export function mediaReferenziati(db: Database.Database): Set<string> {
   const columns = db.pragma('table_info(impostazioni)') as {name:string}[]
   const row = columns.some(c=>c.name==='branding_json') ? db.prepare('SELECT branding_json FROM impostazioni WHERE id=1').get() as {branding_json:string}|undefined : undefined
   const brand = row ? JSON.parse(row.branding_json) : {}
-  for (const src of [brand.logo,brand.hero,...(brand.birre || []).map((b: { logo: string })=>b.logo)]) {
+  for (const src of [brand.logo,brand.hero,brand.fotoEventi,brand.fotoStoria,...(brand.birre || []).map((b: { logo: string })=>b.logo)]) {
     if (typeof src === 'string' && src.startsWith('/uploads/') && nomeFileSicuro(src.slice(9))) names.add(src.slice(9))
   }
   return names

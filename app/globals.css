@@ -30,10 +30,6 @@
   --font-sans: var(--font-geist-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, 'SF Mono', monospace;
 
-  /* Variabili tipografiche storiche, conservate per i componenti esistenti. */
-  --font-titoli: var(--font-oswald);
-  --font-testo: var(--font-mulish);
-
   /* Colori storici e accento verde della gestione. */
   --color-verde: #1f3d2b;
   --color-ottone: #8a6d1f;
@@ -65,40 +61,10 @@ html {
 body {
   background: var(--color-crema);
   color: var(--color-inchiostro);
-  font-family: var(--font-testo), system-ui, sans-serif;
-}
-
-/* Il sito pubblico usa il sistema bianco/zinc/Geist. Il pannello ha le sue
-   superfici nel foglio di stile dedicato, sotto .admin-body e .admin. */
-body:has(.sito-taproom) {
-  background: var(--color-background);
-  color: var(--color-foreground);
   font-family: var(--font-sans);
 }
 
-/* Focus da tastiera: anello zinc, come da sistema shadcn. */
-.sito-taproom :focus-visible {
-  outline: 2px solid var(--color-ring);
-  outline-offset: 2px;
-}
-
-/* Pop-up avvisi: <dialog> nativo, vestito da card shadcn. */
-dialog {
-  margin: auto;
-  max-width: 28rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
-  background: var(--color-background);
-  color: var(--color-foreground);
-  padding: 1.5rem;
-  box-shadow:
-    0 10px 15px -3px rgb(0 0 0 / 0.1),
-    0 4px 6px -4px rgb(0 0 0 / 0.1);
-}
-
-dialog::backdrop {
-  background: rgb(0 0 0 / 0.5);
-}
+/* Il sito pubblico ha i suoi stili in app/[lang]/(sito)/sito.css, sotto .db-sito. */
 
 /* Bollicine del gioco della spillata: salgono e svaniscono nella birra. */
 @keyframes bolla-sale {

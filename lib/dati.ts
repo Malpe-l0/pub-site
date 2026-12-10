@@ -1,6 +1,6 @@
 import { leggiBranding } from './branding'
 import { db } from './db'
-import { adessoInItalia } from './dataora'
+import { adessoInItalia, prossimaSerata } from './dataora'
 import type {
   Impostazioni,
   Popup,
@@ -8,6 +8,7 @@ import type {
   CategoriaConVoci,
   VoceMenu,
   Evento,
+  EventoInProgramma,
   Servizio,
   FotoGalleria,
   FotoVetrina,
@@ -65,9 +66,10 @@ export function getPopup(): Popup {
 }
 
 export function getCategorie(): Categoria[] {
-  return db
-    .prepare('SELECT id, nome, ordine FROM categorie ORDER BY ordine, nome')
-    .all() as Categoria[]
+  const righe = db
+    .prepare('SELECT id, nome, ordine, bevanda, gruppo, nota FROM categorie ORDER BY ordine, nome')
+    .all() as (Omit<Categoria, 'bevanda'> & { bevanda: number })[]
+  return righe.map((r) => ({ ...r, bevanda: r.bevanda === 1 }))
 }
 
 type RigaVoce = {
@@ -75,6 +77,7 @@ type RigaVoce = {
   nome: string
   descrizione: string
   prezzo_centesimi: number
+  prezzo2_centesimi: number | null
   categoria_id: number
   disponibile: number
   ordine: number
@@ -87,6 +90,7 @@ function vociDaRighe(righe: RigaVoce[]): VoceMenu[] {
     nome: r.nome,
     descrizione: r.descrizione,
     prezzoCentesimi: r.prezzo_centesimi,
+    prezzo2Centesimi: r.prezzo2_centesimi ?? null,
     categoriaId: r.categoria_id,
     disponibile: r.disponibile === 1,
     ordine: r.ordine,
@@ -131,6 +135,8 @@ type RigaEvento = {
   data_ora: string
   descrizione: string
   immagine: string | null
+  settimanale: number
+  ora_fine: string
 }
 
 function eventiDaRighe(righe: RigaEvento[]): Evento[] {
@@ -140,16 +146,21 @@ function eventiDaRighe(righe: RigaEvento[]): Evento[] {
     dataOra: r.data_ora,
     descrizione: r.descrizione,
     immagine: r.immagine,
+    settimanale: r.settimanale === 1,
+    oraFine: r.ora_fine,
   }))
 }
 
-/** Eventi futuri: quelli passati spariscono da soli dal sito. */
-export function getEventiFuturi(): Evento[] {
-  return eventiDaRighe(
-    db
-      .prepare('SELECT * FROM eventi WHERE data_ora >= ? ORDER BY data_ora')
-      .all(adessoInItalia()) as RigaEvento[]
-  )
+/**
+ * Eventi in programma, ordinati per prossima serata: quelli passati spariscono
+ * da soli dal sito, quelli settimanali restano e mostrano la serata successiva.
+ */
+export function getEventiFuturi(): EventoInProgramma[] {
+  const adesso = adessoInItalia()
+  return eventiDaRighe(db.prepare('SELECT * FROM eventi ORDER BY data_ora').all() as RigaEvento[])
+    .map((e) => ({ ...e, prossima: prossimaSerata(e.dataOra, e.settimanale, e.oraFine, adesso) }))
+    .filter((e): e is EventoInProgramma => e.prossima !== null)
+    .sort((a, b) => a.prossima.localeCompare(b.prossima))
 }
 
 /** Tutti gli eventi, per il pannello admin. */

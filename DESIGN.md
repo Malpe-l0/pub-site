@@ -1,93 +1,63 @@
 ---
-name: Chelsea House
-description: Pub inglese classico — verde bottiglia, insegna serif, ottone e carta del menu.
+name: da Baffo · Birreria Chelsea House
+description: British pub a Imola dal 1993 — design system "The Devonshire": verde bottiglia, crema, ottone, Libre Caslon e Josefin Sans.
 colors:
-  verde: "#143b2d"
-  verde-profondo: "#0c281f"
-  crema: "#f4eddb"
-  ottone: "#d4b16b"
-  testo-secondario: "#d4cebb"
-  filetto: "#8c794b"
-  inchiostro-carta: "#143b2d"
-  testo-secondario-carta: "#586052"
-  ottone-carta: "#76551f"
-  filetto-carta: "#b8a77d"
+  green-900: "#1f3324"
+  green-800: "#2a4430"
+  green-700: "#34533b"
+  cream-50: "#fbf7ee"
+  cream-100: "#f4ecdb"
+  cream-200: "#e8dcc2"
+  ink: "#1b1a17"
+  stout: "#14110d"
+  brass: "#b08d4a"
+  claret: "#6e2230"
 typography:
   display:
-    fontFamily: "Cinzel, Georgia, serif"
-    fontSize: "clamp(3rem, 7vw, 6rem)"
-    fontWeight: 500
-    lineHeight: 1.06
+    fontFamily: "Libre Caslon Display, Georgia, serif"
+    fontSize: "clamp(40px, 5vw, 64px)"
+    fontWeight: 400
+    lineHeight: 1.05
   body:
-    fontFamily: "EB Garamond, Georgia, serif"
-    fontSize: "20px"
-    lineHeight: 1.65
+    fontFamily: "Libre Caslon Text, Georgia, serif"
+    fontSize: "17px"
+    lineHeight: 1.6
+  caps:
+    fontFamily: "Josefin Sans, sans-serif"
+    fontSize: "13px"
+    fontWeight: 600
+    letterSpacing: "0.18em"
 rounded:
   none: "0"
 ---
 
-# Chelsea House — pub inglese classico
+# da Baffo — sito pubblico
 
-La facciata digitale riprende un'insegna dipinta, i filetti d'ottone e la carta
-stampata di un public house. La prima schermata mostra il locale: foto reale,
-nome, presentazione e azioni per consultare il menu o raggiungere il pub.
+Il sito riproduce il design approvato nel canvas "da Baffo - Sito" e "da Baffo -
+Galleria" (Claude Design, design system The Devonshire). Stili in
+`app/[lang]/(sito)/sito.css`, tutti sotto `.db-sito`; il pannello admin non li usa.
 
-## Identità e superfici
+## Pagine
 
-- Verde bottiglia `#143b2d` per il sito, verde profondo `#0c281f` per nav e footer.
-- Testo crema `#f4eddb`, secondario `#d4cebb`, ottone `#d4b16b` per accenti e prezzi.
-- Sezioni birre, galleria, menu completo e contatti su carta crema con la texture
-  raster esistente. Su carta: inchiostro verde, testo secondario `#586052`,
-  ottone scuro `#76551f` e filetti `#b8a77d`.
-- Nessun arrotondamento, ombra decorativa o superficie in vetro.
-- L'hero ha un doppio filetto sottile: richiama la cornice di un'insegna.
+- **Home**, in quest'ordine: apertura divisa Menu / Eventi, orari, racconto con
+  foto, birre alla spina con il riquadro (Beer Board), menu con filtri, anteprima
+  della galleria, dove siamo (lo spazio della mappa per ora è vuoto), eventi, piede.
+- **Galleria**: barra chiara, foto in colonne (3/2/1) con vista ingrandita.
+- `/menu` e `/dove` portano alle sezioni della home.
 
-## Tipografia
+## Dal pannello
 
-Cinzel per insegna e titoli; EB Garamond per testo, navigazione, menu e prezzi.
-I font restano quelli già self-hostati con `next/font`. Corpo 20px, descrizioni
-menu 18px, prezzi 21–22px con cifre tabulari. I titoli non superano 96px.
-Le impostazioni di carattere e accento continuano a valere per clienti non legacy.
+- Aspetto › Foto: logo, foto principale (metà Menu), foto Eventi, foto del racconto.
+- Aspetto › Birre: nome, descrizione, gradazione, prezzo piccola e media, logo.
+- Aspetto › "Riquadro sotto le birre": la categoria del menu mostrata nel riquadro verde.
+- Menu › categoria: "È una categoria di bevande" (filtri a destra), "Filtro sul
+  sito" (categorie con lo stesso filtro si vedono insieme), nota sotto il titolo.
+- Menu › voce: secondo prezzo facoltativo ("€ 5,00 — 25,00").
+- Eventi: ora di fine e "Si ripete ogni settimana".
 
-## Composizione e comportamento
+## Barra
 
-- Nav verde fissa durante lo scorrimento, 90px desktop e 78px su mobile.
-  Sotto 860px usa un menu espandibile, chiudibile con Escape.
-- Hero fotografico a tutta larghezza, overlay per la leggibilità, testo
-  centrato, due azioni. Gli orari, l'indirizzo e il telefono seguono subito.
-- Racconto del Chelsea House con foto della pinta e breve testo sul locale.
-- Selezione birre: sei marchi su carta; tre colonne su tablet, due su telefono.
-- Menu in home: tutti i filtri sono disponibili a ogni larghezza. Pulsanti
-  nativi con `aria-pressed`, senza semantica tab incompleta. Righe su due
-  colonne desktop e una su mobile; collegamento al menu completo sempre visibile.
-- Menu completo su carta incorniciata, indice iniziale per raggiungere le
-  categorie senza scorrere tutte le birre prima di trovare il cibo.
-- Galleria fotografica con composizione ampia e immagini squadrate.
-  I segnaposto `demo-foto-*` del seed legacy vengono sostituiti in presentazione
-  dalle foto reali del bundle. Le foto caricate dal gestore mantengono precedenza.
-- Pagina contatti con informazioni leggibili, indicazioni e foto del locale.
-- Footer con insegna, slogan, orari, contatti e collegamenti.
-- Sezioni eventi/servizi continuano a rispettare le opzioni del pannello.
-
-## Accessibilità e isolamento
-
-Contrasti verificati: ottone/verde 6.08:1; testo secondario/verde 7.88:1;
-testo secondario/carta 5.60:1; ottone scuro/carta 5.82:1.
-Controlli principali da almeno 44px, focus visibile e link per saltare al
-contenuto. Un'unica entrata discreta nell'hero; animazioni e transizioni
-si disattivano con `prefers-reduced-motion`.
-
-Gli stili sono in `app/[lang]/(sito)/pub.css`, sotto `.pub-site` o classi
-`pub-*`. Il foglio globale, i componenti UI condivisi e il pannello admin
-non vengono modificati da questa direzione.
-
-## Pannello amministrativo (ottobre 2026)
-
-L'admin usa Geist, superfici bianche e neutre, testo scuro e verde come accento
-per azioni e selezione. Non segue i font decorativi delle precedenti versioni
-del sito. La navigazione laterale distingue gestione quotidiana e configurazione;
-su mobile diventa un menu espandibile. I controlli mantengono dimensioni e
-spaziature uniformi, con stati di focus, attesa, errore e successo.
-La Panoramica parte dalle attività. Galleria seleziona le immagini; Instagram
-gestisce connessione e sincronizzazione. CSS limitato al pannello in
-`app/admin/admin.css`, senza modificare il tema del sito pubblico.
+Trasparente sopra le foto; voci su una riga, logo centrato sotto che sparisce
+scorrendo. Ogni voce diventa verde sopra le zone chiare (`data-nav-zone="light"`).
+La voce Eventi compare dopo l'apertura. Sotto 860px: menu a tendina, chiudibile
+con Esc. Pulsante lingua in ottone accanto a "Chiama".
