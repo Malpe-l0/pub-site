@@ -95,7 +95,16 @@ const it = {
     tutti: 'Tutti gli eventi su Instagram',
     locandina: 'Locandina: ',
   },
-  footer: { chiamateci: 'Chiamateci', sempre: 'Tutte le sere dalle 19.30' },
+  footer: { chiamateci: 'Chiamateci', sempre: 'Tutte le sere dalle 19.30', privacy: 'Privacy', cookie: 'Cookie', preferenze: 'Preferenze cookie', piva: 'P.IVA' },
+  consenso: {
+    titolo: 'Cookie',
+    testo: 'Usiamo cookie tecnici per far funzionare il sito. Con il tuo consenso usiamo anche Google Analytics, solo per contare le visite. Chiudendo con la X rifiuti.',
+    accetta: 'Accetta',
+    rifiuta: 'Rifiuta',
+    chiudi: 'Chiudi e rifiuta',
+    policy: 'Leggi la cookie policy',
+  },
+  informative: { privacy: 'Privacy policy', cookie: 'Cookie policy', aggiornata: 'Ultimo aggiornamento:' },
   popup: { chiudi: 'Chiudi' },
 }
 
@@ -180,7 +189,16 @@ const en: typeof it = {
     tutti: 'All events on Instagram',
     locandina: 'Poster: ',
   },
-  footer: { chiamateci: 'Call us', sempre: 'Every evening from 7.30pm' },
+  footer: { chiamateci: 'Call us', sempre: 'Every evening from 7.30pm', privacy: 'Privacy', cookie: 'Cookies', preferenze: 'Cookie preferences', piva: 'VAT no.' },
+  consenso: {
+    titolo: 'Cookies',
+    testo: 'We use technical cookies to make the site work. With your consent we also use Google Analytics, only to count visits. Closing with the X means no.',
+    accetta: 'Accept',
+    rifiuta: 'Reject',
+    chiudi: 'Close and reject',
+    policy: 'Read the cookie policy',
+  },
+  informative: { privacy: 'Privacy policy', cookie: 'Cookie policy', aggiornata: 'Last updated:' },
   popup: { chiudi: 'Close' },
 }
 

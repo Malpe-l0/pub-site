@@ -82,6 +82,6 @@ test('backup prima dell’aggiornamento e ripristino di un database della versio
   await ripristinaBackup(archive,destination,key)
   const restored=new Database(path.join(destination,'pub.db'))
   assert.equal((restored.prepare('SELECT nome_pub FROM impostazioni').get() as {nome_pub:string}).nome_pub,'Locale precedente')
-  assert.equal((restored.prepare('SELECT count(*) AS n FROM schema_migrations').get() as {n:number}).n,4)
+  assert.equal((restored.prepare('SELECT count(*) AS n FROM schema_migrations').get() as {n:number}).n,5)
   restored.close()
 })

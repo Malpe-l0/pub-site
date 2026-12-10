@@ -234,6 +234,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </section>
       )}
     </main>
-    <Piede t={t} nome={nome} indirizzo={imp.indirizzo} telefono={imp.telefono} instagram={instagram} voci={voci.filter((v) => !v.eventi)} logo={logo} />
+    <Piede t={t} lang={lang} legale={imp.legale} nome={nome} indirizzo={imp.indirizzo} telefono={imp.telefono} instagram={instagram} voci={voci.filter((v) => !v.eventi)} logo={logo} />
   </>
 }

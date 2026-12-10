@@ -1,9 +1,34 @@
-import type { Dizionario } from '@/lib/dizionario'
+import { percorso, type Dizionario, type Lang } from '@/lib/dizionario'
+import type { DatiLegali } from '@/lib/legale'
 import type { VoceBarra } from './Barra'
+import { LinkPreferenze } from './Consenso'
 import { mappeHref, righeIndirizzo, telefonoHref } from '@/lib/contatti'
 
-export function Piede({ t, nome, indirizzo, telefono, instagram, voci, logo }: {
+/** Ragione sociale e P.IVA (obbligatoria in home page, art. 35 DPR 633/1972), poi Privacy, Cookie e Preferenze. */
+export function LinkLegali({ t, lang, legale, nome }: { t: Dizionario; lang: Lang; legale: DatiLegali; nome: string }) {
+  const societa = [
+    legale.ragioneSociale || nome,
+    legale.sedeLegale,
+    legale.partitaIva && `${t.footer.piva} ${legale.partitaIva}`,
+    legale.rea && `REA ${legale.rea}`,
+    legale.capitaleSociale,
+  ].filter(Boolean).join(' · ')
+  return (
+    <div className="db-legali">
+      <p>{societa}</p>
+      <p>
+        <a href={percorso(lang, '/privacy')}>{t.footer.privacy}</a>
+        <a href={percorso(lang, '/cookie')}>{t.footer.cookie}</a>
+        {legale.gaId && <LinkPreferenze testo={t.footer.preferenze} />}
+      </p>
+    </div>
+  )
+}
+
+export function Piede({ t, lang, legale, nome, indirizzo, telefono, instagram, voci, logo }: {
   t: Dizionario
+  lang: Lang
+  legale: DatiLegali
   nome: string
   indirizzo: string
   telefono: string
@@ -38,6 +63,7 @@ export function Piede({ t, nome, indirizzo, telefono, instagram, voci, logo }: {
           </div>
         </div>
         <p className="db-colophon">© {nome} · Birreria Chelsea House · British Pub · Imola · {t.dal}</p>
+        <LinkLegali t={t} lang={lang} legale={legale} nome={nome} />
       </div>
     </footer>
   )

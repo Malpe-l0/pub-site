@@ -156,6 +156,8 @@ CREATE TABLE IF NOT EXISTS foto_instagram (
       ALTER TABLE eventi ADD COLUMN settimanale INTEGER NOT NULL DEFAULT 0;
       ALTER TABLE eventi ADD COLUMN ora_fine TEXT NOT NULL DEFAULT '';
     `) },
+    // Dati legali (ragione sociale, P.IVA, privacy) e ID di Google Analytics.
+    (db) => { db.exec(`ALTER TABLE impostazioni ADD COLUMN dati_legali TEXT NOT NULL DEFAULT '{}';`) },
   ]
   const latest = (db.prepare('SELECT MAX(version) AS v FROM schema_migrations').get() as {v:number|null}).v || 0
   if (latest > migrations.length) throw new Error('Database più recente del codice: aggiorna l’applicazione.')
