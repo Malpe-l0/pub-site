@@ -1,17 +1,17 @@
 # Graph Report - pub-site  (2026-12-10)
 
 ## Corpus Check
-- 442 files · ~602,849 words
+- 442 files · ~603,028 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 17 file(s) not represented in the graph (top: (none) 6, .toml 6, .example 2)
 
 ## Summary
-- 7119 nodes · 15607 edges · 323 communities (296 shown, 27 thin omitted)
+- 7123 nodes · 15613 edges · 328 communities (302 shown, 26 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 245 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6a13cb48`
+- Built from commit: `df47f306`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -55,7 +55,7 @@
 - .opencode/skills/impeccable/scripts/live-inject.mjs
 - .opencode/skills/impeccable/scripts/live-wrap.mjs
 - .opencode/skills/impeccable/scripts/live/svelte-component.mjs
-- ref_node_assert
+- ref_fs
 - .claude/skills/impeccable/scripts/detector/detect-antipatterns-browser.js
 - .claude/skills/impeccable/scripts/hook-before-edit.mjs
 - .opencode/skills/impeccable/scripts/detector/detect-antipatterns.mjs
@@ -73,7 +73,7 @@
 - .claude/skills/impeccable/scripts/live-accept.mjs
 - .opencode/skills/impeccable/scripts/lib/design-parser.mjs
 - .opencode/skills/impeccable/scripts/live-accept.mjs
-- ponytail-config.js
+- ref_node_fs
 - dati.ts
 - .claude/skills/impeccable/scripts/detector/engines/static-html/css-cascade.mjs
 - .opencode/skills/impeccable/scripts/detector/engines/static-html/css-cascade.mjs
@@ -93,7 +93,7 @@
 - initGlobalBar
 - .claude/skills/impeccable/scripts/detector/engines/browser/detect-url.mjs
 - .claude/skills/impeccable/scripts/live/insert-ui.mjs
-- (pannello)/page.tsx
+- instagram/page.tsx
 - judge.py
 - .claude/skills/impeccable/scripts/live/manual-edits-buffer.mjs
 - .claude/skills/impeccable/scripts/live-inject.mjs
@@ -102,9 +102,9 @@
 - .opencode/skills/impeccable/scripts/live-manual-edit-evidence.mjs
 - ponytail/package.json
 - .opencode/skills/impeccable/scripts/detector/shared/inline-ignores.mjs
-- generate-examples.mjs
+- [lang]/layout.tsx
 - .claude/skills/impeccable/reference/optimize.md
-- instructions.js
+- ponytail-instructions.js
 - __init__.py
 - .claude/skills/impeccable/scripts/lib/impeccable-paths.mjs
 - documentRefForElement
@@ -117,7 +117,7 @@
 - initGlobalBar
 - app
 - parseRgb
-- parseRgb
+- demo-dabaffo.ts
 - hooks-windows.test.js
 - uninstall.test.js
 - auth.ts
@@ -145,11 +145,11 @@
 - createLiveBrowserDomHelpers
 - sampleCssBackground
 - StaticElement
-- ref_fs
+- .claude/skills/impeccable/scripts/live/event-validation.mjs
 - createLiveBrowserDomHelpers
 - openclaw-skills.test.js
 - .opencode/skills/impeccable/scripts/context-signals.mjs
-- ref_node_path
+- seed-demo.mjs
 - .opencode/skills/impeccable/SKILL.md
 - .claude/skills/impeccable/scripts/critique-storage.mjs
 - scheduleLazyVisualContrast
@@ -160,11 +160,11 @@
 - promptfooconfig.gpt.yaml
 - gemini-extension.test.js
 - hermes-plugin.test.js
-- StaticDocument
+- .opencode/skills/impeccable/scripts/live/event-validation.mjs
 - .claude/skills/impeccable/scripts/palette.mjs
 - .opencode/skills/impeccable/scripts/detect-csp.mjs
 - .opencode/skills/impeccable/scripts/palette.mjs
-- .claude/skills/impeccable/reference/adapt.md
+- Responsive Design
 - promptfooconfig.gpt-newest.yaml
 - .claude/skills/impeccable/scripts/live/ui-core.mjs
 - promptfooconfig.yaml
@@ -173,7 +173,8 @@
 - isScreenReaderOnlyTextStyle
 - Responsive Design
 - marketplace.json
-- Codex: Visual Direction & Asset Production
+- ponytail-mcp/package.json
+- .claude/skills/impeccable/scripts/detect-csp.mjs
 - normalizeGitHubEvent
 - .claude/skills/impeccable/SKILL.md
 - pi-extension/package.json
@@ -188,8 +189,10 @@
 - .claude/skills/impeccable/reference/onboard.md
 - .opencode/skills/impeccable/reference/layout.md
 - .opencode/skills/impeccable/reference/onboard.md
+- .claude/skills/impeccable/scripts/pin.mjs
 - runHook
-- .opencode/skills/impeccable/reference/craft.md
+- .opencode/skills/impeccable/scripts/pin.mjs
+- Craft Flow
 - .claude/skills/impeccable/reference/animate.md
 - The Toolkit
 - .opencode/skills/impeccable/reference/animate.md
@@ -226,6 +229,7 @@
 - .claude/skills/impeccable/reference/bolder.md
 - Handle `generate`
 - .opencode/skills/impeccable/reference/bolder.md
+- Extract Flow
 - Simplify the Design
 - Hardening Dimensions
 - Simplify the Design
@@ -260,6 +264,7 @@
 - Rate Limiting in FastAPI
 - scripts
 - Common Cognitive Load Violations
+- Android platform
 - Spec — Vestizione demo "assaggio di pub" (Chelsea House)
 - Common Cognitive Load Violations
 - Benchmark
@@ -272,7 +277,9 @@
 - Ponytail
 - Product
 - Persona-Based Design Testing
+- Generate Report
 - .claude/skills/impeccable/reference/layout.md
+- CSP detection (first-time only)
 - Persona-Based Design Testing
 - examples/README.md
 - Email Validation Function
@@ -314,7 +321,6 @@
 - .clinerules/ponytail.md
 - steering/ponytail.md
 - .windsurf/rules/ponytail.md
-- Extract Flow
 - normalizeGitHubEvent
 - resolveLiveInjectionAnchor
 - Correctness under Ponytail: gate fixes + GPT-mini reproduction (2026-06-16)
@@ -322,7 +328,6 @@
 - plugin.yaml
 - aspetto/azioni.ts
 - Android platform
-- Improve Typography Systematically
 - button.tsx
 - isGeneratedFile
 - applyDeferredSvelteComponentAccepts
@@ -338,25 +343,25 @@
 6. `detectHtml()` - 32 edges
 7. `detectHtml()` - 32 edges
 8. `testo()` - 30 edges
-9. `setLiveState()` - 29 edges
-10. `initGlobalBar()` - 29 edges
+9. `initGlobalBar()` - 29 edges
+10. `setLiveState()` - 29 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `append-string` --references--> `headers()`  [INFERRED]
   .claude/skills/impeccable/reference/live.md → tests/http.integration.ts
+- `CSP detection (first-time only)` --references--> `headers()`  [INFERRED]
+  .claude/skills/impeccable/reference/live.md → tests/http.integration.ts
 - `append-string` --references--> `headers()`  [INFERRED]
+  .opencode/skills/impeccable/reference/live.md → tests/http.integration.ts
+- `CSP detection (first-time only)` --references--> `headers()`  [INFERRED]
   .opencode/skills/impeccable/reference/live.md → tests/http.integration.ts
 - `Task 7: Eventi a card con blocchetto data` --references--> `giornoMese()`  [INFERRED]
   docs/superpowers/plans/2026-06-11-stile-demo-chelsea-house.md → lib/dataora.ts
-- `CSP detection (first-time only)` --references--> `headers()`  [INFERRED]
-  .claude/skills/impeccable/reference/live.md → tests/http.integration.ts
-- `CSP detection (first-time only)` --references--> `headers()`  [INFERRED]
-  .opencode/skills/impeccable/reference/live.md → tests/http.integration.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (323 total, 27 thin omitted)
+## Communities (328 total, 26 thin omitted)
 
 ### Community 0 - ".claude/skills/impeccable/scripts/live-browser.js"
 Cohesion: 0.03
@@ -368,11 +373,11 @@ Nodes (123): acceptedDomAlreadyClean(), applyGlobalBarLabelState(), applyPlaceho
 
 ### Community 2 - ".opencode/skills/impeccable/scripts/detector/rules/checks.mjs"
 Cohesion: 0.04
-Nodes (85): borderColorsFromStyle(), borderWidthsFromStyle(), checkBorders(), checkClippedOverflow(), checkCreamPalette(), checkElementBorders(), checkElementBordersDOM(), checkElementClippedOverflow() (+77 more)
+Nodes (82): borderColorsFromStyle(), borderWidthsFromStyle(), checkBorders(), checkClippedOverflow(), checkCreamPalette(), checkElementBorders(), checkElementBordersDOM(), checkElementClippedOverflow() (+74 more)
 
 ### Community 3 - ".claude/skills/impeccable/scripts/detector/rules/checks.mjs"
 Cohesion: 0.04
-Nodes (83): borderColorsFromStyle(), borderWidthsFromStyle(), checkBorders(), checkClippedOverflow(), checkCreamPalette(), checkElementBorders(), checkElementBordersDOM(), checkElementClippedOverflow() (+75 more)
+Nodes (102): borderColorsFromStyle(), borderWidthsFromStyle(), checkBorders(), checkClippedOverflow(), checkColors(), checkElementAIPaletteDOM(), checkElementBorders(), checkElementBordersDOM() (+94 more)
 
 ### Community 4 - ".claude/skills/impeccable/scripts/detector/browser/injected/index.mjs"
 Cohesion: 0.06
@@ -384,7 +389,7 @@ Nodes (68): addBrowserFindings(), addVisualContrastFindings(), addVisualContrast
 
 ### Community 6 - ".opencode/skills/impeccable/scripts/context.mjs"
 Cohesion: 0.07
-Nodes (65): buildMissingTargetDirective(), buildResolvedContextDirective(), buildTargetSelectionDirective(), buildUpdateDirective(), cli(), compareSemver(), computeUpdateDirective(), contextSourcePath() (+57 more)
+Nodes (57): buildUpdateDirective(), compareSemver(), computeUpdateDirective(), contextSourcePath(), contextSourceStatus(), DESIGN_NAMES, directChildDirs(), discoverRootsForPattern() (+49 more)
 
 ### Community 7 - ".opencode/skills/impeccable/scripts/hook-lib.mjs"
 Cohesion: 0.06
@@ -399,12 +404,12 @@ Cohesion: 0.08
 Nodes (70): abortSvelteComponentInjection(), applyEditing(), buildInsertPlaceholderSnapshotFromDom(), buildLocatorForLeaf(), buildPickedAnchorSnapshot(), cancelEditing(), cancelEditingToPicking(), cancelInsertConfigure() (+62 more)
 
 ### Community 10 - "richiediAdmin"
-Cohesion: 0.13
-Nodes (49): aggiornaEvento(), creaEvento(), eliminaEvento(), ripetizione(), PaginaModificaEvento(), PaginaNuovoEvento(), aggiornaFonte(), aggiornaFoto() (+41 more)
+Cohesion: 0.15
+Nodes (44): aggiornaEvento(), creaEvento(), eliminaEvento(), ripetizione(), PaginaModificaEvento(), PaginaNuovoEvento(), aggiornaFonte(), aggiornaFoto() (+36 more)
 
 ### Community 11 - "cn"
-Cohesion: 0.08
-Nodes (40): viewport, caslonDisplay, caslonText, geistMono, geistSans, josefinSans, generateMetadata(), RootLayout() (+32 more)
+Cohesion: 0.09
+Nodes (36): PaginaDove(), generateMetadata(), PaginaGalleria(), sezione(), dynamic, LayoutSito(), PaginaMenu(), Home() (+28 more)
 
 ### Community 12 - "resumeSession"
 Cohesion: 0.07
@@ -424,15 +429,15 @@ Nodes (53): ae(), be(), bt(), Ce(), Ct(), de(), dt(), _e() (+45 more)
 
 ### Community 16 - ".claude/skills/impeccable/scripts/hook-lib.mjs"
 Cohesion: 0.06
-Nodes (52): ACK_EXTS, ALLOWED_EXTS, applyConfigSource(), applyDetectorConfigSource(), clampByte(), cloneDefaultConfig(), CO_SCAN_STYLE_NAMES, colorIgnoreKey() (+44 more)
+Nodes (52): extractPlatform(), ACK_EXTS, ALLOWED_EXTS, applyConfigSource(), applyDetectorConfigSource(), clampByte(), cloneDefaultConfig(), CO_SCAN_STYLE_NAMES (+44 more)
 
 ### Community 17 - ".claude/skills/impeccable/scripts/live/manual-apply.mjs"
 Cohesion: 0.09
-Nodes (48): addOpToManualApplyChunk(), APPLY_EVENT_HARD_TIMEOUT_MS, APPLY_EVENT_SOFT_DEADLINE_MS, buildManualApplyAgentAction(), clearManualApplyTransaction(), collectManualApplyFiles(), compactManualApplyBatch(), compactManualApplyCandidates() (+40 more)
+Nodes (49): addOpToManualApplyChunk(), APPLY_EVENT_HARD_TIMEOUT_MS, APPLY_EVENT_SOFT_DEADLINE_MS, buildManualApplyAgentAction(), clearManualApplyTransaction(), collectManualApplyFiles(), compactManualApplyBatch(), compactManualApplyCandidates() (+41 more)
 
 ### Community 18 - ".opencode/skills/impeccable/scripts/detector/design-system.mjs"
 Cohesion: 0.09
-Nodes (51): addColorObject(), addDesignColor(), addRoundedScale(), addRoundedToken(), addSidecarColors(), addSidecarRadii(), addTypographyFonts(), canonicalDesignFindingKey() (+43 more)
+Nodes (50): addColorObject(), addDesignColor(), addRoundedScale(), addRoundedToken(), addSidecarColors(), addSidecarRadii(), addTypographyFonts(), canonicalDesignFindingKey() (+42 more)
 
 ### Community 19 - ".opencode/skills/impeccable/scripts/live/manual-apply.mjs"
 Cohesion: 0.09
@@ -463,8 +468,8 @@ Cohesion: 0.09
 Nodes (47): armPageChatForTyping(), attachSteerFocusDebug(), attachSteerFocusGuard(), clearSteerAwaitTimer(), clearSteerFocusRecoverTimer(), collapsePageChat(), expandPageChat(), finishVoiceSession() (+39 more)
 
 ### Community 26 - ".claude/skills/impeccable/scripts/live-server.mjs"
-Cohesion: 0.08
-Nodes (46): getLiveAnnotationsDir(), getLiveDir(), assembleLiveBrowserScript(), assertLiveBrowserScriptParts(), LIVE_BROWSER_SCRIPT_PARTS, readLiveBrowserScriptParts(), resolveLiveBrowserScriptParts(), acknowledgePendingEvent() (+38 more)
+Cohesion: 0.09
+Nodes (44): assembleLiveBrowserScript(), assertLiveBrowserScriptParts(), LIVE_BROWSER_SCRIPT_PARTS, readLiveBrowserScriptParts(), resolveLiveBrowserScriptParts(), acknowledgePendingEvent(), activeSessionSummaries(), agentPollingConnected() (+36 more)
 
 ### Community 27 - "el"
 Cohesion: 0.08
@@ -479,8 +484,8 @@ Cohesion: 0.08
 Nodes (44): assembleLiveBrowserScript(), assertLiveBrowserScriptParts(), LIVE_BROWSER_SCRIPT_PARTS, readLiveBrowserScriptParts(), resolveLiveBrowserScriptParts(), acknowledgePendingEvent(), activeSessionSummaries(), agentPollingConnected() (+36 more)
 
 ### Community 30 - "ponytail-config.js"
-Cohesion: 0.10
-Nodes (23): claudeDir, fs, mode, output, path, settingsPath, getClaudeDir(), isDeactivationCommand() (+15 more)
+Cohesion: 0.09
+Nodes (33): claudeDir, fs, mode, output, path, settingsPath, fs, getClaudeDir() (+25 more)
 
 ### Community 31 - ".opencode/skills/impeccable/scripts/lib/impeccable-config.mjs"
 Cohesion: 0.10
@@ -514,9 +519,9 @@ Nodes (34): argVal(), buildInsertWrapperLines(), computeInsertLine(), INSERT_POS
 Cohesion: 0.11
 Nodes (40): appendCssToSvelteStyle(), appendSanitizedCssRule(), bakeParamValuesInCss(), buildInsertVariantStub(), buildPropContract(), buildPropsScript(), buildVariantStub(), componentSessionDir() (+32 more)
 
-### Community 39 - "ref_node_assert"
-Cohesion: 0.05
-Nodes (29): CHECKS, createPiHarness(), assert, test, assert, commands, fs, path (+21 more)
+### Community 39 - "ref_fs"
+Cohesion: 0.04
+Nodes (43): fs, path, system, fs, path, system, __dirname, parseCommandFile() (+35 more)
 
 ### Community 40 - ".claude/skills/impeccable/scripts/detector/detect-antipatterns-browser.js"
 Cohesion: 0.08
@@ -524,7 +529,7 @@ Nodes (37): checkBorders(), checkClippedOverflow(), checkElementBorders(), check
 
 ### Community 41 - ".claude/skills/impeccable/scripts/hook-before-edit.mjs"
 Cohesion: 0.10
-Nodes (41): allow(), bumpCursorDenial(), cursorBlockMessage(), deny(), detectProposedHtml(), done(), escapeRegExp(), findingSignature() (+33 more)
+Nodes (43): allow(), bumpCursorDenial(), cursorBlockMessage(), deny(), detectProposedHtml(), done(), escapeRegExp(), findingSignature() (+35 more)
 
 ### Community 42 - ".opencode/skills/impeccable/scripts/detector/detect-antipatterns.mjs"
 Cohesion: 0.11
@@ -539,16 +544,16 @@ Cohesion: 0.09
 Nodes (19): aggregate(), chat_code_loc(), _claude_version(), code_stats(), _count(), _git(), git_diff_stats(), _git_snapshot() (+11 more)
 
 ### Community 45 - ".opencode/skills/impeccable/scripts/hook-before-edit.mjs"
-Cohesion: 0.10
-Nodes (41): allow(), bumpCursorDenial(), cursorBlockMessage(), deny(), detectProposedHtml(), done(), escapeRegExp(), findingSignature() (+33 more)
+Cohesion: 0.11
+Nodes (40): allow(), bumpCursorDenial(), cursorBlockMessage(), deny(), detectProposedHtml(), done(), escapeRegExp(), findingSignature() (+32 more)
 
 ### Community 46 - ".opencode/skills/impeccable/scripts/live/insert-ui.mjs"
-Cohesion: 0.07
-Nodes (25): FORBIDDEN_MANUAL_EDIT_TEXT_CHARS, INSERT_POSITIONS, isValidId(), isValidVariantId(), validateAnnotationFields(), validateEvent(), validateInsertGenerate(), validateManualEditEvent() (+17 more)
+Cohesion: 0.09
+Nodes (13): canCreateInsert(), clampPlaceholderSize(), computeInsertPosition(), groupSiblingRows(), hitSiblingInsertGap(), horizontalOverlap(), insertCreateDisabledReason(), insertLineCoords() (+5 more)
 
 ### Community 47 - ".claude/skills/impeccable/scripts/detector/detect-antipatterns.mjs"
 Cohesion: 0.11
-Nodes (31): confirm(), detectCli(), formatFindings(), formatFindingSummary(), handleStdin(), printUsage(), createBrowserDetector(), buildImportGraph() (+23 more)
+Nodes (34): confirm(), detectCli(), formatFindings(), formatFindingSummary(), handleStdin(), printUsage(), createBrowserDetector(), detectText() (+26 more)
 
 ### Community 48 - ".claude/skills/impeccable/scripts/hook-admin.mjs"
 Cohesion: 0.14
@@ -567,8 +572,8 @@ Cohesion: 0.14
 Nodes (34): argVal(), buildInsertWrapperLines(), computeInsertLine(), INSERT_POSITIONS, insertCli(), isInsertPosition(), resolveElementMatch(), buildSvelteComponentCssAuthoring() (+26 more)
 
 ### Community 52 - ".claude/skills/impeccable/scripts/detector/engines/regex/detect-text.mjs"
-Cohesion: 0.09
-Nodes (28): CSS_IN_JS_EXTENSIONS, detectText(), extFromFilePath(), extractCSSinJS(), extractStyleBlocks(), firstOverusedGoogleFont(), isNeutralBorderColor(), PAGE_ANALYZER_EXTS (+20 more)
+Cohesion: 0.10
+Nodes (24): CSS_IN_JS_EXTENSIONS, extFromFilePath(), firstOverusedGoogleFont(), isNeutralBorderColor(), PAGE_ANALYZER_EXTS, REGEX_ANALYZERS, REGEX_MATCHERS, runTextContentAnalyzers() (+16 more)
 
 ### Community 53 - ".claude/skills/impeccable/scripts/lib/design-parser.mjs"
 Cohesion: 0.15
@@ -586,32 +591,32 @@ Nodes (33): buildColor(), CANONICAL_SECTIONS, collectBullets(), collectColorValu
 Cohesion: 0.13
 Nodes (34): acceptCli(), argVal(), buildCarbonizeReplacement(), decodeHtmlAttr(), deindentContent(), detectCommentSyntax(), escapeRegExp(), expandReplaceRange() (+26 more)
 
-### Community 57 - "ponytail-config.js"
-Cohesion: 0.12
-Nodes (29): fs, getConfigDir(), getConfigPath(), getDefaultMode(), getHideStatus(), getQuietStartup(), normalizeConfigMode(), normalizeMode() (+21 more)
+### Community 57 - "ref_node_fs"
+Cohesion: 0.07
+Nodes (20): CHECKS, normalizeConfigMode(), normalizePersistedMode(), writeDefaultMode(), parsePonytailCommand(), ponytailExtension(), readDefaultMode, readQuietStartup (+12 more)
 
 ### Community 58 - "dati.ts"
 Cohesion: 0.09
-Nodes (34): PaginaModificaVoce(), PaginaNuovaVoce(), FormVoce(), CartaMenu(), filtriMenu(), Filtro, fotoInstagramVetrina(), getCategorie() (+26 more)
+Nodes (39): PaginaEventiAdmin(), PaginaModificaVoce(), PaginaNuovaVoce(), FormVoce(), adessoInItalia(), formattaDataOra(), naiveUTC(), prossimaSerata() (+31 more)
 
 ### Community 59 - ".claude/skills/impeccable/scripts/detector/engines/static-html/css-cascade.mjs"
 Cohesion: 0.11
 Nodes (31): applyStaticDeclaration(), buildBorderOverrideMap(), parseShorthand(), resolveVar(), buildStaticStyleMap(), collectStaticCssRules(), compareStaticPriority(), cssPropToCamel() (+23 more)
 
 ### Community 60 - ".opencode/skills/impeccable/scripts/detector/engines/static-html/css-cascade.mjs"
-Cohesion: 0.10
-Nodes (30): applyStaticDeclaration(), buildBorderOverrideMap(), parseShorthand(), resolveVar(), collectStaticCssRules(), compareStaticPriority(), cssPropToCamel(), expandStaticBoxValues() (+22 more)
+Cohesion: 0.11
+Nodes (31): applyStaticDeclaration(), buildBorderOverrideMap(), parseShorthand(), resolveVar(), buildStaticStyleMap(), collectStaticCssRules(), compareStaticPriority(), cssPropToCamel() (+23 more)
 
 ### Community 61 - ".opencode/skills/impeccable/scripts/live/session-store.mjs"
-Cohesion: 0.12
-Nodes (27): readLiveServerInfo(), completeCli(), completeThroughServer(), parseArgs(), readServerInfo(), collectManualApplyFiles(), manualApplyReplyCommand(), manualApplyResumeHint() (+19 more)
+Cohesion: 0.11
+Nodes (29): getLiveSessionsDir(), isLiveServerPidReachable(), readLiveServerInfo(), completeCli(), completeThroughServer(), parseArgs(), readServerInfo(), collectManualApplyFiles() (+21 more)
 
 ### Community 62 - ".claude/skills/impeccable/scripts/live/session-store.mjs"
-Cohesion: 0.14
-Nodes (23): getLiveSessionsDir(), collectManualApplyFiles(), manualApplyReplyCommand(), manualApplyResumeHint(), parseArgs(), resumeCli(), summarizeManualApplyEvent(), applyEvent() (+15 more)
+Cohesion: 0.12
+Nodes (28): isLiveServerPidReachable(), readLiveServerInfo(), completeCli(), completeThroughServer(), parseArgs(), readServerInfo(), collectManualApplyFiles(), manualApplyReplyCommand() (+20 more)
 
 ### Community 63 - ".claude/skills/impeccable/scripts/live-copy-edit-agent.mjs"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (31): applyMockWrites(), buildCopyEditBatchPrompt(), checkFrameworkSourceSyntax(), chooseCopyEditAgent(), COMMAND_AUTH_CACHE, commandAuthed(), commandExists(), compactBatchForPrompt() (+23 more)
 
 ### Community 64 - ".opencode/skills/impeccable/scripts/live-copy-edit-agent.mjs"
@@ -635,16 +640,16 @@ Cohesion: 0.13
 Nodes (31): analyzeVisualContrast(), analyzeVisualContrastCandidate(), checkColors(), checkElementAIPaletteDOM(), checkElementColors(), checkElementColorsDOM(), checkElementGlow(), checkElementGlowDOM() (+23 more)
 
 ### Community 69 - "robustness-audit.js"
-Cohesion: 0.08
+Cohesion: 0.09
 Nodes (23): email, fs, kv, MODELS, path, skill, email, fs (+15 more)
 
 ### Community 70 - ".opencode/skills/impeccable/scripts/detector/engines/browser/detect-url.mjs"
 Cohesion: 0.08
-Nodes (45): detectUrl(), runVisualContrastFallback(), serializeDesignSystemForBrowser(), CSS_IN_JS_EXTENSIONS, detectText(), extFromFilePath(), extractCSSinJS(), extractStyleBlocks() (+37 more)
+Nodes (48): mergeDesignSystemFindings(), detectUrl(), runVisualContrastFallback(), serializeDesignSystemForBrowser(), CSS_IN_JS_EXTENSIONS, detectText(), extFromFilePath(), extractCSSinJS() (+40 more)
 
 ### Community 71 - ".claude/skills/impeccable/scripts/detector/engines/static-html/detect-html.mjs"
-Cohesion: 0.11
-Nodes (9): buildStaticWindow(), collectStaticCssText(), StaticDocument, checkStaticPageTypography(), detectHtml(), STATIC_ELEMENT_RULES, checkHtmlPatterns(), checkPageQualityDOM() (+1 more)
+Cohesion: 0.10
+Nodes (12): buildStaticWindow(), collectStaticCssText(), StaticDocument, checkStaticPageTypography(), detectHtml(), STATIC_ELEMENT_RULES, checkCreamPalette(), checkHtmlPatterns() (+4 more)
 
 ### Community 72 - ".claude/skills/impeccable/scripts/live-poll.mjs"
 Cohesion: 0.15
@@ -659,16 +664,16 @@ Cohesion: 0.09
 Nodes (38): barPaletteForTheme(), brandMarkSvg(), buildDesignHeader(), buildSteerProcessingDots(), cursorForInsertAxis(), designPanelCss(), detectPageTheme(), ensureAgentPollTooltip() (+30 more)
 
 ### Community 75 - ".claude/skills/impeccable/scripts/detector/engines/browser/detect-url.mjs"
-Cohesion: 0.18
-Nodes (20): detectUrl(), runVisualContrastFallback(), serializeDesignSystemForBrowser(), captureVisualContrastCandidate(), compareScreenshotContrast(), sanitizeScreenshotClip(), finding(), getAP() (+12 more)
+Cohesion: 0.17
+Nodes (21): detectUrl(), runVisualContrastFallback(), serializeDesignSystemForBrowser(), runRegexMatchers(), captureVisualContrastCandidate(), compareScreenshotContrast(), sanitizeScreenshotClip(), finding() (+13 more)
 
 ### Community 76 - ".claude/skills/impeccable/scripts/live/insert-ui.mjs"
-Cohesion: 0.07
-Nodes (25): FORBIDDEN_MANUAL_EDIT_TEXT_CHARS, INSERT_POSITIONS, isValidId(), isValidVariantId(), validateAnnotationFields(), validateEvent(), validateInsertGenerate(), validateManualEditEvent() (+17 more)
+Cohesion: 0.09
+Nodes (13): canCreateInsert(), clampPlaceholderSize(), computeInsertPosition(), groupSiblingRows(), hitSiblingInsertGap(), horizontalOverlap(), insertCreateDisabledReason(), insertLineCoords() (+5 more)
 
-### Community 77 - "(pannello)/page.tsx"
-Cohesion: 0.14
-Nodes (18): PaginaEventiAdmin(), PaginaPannello(), PaginaPopup(), dynamic, LayoutSito(), Popup(), adessoInItalia(), formattaDataOra() (+10 more)
+### Community 77 - "instagram/page.tsx"
+Cohesion: 0.20
+Nodes (18): PaginaGalleriaAdmin(), errori, esiti, Instagram(), PaginaPannello(), PaginaPopup(), dataAdmin(), StatoInstagram() (+10 more)
 
 ### Community 78 - "judge.py"
 Cohesion: 0.19
@@ -676,7 +681,7 @@ Nodes (14): main(), parse_complete(), _rank_ok(), run(), selftest(), selftest_of
 
 ### Community 79 - ".claude/skills/impeccable/scripts/live/manual-edits-buffer.mjs"
 Cohesion: 0.19
-Nodes (23): args, buffer, cwd, pageUrlFilter, remaining, compactManualLogText(), rollbackManualApplyTransaction(), summarizeManualApplyFailures() (+15 more)
+Nodes (22): args, buffer, cwd, pageUrlFilter, remaining, compactManualLogText(), summarizeManualApplyFailures(), summarizeManualDiagnostics() (+14 more)
 
 ### Community 80 - ".claude/skills/impeccable/scripts/live-inject.mjs"
 Cohesion: 0.09
@@ -687,8 +692,8 @@ Cohesion: 0.15
 Nodes (25): analyzeSourceHint(), buildCandidatesForOp(), buildContextHintsByRef(), collectSearchFiles(), countOps(), decodeBasicHtml(), escapeRegExp(), findContextMatches() (+17 more)
 
 ### Community 82 - ".opencode/skills/impeccable/scripts/live/manual-edits-buffer.mjs"
-Cohesion: 0.19
-Nodes (22): args, buffer, cwd, pageUrlFilter, remaining, compactManualLogText(), summarizeManualApplyFailures(), summarizeManualDiagnostics() (+14 more)
+Cohesion: 0.17
+Nodes (24): getLiveAnnotationsDir(), getLiveDir(), args, buffer, cwd, pageUrlFilter, remaining, compactManualLogText() (+16 more)
 
 ### Community 83 - ".opencode/skills/impeccable/scripts/live-manual-edit-evidence.mjs"
 Cohesion: 0.15
@@ -702,25 +707,25 @@ Nodes (25): author, name, url, bugs, url, description, exports, ./plugin (+17 mo
 Cohesion: 0.40
 Nodes (9): addRules(), applyInlineIgnores(), getSet(), hasDirectives(), isInlineIgnored(), normalizeRule(), parseInlineIgnores(), parseRuleList() (+1 more)
 
-### Community 86 - "generate-examples.mjs"
-Cohesion: 0.12
-Nodes (12): assert, cases, debounceTask, emailTask, isHaiku(), j, meta, pick() (+4 more)
+### Community 86 - "[lang]/layout.tsx"
+Cohesion: 0.18
+Nodes (12): viewport, caslonDisplay, caslonText, geistMono, geistSans, josefinSans, generateMetadata(), RootLayout() (+4 more)
 
 ### Community 87 - ".claude/skills/impeccable/reference/optimize.md"
 Cohesion: 0.14
 Nodes (13): Animation Performance, Assess Performance Issues, Core Web Vitals Optimization, Cumulative Layout Shift (CLS < 0.1), First Input Delay (FID < 100ms) / INP (< 200ms), Largest Contentful Paint (LCP < 2.5s), Loading Performance, Network Optimization (+5 more)
 
-### Community 88 - "instructions.js"
-Cohesion: 0.09
-Nodes (23): modeArg, server, buildInstructions(), MODES, require, resolveMode(), dependencies, @modelcontextprotocol/sdk@^1.26.0 (+15 more)
+### Community 88 - "ponytail-instructions.js"
+Cohesion: 0.14
+Nodes (18): normalizeMode(), filterSkillBodyForMode(), fs, getFallbackInstructions(), getPonytailInstructions(), INDEPENDENT_MODES, path, SKILL_PATH (+10 more)
 
 ### Community 89 - "__init__.py"
 Cohesion: 0.17
 Nodes (16): build_injected_context(), _config_dir(), _default_mode(), _fallback_instructions(), _filter_skill_body_for_mode(), _handle_mode_command(), _make_skill_command_handler(), handler() (+8 more)
 
 ### Community 90 - ".claude/skills/impeccable/scripts/lib/impeccable-paths.mjs"
-Cohesion: 0.14
-Nodes (24): resolveProjectRoot(), CRITIQUE_DIR, firstExisting(), getDesignSidecarCandidates(), getDesignSidecarPath(), getImpeccableDir(), getLegacyLiveAnnotationsDir(), getLegacyLiveConfigPath() (+16 more)
+Cohesion: 0.17
+Nodes (21): resolveProjectRoot(), CRITIQUE_DIR, firstExisting(), getDesignSidecarCandidates(), getDesignSidecarPath(), getImpeccableDir(), getLegacyLiveAnnotationsDir(), getLegacyLiveConfigPath() (+13 more)
 
 ### Community 91 - "documentRefForElement"
 Cohesion: 0.07
@@ -731,20 +736,20 @@ Cohesion: 0.07
 Nodes (37): addManualContextText(), canRestoreManualEditElement(), collectEditableTextRows(), visit(), collectManualContextPieces(), walk(), contextElementForManualEdit(), copyEditContainerContext() (+29 more)
 
 ### Community 93 - "runHook"
-Cohesion: 0.15
-Nodes (22): bumpEditCount(), coLocatedStylesheets(), dedupeAgainstCache(), depthIsSet(), ensureFile(), ensureSession(), expandScanTargets(), findingCacheKey() (+14 more)
+Cohesion: 0.12
+Nodes (25): bumpEditCount(), clampGroupedToBudget(), clampToBudget(), dedupeAgainstCache(), depthIsSet(), directiveFooter(), ensureFile(), ensureSession() (+17 more)
 
 ### Community 94 - "ref_node_path"
-Cohesion: 0.07
-Nodes (37): GET(), TIPI, cifraFile(), creaBackup(), decifraFile(), digest(), mediaReferenziati(), pulisciMedia() (+29 more)
+Cohesion: 0.10
+Nodes (24): GET(), TIPI, cifraFile(), creaBackup(), decifraFile(), digest(), mediaReferenziati(), pulisciMedia() (+16 more)
 
 ### Community 95 - "instagram.ts"
-Cohesion: 0.09
-Nodes (52): GET(), runtime, PaginaGalleriaAdmin(), collegaInstagram(), scollega(), sincronizza(), verifica(), errori (+44 more)
+Cohesion: 0.12
+Nodes (40): GET(), runtime, collegaInstagram(), scollega(), sincronizza(), verifica(), DATA_DIR, accodaCache() (+32 more)
 
 ### Community 96 - ".opencode/skills/impeccable/scripts/lib/impeccable-paths.mjs"
-Cohesion: 0.16
-Nodes (22): resolveProjectRoot(), CRITIQUE_DIR, firstExisting(), getDesignSidecarCandidates(), getDesignSidecarPath(), getImpeccableDir(), getLegacyLiveAnnotationsDir(), getLegacyLiveConfigPath() (+14 more)
+Cohesion: 0.19
+Nodes (18): resolveProjectRoot(), CRITIQUE_DIR, firstExisting(), getDesignSidecarCandidates(), getDesignSidecarPath(), getImpeccableDir(), getLegacyLiveAnnotationsDir(), getLegacyLiveConfigPath() (+10 more)
 
 ### Community 97 - "Vestizione demo "assaggio di pub" — Piano di implementazione"
 Cohesion: 0.12
@@ -762,21 +767,21 @@ Nodes (32): build, env_file, environment, expose, restart, volumes, BACKUP_DIR, 
 Cohesion: 0.18
 Nodes (24): isNeutralBorderColor(), checkColors(), checkElementAIPaletteDOM(), checkElementColors(), checkElementColorsDOM(), checkElementGlow(), checkElementGlowDOM(), checkElementIconTile() (+16 more)
 
-### Community 101 - "parseRgb"
-Cohesion: 0.20
-Nodes (22): checkColors(), checkElementAIPaletteDOM(), checkElementColors(), checkElementColorsDOM(), checkElementGlow(), checkElementGlowDOM(), checkElementIconTile(), checkElementIconTileDOM() (+14 more)
+### Community 101 - "demo-dabaffo.ts"
+Cohesion: 0.13
+Nodes (15): BIRRE_STORICHE, branding, C, cent(), db, galleria, MENU, nuovaCat (+7 more)
 
 ### Community 102 - "hooks-windows.test.js"
 Cohesion: 0.10
 Nodes (14): fs, passthrough, path, root, skillsDir, slugs, { spawnSync }, assert (+6 more)
 
 ### Community 103 - "uninstall.test.js"
-Cohesion: 0.10
-Nodes (18): assert, claudeDir, configDir, configPath, env, flagPath, fs, home (+10 more)
+Cohesion: 0.06
+Nodes (26): isHaiku(), j, meta, pick(), rows, tbl, assert, cases (+18 more)
 
 ### Community 104 - "auth.ts"
-Cohesion: 0.11
-Nodes (35): esci(), accedi(), metadata, PaginaLogin(), aggiornaPassword(), creaUtente(), disconnettiTutti(), modificaUtente() (+27 more)
+Cohesion: 0.10
+Nodes (42): esci(), accedi(), metadata, PaginaLogin(), aggiornaPassword(), creaUtente(), disconnettiTutti(), modificaUtente() (+34 more)
 
 ### Community 105 - ".claude/skills/impeccable/scripts/context-signals.mjs"
 Cohesion: 0.23
@@ -787,12 +792,12 @@ Cohesion: 0.15
 Nodes (19): borderColorsFromStyle(), borderWidthsFromStyle(), checkElementGptBorderShadow(), checkElementGptBorderShadowDOM(), checkElementQualityDOM(), checkGptThinBorderWideShadow(), checkQuality(), colorsNearlyMatch() (+11 more)
 
 ### Community 107 - "iOS platform"
-Cohesion: 0.08
-Nodes (23): 1. Accessibility (A11y), 2. Performance, 3. Theming, 4. Responsive Design, 5. Anti-Patterns (CRITICAL), Anti-Patterns Verdict, Audit Health Score, Detailed Findings by Severity (+15 more)
+Cohesion: 0.06
+Nodes (31): Assess Adaptation Challenge, Content Adaptation, Desktop Adaptation (Mobile → Desktop), Email Adaptation (Web → Email), Implement Adaptations, Layout Adaptation Techniques, Mobile Adaptation (Desktop → Mobile), Navigation Adaptation (+23 more)
 
 ### Community 108 - ".opencode/skills/impeccable/scripts/live.mjs"
-Cohesion: 0.19
-Nodes (15): loadContext(), parseCliOptions(), safeRead(), parseTargetOptions(), parseTargetPath(), TargetArgError, __dirname, ensureServerRunning() (+7 more)
+Cohesion: 0.18
+Nodes (16): loadContext(), resolveTargetSelection(), safeRead(), resolveProjectPlatform(), parseTargetOptions(), parseTargetPath(), TargetArgError, __dirname (+8 more)
 
 ### Community 109 - "parseAnyColor"
 Cohesion: 0.15
@@ -811,12 +816,12 @@ Cohesion: 0.12
 Nodes (18): checkElementHeroEyebrow(), checkElementHeroEyebrowDOM(), checkElementOversizedH1(), checkElementOversizedH1DOM(), checkElementQuality(), checkHeroEyebrow(), checkOversizedH1(), checkRepeatedSectionKickers() (+10 more)
 
 ### Community 113 - ".claude/skills/impeccable/scripts/live.mjs"
-Cohesion: 0.19
-Nodes (15): loadContext(), parseCliOptions(), safeRead(), parseTargetOptions(), parseTargetPath(), TargetArgError, __dirname, ensureServerRunning() (+7 more)
+Cohesion: 0.21
+Nodes (14): loadContext(), safeRead(), parseTargetOptions(), parseTargetPath(), TargetArgError, __dirname, ensureServerRunning(), globToRegex() (+6 more)
 
 ### Community 114 - "normalizeIgnoreValueEntries"
-Cohesion: 0.19
-Nodes (17): clampGroupedToBudget(), clampToBudget(), cleanIgnoreValueDisplay(), directiveFooter(), extractFindingIgnoreValue(), extractFindingIgnoreValueRaw(), extractMotionIgnoreValue(), filterFindings() (+9 more)
+Cohesion: 0.24
+Nodes (13): cleanIgnoreValueDisplay(), extractFindingIgnoreValue(), extractFindingIgnoreValueRaw(), extractMotionIgnoreValue(), filterFindings(), findingMatchesScopedIgnoreFile(), formatFindingIgnoreCommand(), globToRegex() (+5 more)
 
 ### Community 115 - "resolveLiveInjectionAnchor"
 Cohesion: 0.24
@@ -870,9 +875,9 @@ Nodes (10): createLiveBrowserDomHelpers(), cssId(), liveUiRoot(), makeFrozenAnch
 Cohesion: 0.20
 Nodes (15): blendRgba(), clampByte(), firstCssUrl(), getLayerValue(), loadVisualContrastImage(), parseObjectPosition(), parsePositionPair(), parsePositionToken() (+7 more)
 
-### Community 129 - "ref_fs"
-Cohesion: 0.08
-Nodes (18): fs, path, system, fs, path, system, __dirname, parseCommandFile() (+10 more)
+### Community 129 - ".claude/skills/impeccable/scripts/live/event-validation.mjs"
+Cohesion: 0.25
+Nodes (12): FORBIDDEN_MANUAL_EDIT_TEXT_CHARS, INSERT_POSITIONS, isValidId(), isValidVariantId(), validateAnnotationFields(), validateEvent(), validateInsertGenerate(), validateManualEditEvent() (+4 more)
 
 ### Community 130 - "createLiveBrowserDomHelpers"
 Cohesion: 0.19
@@ -883,16 +888,16 @@ Cohesion: 0.23
 Nodes (11): DESCRIPTIONS, fs, NAMES, outPath(), path, render(), ROOT, sourceBody() (+3 more)
 
 ### Community 132 - ".opencode/skills/impeccable/scripts/context-signals.mjs"
-Cohesion: 0.16
-Nodes (15): extractPlatform(), extractRegister(), extractSectionValue(), cli(), COMMON_DEV_PORTS, devServerSignals(), gatherSignals(), gitSignals() (+7 more)
+Cohesion: 0.13
+Nodes (22): buildMissingTargetDirective(), buildResolvedContextDirective(), buildTargetSelectionDirective(), cli(), extractPlatform(), extractRegister(), extractSectionValue(), hasTargetOption() (+14 more)
 
-### Community 133 - "ref_node_path"
-Cohesion: 0.05
-Nodes (41): detectCsp(), INLINE_HEADER_SIGNALS, LAYOUT_EXTS, MONOREPO_HELPER_SIGNALS, NUXT_ROUTE_RULES_SIGNALS, NUXT_SECURITY_SIGNALS, SCAN_EXTS, SKIP_DIRS (+33 more)
+### Community 133 - "seed-demo.mjs"
+Cohesion: 0.17
+Nodes (10): categoria, db, evento, foto, LOGHI_DEMO, logoDemo(), logoSegnaposto(), servizio (+2 more)
 
 ### Community 134 - ".opencode/skills/impeccable/SKILL.md"
-Cohesion: 0.06
-Nodes (29): Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns, Step 3: Plan Extraction, Step 4: Extract & Enrich, Step 5: Migrate, Step 6: Document, Constraints (+21 more)
+Cohesion: 0.08
+Nodes (22): Constraints, Failure modes, Flow, /impeccable hooks, Intentional findings, Routing, Assess Current Typography, Establish Hierarchy (+14 more)
 
 ### Community 135 - ".claude/skills/impeccable/scripts/critique-storage.mjs"
 Cohesion: 0.32
@@ -923,8 +928,12 @@ Cohesion: 0.18
 Nodes (11): assert, fs, loadManifest(), path, read(), REUSED_COMMANDS, REUSED_SKILLS, root (+3 more)
 
 ### Community 143 - "hermes-plugin.test.js"
-Cohesion: 0.18
-Nodes (11): assert, commands, fs, os, path, python(), pythonExe(), root (+3 more)
+Cohesion: 0.09
+Nodes (19): assert, commands, fs, os, path, python(), pythonExe(), root (+11 more)
+
+### Community 144 - ".opencode/skills/impeccable/scripts/live/event-validation.mjs"
+Cohesion: 0.25
+Nodes (12): FORBIDDEN_MANUAL_EDIT_TEXT_CHARS, INSERT_POSITIONS, isValidId(), isValidVariantId(), validateAnnotationFields(), validateEvent(), validateInsertGenerate(), validateManualEditEvent() (+4 more)
 
 ### Community 145 - ".claude/skills/impeccable/scripts/palette.mjs"
 Cohesion: 0.24
@@ -938,9 +947,9 @@ Nodes (10): detectCsp(), INLINE_HEADER_SIGNALS, LAYOUT_EXTS, MONOREPO_HELPER_SIG
 Cohesion: 0.24
 Nodes (7): args, buildWeights(), hashUnit(), pickSeed(), seed, SEEDS, weightedPick()
 
-### Community 148 - ".claude/skills/impeccable/reference/adapt.md"
-Cohesion: 0.07
-Nodes (26): Assess Adaptation Challenge, Breakpoints: Content-Driven, Content Adaptation, Desktop Adaptation (Mobile → Desktop), Detect Input Method, Not Just Screen Size, Email Adaptation (Web → Email), Implement Adaptations, Layout Adaptation Patterns (+18 more)
+### Community 148 - "Responsive Design"
+Cohesion: 0.18
+Nodes (11): Breakpoints: Content-Driven, Detect Input Method, Not Just Screen Size, Layout Adaptation Patterns, Mobile-First: Write It Right, Picture Element for Art Direction, Reference Material, Responsive Design, Responsive Images: Get It Right (+3 more)
 
 ### Community 149 - "promptfooconfig.gpt-newest.yaml"
 Cohesion: 0.11
@@ -967,24 +976,28 @@ Cohesion: 0.32
 Nodes (8): checkElementTextOverflowDOM(), classSelector(), clippedByInset(), clippedByRect(), expandBoxShorthand(), firstMetricLengthPx(), isScreenReaderOnlyTextStyle(), metricLengthPx()
 
 ### Community 155 - "Responsive Design"
-Cohesion: 0.18
-Nodes (11): Breakpoints: Content-Driven, Detect Input Method, Not Just Screen Size, Layout Adaptation Patterns, Mobile-First: Write It Right, Picture Element for Art Direction, Reference Material, Responsive Design, Responsive Images: Get It Right (+3 more)
+Cohesion: 0.20
+Nodes (10): Breakpoints: Content-Driven, Detect Input Method, Not Just Screen Size, Layout Adaptation Patterns, Mobile-First: Write It Right, Picture Element for Art Direction, Responsive Design, Responsive Images: Get It Right, Safe Areas: Handle the Notch (+2 more)
 
 ### Community 156 - "marketplace.json"
 Cohesion: 0.25
 Nodes (7): description, name, owner, name, url, plugins, $schema
 
-### Community 158 - "Codex: Visual Direction & Asset Production"
-Cohesion: 0.22
-Nodes (9): After This File, Codex: Visual Direction & Asset Production, Four stop points before code, Step A: Explore Directions with the User, Step B: Generate the Brand Palette First, Step C: Generate 1-3 Visual Mocks Against the Palette, Step D: Approval Loop, Step E: Mock Fidelity Inventory (+1 more)
+### Community 157 - "ponytail-mcp/package.json"
+Cohesion: 0.16
+Nodes (13): dependencies, @modelcontextprotocol/sdk@^1.26.0, zod@^3.23.0, description, license, name, private, scripts (+5 more)
+
+### Community 158 - ".claude/skills/impeccable/scripts/detect-csp.mjs"
+Cohesion: 0.20
+Nodes (10): detectCsp(), INLINE_HEADER_SIGNALS, LAYOUT_EXTS, MONOREPO_HELPER_SIGNALS, NUXT_ROUTE_RULES_SIGNALS, NUXT_SECURITY_SIGNALS, SCAN_EXTS, SKIP_DIRS (+2 more)
 
 ### Community 159 - "normalizeGitHubEvent"
 Cohesion: 0.47
 Nodes (6): applyPatchText(), envProjectDir(), looksLikeApplyPatch(), normalizeGitHubEvent(), normalizeHookEvent(), parseGitHubToolArgs()
 
 ### Community 160 - ".claude/skills/impeccable/SKILL.md"
-Cohesion: 0.08
-Nodes (21): Apply Clarity Principles, Assess Current Copy, Plan Copy Improvements, Reference Material, Verify Improvements, Constraints, Failure modes, Flow (+13 more)
+Cohesion: 0.06
+Nodes (29): Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns, Step 3: Plan Extraction, Step 4: Extract & Enrich, Step 5: Migrate, Step 6: Document, Constraints (+21 more)
 
 ### Community 161 - "pi-extension/package.json"
 Cohesion: 0.33
@@ -1011,20 +1024,28 @@ Cohesion: 0.09
 Nodes (22): Assess Onboarding Needs, Context Over Ceremony, Contextual Help, Design Onboarding Experiences, Documentation & Help, Empty State Design, Feature Discovery & Adoption, Guided Tours & Walkthroughs (+14 more)
 
 ### Community 173 - ".opencode/skills/impeccable/reference/layout.md"
-Cohesion: 0.13
-Nodes (14): Assess Current Layout, Break Card Grid Monotony, Choose the Right Layout Tool, Create Visual Rhythm, Establish a Spacing System, Improve Layout Systematically, Live-mode signature params, Manage Depth & Elevation (+6 more)
+Cohesion: 0.07
+Nodes (23): After This File, Codex: Visual Direction & Asset Production, Four stop points before code, Step A: Explore Directions with the User, Step B: Generate the Brand Palette First, Step C: Generate 1-3 Visual Mocks Against the Palette, Step D: Approval Loop, Step E: Mock Fidelity Inventory (+15 more)
 
 ### Community 174 - ".opencode/skills/impeccable/reference/onboard.md"
 Cohesion: 0.09
 Nodes (22): Assess Onboarding Needs, Context Over Ceremony, Contextual Help, Design Onboarding Experiences, Documentation & Help, Empty State Design, Feature Discovery & Adoption, Guided Tours & Walkthroughs (+14 more)
 
+### Community 175 - ".claude/skills/impeccable/scripts/pin.mjs"
+Cohesion: 0.25
+Nodes (9): __dirname, findHarnessDirs(), generatePinnedSkill(), HARNESS_DIRS, loadCommandMetadata(), pin(), root, unpin() (+1 more)
+
 ### Community 176 - "runHook"
 Cohesion: 0.15
 Nodes (22): bumpEditCount(), coLocatedStylesheets(), dedupeAgainstCache(), depthIsSet(), ensureFile(), ensureSession(), expandScanTargets(), findingCacheKey() (+14 more)
 
-### Community 178 - ".opencode/skills/impeccable/reference/craft.md"
-Cohesion: 0.09
-Nodes (19): After This File, Codex: Visual Direction & Asset Production, Four stop points before code, Step A: Explore Directions with the User, Step B: Generate the Brand Palette First, Step C: Generate 1-3 Visual Mocks Against the Palette, Step D: Approval Loop, Step E: Mock Fidelity Inventory (+11 more)
+### Community 177 - ".opencode/skills/impeccable/scripts/pin.mjs"
+Cohesion: 0.25
+Nodes (9): __dirname, findHarnessDirs(), generatePinnedSkill(), HARNESS_DIRS, loadCommandMetadata(), pin(), root, unpin() (+1 more)
+
+### Community 178 - "Craft Flow"
+Cohesion: 0.20
+Nodes (10): Craft Flow, Gates: do not compress, Production bar, Step 0: Project Foundation, Step 1: Shape the Design, Step 2: Load References, Step 3: Visual Direction & Assets (Harness-Gated), Step 4: Build to Production Quality (+2 more)
 
 ### Community 179 - ".claude/skills/impeccable/reference/animate.md"
 Cohesion: 0.10
@@ -1055,8 +1076,8 @@ Cohesion: 0.11
 Nodes (18): Appropriate to Context, Assess Delight Opportunities, Celebration Moments, Compound Over Time, Delight Amplifies, Never Blocks, Delight Principles, Delight Techniques, Easter Eggs & Hidden Delights (+10 more)
 
 ### Community 186 - ".claude/skills/impeccable/reference/live.md"
-Cohesion: 0.09
-Nodes (21): Cleanup, Drift-heal warning, Exit, First-time setup (config missing or invalid), Handle `accept`, Handle `discard`, Handle fallback, Handle `manual_edit_apply` (+13 more)
+Cohesion: 0.11
+Nodes (18): Cleanup, Exit, Handle `accept`, Handle `discard`, Handle fallback, Handle `manual_edit_apply`, Handle `prefetch`, Handle `steer` (+10 more)
 
 ### Community 187 - "Delight Techniques"
 Cohesion: 0.11
@@ -1170,6 +1191,10 @@ Nodes (16): 1. Read the screenshot (if present), 2. Wrap the element, 3. Load th
 Cohesion: 0.15
 Nodes (12): Amplify the Design, Assess Current State, Color Amplification, Composition Boldness, Design-System Lock, Motion & Animation, Plan Amplification, Register (+4 more)
 
+### Community 215 - "Extract Flow"
+Cohesion: 0.25
+Nodes (7): Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns, Step 3: Plan Extraction, Step 4: Extract & Enrich, Step 5: Migrate, Step 6: Document
+
 ### Community 216 - "Simplify the Design"
 Cohesion: 0.17
 Nodes (11): Assess Current State, Code Simplification, Content Simplification, Document Removed Complexity, Information Architecture, Interaction Simplification, Layout Simplification, Plan Simplification (+3 more)
@@ -1227,8 +1252,8 @@ Cohesion: 0.18
 Nodes (10): Assess Current State, Color Refinement, Composition Refinement, Motion Reduction, Plan Refinement, Refine the Design, Register, Simplification (+2 more)
 
 ### Community 230 - "check-rule-copies.js"
-Cohesion: 0.06
-Nodes (32): jobs, test, name, on, pull_request, push, branches, tags (+24 more)
+Cohesion: 0.08
+Nodes (23): jobs, test, name, on, pull_request, push, branches, tags (+15 more)
 
 ### Community 231 - "General rules"
 Cohesion: 0.18
@@ -1247,12 +1272,12 @@ Cohesion: 0.15
 Nodes (12): Backup cifrati e ripristino, Collegamento guidato con Instagram Login, Creazione di un nuovo cliente, Dati e aggiornamenti, Instagram e galleria, Manutenzione automatica, Produzione con Docker, Prova HTTP facoltativa (+4 more)
 
 ### Community 235 - "http.integration.ts"
-Cohesion: 0.11
-Nodes (18): append-arrays, append-string, Consent prompt template, CSP detection (first-time only), append-arrays, append-string, Consent prompt template, CSP detection (first-time only) (+10 more)
+Cohesion: 0.13
+Nodes (14): append-arrays, append-string, Consent prompt template, CSP detection (first-time only), appearanceAction, editor, fresh, get() (+6 more)
 
 ### Community 236 - "Improve Copy Systematically"
-Cohesion: 0.20
-Nodes (10): Button & CTA Text, Confirmation Dialogs, Empty States, Error Messages, Form Labels & Instructions, Help Text & Tooltips, Improve Copy Systematically, Loading States (+2 more)
+Cohesion: 0.07
+Nodes (24): Apply Clarity Principles, Assess Current Copy, Button & CTA Text, Confirmation Dialogs, Empty States, Error Messages, Form Labels & Instructions, Help Text & Tooltips (+16 more)
 
 ### Community 237 - "Craft Flow"
 Cohesion: 0.20
@@ -1306,6 +1331,10 @@ Nodes (14): scripts, admin:reset, backup, backup:restore, build, demo:dabaffo, d
 Cohesion: 0.22
 Nodes (9): 1. The Wall of Options, 2. The Memory Bridge, 3. The Hidden Navigation, 4. The Jargon Barrier, 5. The Visual Noise Floor, 6. The Inconsistent Pattern, 7. The Multi-Task Demand, 8. The Context Switch (+1 more)
 
+### Community 250 - "Android platform"
+Cohesion: 0.29
+Nodes (7): Android platform, Color & theming, Components & motion, Layout & structure, The Android slop test, Touch targets, Typography
+
 ### Community 251 - "Spec — Vestizione demo "assaggio di pub" (Chelsea House)"
 Cohesion: 0.22
 Nodes (8): Applicazione per area, Contenuti demo e stemma, Contesto e obiettivo, Fondazione, Fuori perimetro, Pannello admin, Spec — Vestizione demo "assaggio di pub" (Chelsea House), Verifica / criteri di accettazione
@@ -1354,9 +1383,17 @@ Nodes (8): Accessibility & Inclusion, Anti-references, Brand Personality, Design
 Cohesion: 0.25
 Nodes (8): 1. Impatient Power User: "Alex", 2. Confused First-Timer: "Jordan", 3. Accessibility-Dependent User: "Sam", 4. Deliberate Stress Tester: "Riley", 5. Distracted Mobile User: "Casey", Persona-Based Design Testing, Project-Specific Personas, Selecting Personas
 
+### Community 263 - "Generate Report"
+Cohesion: 0.29
+Nodes (7): Anti-Patterns Verdict, Audit Health Score, Detailed Findings by Severity, Executive Summary, Generate Report, Patterns & Systemic Issues, Positive Findings
+
 ### Community 264 - ".claude/skills/impeccable/reference/layout.md"
-Cohesion: 0.09
-Nodes (21): Android platform, Color & theming, Components & motion, Layout & structure, The Android slop test, Touch targets, Typography, Assess Current Layout (+13 more)
+Cohesion: 0.13
+Nodes (14): Assess Current Layout, Break Card Grid Monotony, Choose the Right Layout Tool, Create Visual Rhythm, Establish a Spacing System, Improve Layout Systematically, Live-mode signature params, Manage Depth & Elevation (+6 more)
+
+### Community 265 - "CSP detection (first-time only)"
+Cohesion: 0.29
+Nodes (7): append-arrays, append-string, Consent prompt template, CSP detection (first-time only), Drift-heal warning, First-time setup (config missing or invalid), Troubleshooting
 
 ### Community 266 - "Persona-Based Design Testing"
 Cohesion: 0.25
@@ -1490,10 +1527,6 @@ Nodes (3): Boundaries, Output, Scan
 Cohesion: 0.50
 Nodes (3): Boundaries, Output, Scan
 
-### Community 317 - "Extract Flow"
-Cohesion: 0.25
-Nodes (7): Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns, Step 3: Plan Extraction, Step 4: Extract & Enrich, Step 5: Migrate, Step 6: Document
-
 ### Community 318 - "normalizeGitHubEvent"
 Cohesion: 0.47
 Nodes (6): applyPatchText(), envProjectDir(), looksLikeApplyPatch(), normalizeGitHubEvent(), normalizeHookEvent(), parseGitHubToolArgs()
@@ -1503,8 +1536,8 @@ Cohesion: 0.24
 Nodes (13): buildSvelteExpressionTextMap(), buildSveltePropValuesFromLiveElement(), collectTextNodes(), elementMatchesOriginalMarkup(), escapeRegExp(), expressionTextMatcher(), findLiveElementForOriginalMarkup(), findLiveElementFromAnchorSnapshot() (+5 more)
 
 ### Community 320 - "Correctness under Ponytail: gate fixes + GPT-mini reproduction (2026-06-16)"
-Cohesion: 0.09
-Nodes (19): CHECKS, correctnessTimeoutMs(), exec(), { execSync }, extractBlocks(), fs, os, path (+11 more)
+Cohesion: 0.08
+Nodes (23): CHECKS, correctnessTimeoutMs(), exec(), { execSync }, extractBlocks(), fs, os, path (+15 more)
 
 ### Community 322 - "Q: Applicare gli interventi di sicurezza e rendere il sito riutilizzabile per altri locali"
 Cohesion: 0.40
@@ -1516,15 +1549,11 @@ Nodes (7): author, description, name, provides_commands, provides_hooks, provide
 
 ### Community 325 - "aspetto/azioni.ts"
 Cohesion: 0.11
-Nodes (20): salvaAspetto(), asset(), relative(), Aspetto(), PaginaImpostazioni(), LayoutPannello(), metadata, gruppi (+12 more)
+Nodes (19): salvaAspetto(), asset(), relative(), Aspetto(), PaginaImpostazioni(), LayoutPannello(), metadata, gruppi (+11 more)
 
 ### Community 326 - "Android platform"
 Cohesion: 0.08
-Nodes (22): Android platform, Color & theming, Components & motion, Layout & structure, The Android slop test, Touch targets, Typography, 1. Accessibility (A11y) (+14 more)
-
-### Community 328 - "Improve Typography Systematically"
-Cohesion: 0.33
-Nodes (6): Establish Hierarchy, Fix Readability, Font Selection, Improve Typography Systematically, Refine Details, Weight Consistency
+Nodes (23): 1. Accessibility (A11y), 2. Performance, 3. Theming, 4. Responsive Design, 5. Anti-Patterns (CRITICAL), Anti-Patterns Verdict, Audit Health Score, Detailed Findings by Severity (+15 more)
 
 ### Community 329 - "button.tsx"
 Cohesion: 0.40
@@ -1543,22 +1572,22 @@ Cohesion: 0.60
 Nodes (5): applyLegacyDeferredAcceptsOnStartup(), applyDeferredSvelteComponentAccepts(), deferredAcceptsPath(), readDeferredAccepts(), writeDeferredAccept()
 
 ## Knowledge Gaps
-- **27 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **26 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `CSP detection (first-time only)` connect `http.integration.ts` to `.claude/skills/impeccable/reference/live.md`?**
-  _High betweenness centrality (0.104) - this node is a cross-community bridge._
+- **Why does `headers()` connect `http.integration.ts` to `CSP detection (first-time only)`?**
+  _High betweenness centrality (0.147) - this node is a cross-community bridge._
 - **Should `.claude/skills/impeccable/scripts/live-browser.js` be split into smaller, more focused modules?**
   _Cohesion score 0.03197674418604651 - nodes in this community are weakly interconnected._
-- **Why does `First-time setup (config missing or invalid)` connect `.claude/skills/impeccable/reference/live.md` to `http.integration.ts`?**
-  _High betweenness centrality (0.104) - this node is a cross-community bridge._
+- **Why does `CSP detection (first-time only)` connect `CSP detection (first-time only)` to `http.integration.ts`?**
+  _High betweenness centrality (0.085) - this node is a cross-community bridge._
 - **Should `.opencode/skills/impeccable/scripts/live-browser.js` be split into smaller, more focused modules?**
   _Cohesion score 0.03197674418604651 - nodes in this community are weakly interconnected._
+- **Why does `First-time setup (config missing or invalid)` connect `CSP detection (first-time only)` to `.claude/skills/impeccable/reference/live.md`?**
+  _High betweenness centrality (0.085) - this node is a cross-community bridge._
 - **Should `.opencode/skills/impeccable/scripts/detector/rules/checks.mjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.04366700715015322 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.04487004103967168 - nodes in this community are weakly interconnected._
 - **Should `.claude/skills/impeccable/scripts/detector/rules/checks.mjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.04330392943063352 - nodes in this community are weakly interconnected._
-- **Should `.claude/skills/impeccable/scripts/detector/browser/injected/index.mjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.06142410015649452 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.04090989243519661 - nodes in this community are weakly interconnected._

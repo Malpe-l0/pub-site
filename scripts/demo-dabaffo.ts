@@ -6,6 +6,7 @@ import fs from 'node:fs'
 import sharp from 'sharp'
 import { apriDatabase } from '../lib/database.ts'
 import { hashPassword } from '../lib/security.ts'
+import { BIRRE_STORICHE } from '../lib/branding.ts'
 
 const dir = process.argv[2]
 if (!dir) throw new Error('Uso: npm run demo:dabaffo -- /percorso/cartella-nuova')
@@ -104,10 +105,40 @@ db.prepare("INSERT INTO eventi (titolo, data_ora, descrizione, immagine, settima
 db.prepare('UPDATE popup SET attivo=1, titolo=?, messaggio=?, data_inizio=NULL, data_fine=NULL WHERE id=1')
   .run('Giovedì Universitario', 'Ogni giovedì, 19.30 — 22.30: birra bionda alla spina 0,4 l a €4 e spritz a €4. Tutta la sera hamburger con patatine e drink, due al prezzo di uno.')
 
+// Immagini: logo, le tre foto di Aspetto e i loghi delle birre impostati in modo
+// esplicito (così si vedono anche nel pannello), le sei foto della Galleria caricate.
+const pubblica = path.join(import.meta.dirname, '..', 'public')
+fs.copyFileSync(path.join(pubblica, 'dabaffo', 'baffi.svg'), path.join(uploads, 'logo-baffi.svg'))
+const galleria: [string, string][] = [
+  ['facciata', 'L’insegna di Viale Rivalta in una sera d’autunno'],
+  ['spine', 'Le spine al bancone'],
+  ['tagliere', 'Il tagliere con una Hobgoblin'],
+  ['guinness', 'Una pinta di Guinness'],
+  ['salumi', 'Salumi e formaggi del Beer Board'],
+  ['stemma', 'Lo stemma storico della Birreria Chelsea House, 1993'],
+]
+const nuovaFoto = db.prepare('INSERT INTO foto_galleria (file, didascalia, ordine) VALUES (?, ?, ?)')
+for (const [i, [nome, didascalia]] of galleria.entries()) {
+  const file = `galleria-${nome}.webp`
+  await sharp(path.join(pubblica, 'taproom', `dabaffo-${nome}.jpg`)).rotate().resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 82 }).toFile(path.join(uploads, file))
+  nuovaFoto.run(file, didascalia, i)
+}
+db.prepare("UPDATE galleria_config SET fonte='manuale' WHERE id=1").run()
+
 const orari = [{ giorni: 'Lun — Gio', orario: '19.30 — 02.00' }, { giorni: 'Ven — Sab', orario: '19.30 — 02.30' }, { giorni: 'Dom', orario: '19.30 — 02.00' }]
+const branding = {
+  legacy: true,
+  logo: '/uploads/logo-baffi.svg',
+  hero: '/taproom/dabaffo-tagliere.jpg', heroAlt: 'Tagliere di salumi e formaggi con una birra',
+  fotoEventi: '/taproom/dabaffo-spine.jpg',
+  fotoStoria: '/taproom/dabaffo-guinness.jpg',
+  riquadroCategoria: board,
+  birre: BIRRE_STORICHE,
+  sezioni: { birre: true, menu: true, galleria: true, eventi: true, servizi: false },
+}
 db.prepare('UPDATE impostazioni SET nome_pub=?, indirizzo=?, telefono=?, instagram=?, orari=?, branding_json=? WHERE id=1').run(
   'da Baffo', 'Viale Domenico Rivalta, 99/a — 40026 Imola (BO)', '353 424 4804', 'https://www.instagram.com/dabaffo_britishpub/',
-  JSON.stringify(orari), JSON.stringify({ legacy: true, riquadroCategoria: board }))
+  JSON.stringify(orari), JSON.stringify(branding))
 db.prepare("INSERT INTO admin_users (username,password_hash,role,created_at) VALUES ('admin',?,'owner',?)").run(await hashPassword('demo-dabaffo-2026'), Date.now())
 db.close()
 console.log(`Dati di prova pronti in ${dir}. Pannello: utente admin, password demo-dabaffo-2026 (solo per questa cartella di prova).`)
