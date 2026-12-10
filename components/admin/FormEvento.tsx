@@ -24,6 +24,18 @@ export function FormEvento({
       </p>
       <p>
         <label>
+          Ora di fine (facoltativa)
+          <input type="time" name="oraFine" defaultValue={evento?.oraFine ?? ''} />
+        </label>
+      </p>
+      <p>
+        <label>
+          <input type="checkbox" name="settimanale" defaultChecked={evento?.settimanale ?? false} /> Si ripete ogni
+          settimana, nello stesso giorno e alla stessa ora
+        </label>
+      </p>
+      <p>
+        <label>
           Descrizione (facoltativa)
           <textarea name="descrizione" defaultValue={evento?.descrizione ?? ''} rows={3} />
         </label>

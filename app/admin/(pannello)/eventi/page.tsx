@@ -26,7 +26,7 @@ export default async function PaginaEventiAdmin() {
           {eventi.map((evento) => (
             <li key={evento.id}>
               {evento.titolo} — {formattaDataOra(evento.dataOra)}
-              {evento.dataOra < adesso && ' (passato, non visibile sul sito)'}{' '}
+              {evento.settimanale ? ' (ogni settimana)' : evento.dataOra < adesso && ' (passato, non visibile sul sito)'}{' '}
               <Link href={`/admin/eventi/${evento.id}`}>Modifica</Link>{' '}
               <details style={{ display: 'inline-block' }} className="pericolo">
                 <summary>Elimina</summary>

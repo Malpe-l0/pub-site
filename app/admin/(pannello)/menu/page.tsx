@@ -29,13 +29,24 @@ export default async function PaginaMenuAdmin() {
             Posizione (numero basso = più in alto)
             <input type="number" name="ordine" defaultValue={categorie.length} />
           </label>
+          <label>
+            <input type="checkbox" name="bevanda" /> È una categoria di bevande (sul sito va a destra)
+          </label>
+          <label>
+            Filtro sul sito (facoltativo: categorie con lo stesso filtro si vedono insieme)
+            <input name="gruppo" maxLength={60} placeholder="Es. Ciabatte & Pinse" />
+          </label>
+          <label>
+            Nota sotto il titolo (facoltativa)
+            <input name="nota" maxLength={200} placeholder="Es. Calice — bottiglia" />
+          </label>
           <button>Crea categoria</button>
         </form>
       </details>
 
       {categorie.map((categoria) => (
         <section key={categoria.id} aria-labelledby={`categoria-${categoria.id}`} className="mt-10">
-          <h2 id={`categoria-${categoria.id}`}>{categoria.nome}</h2>
+          <h2 id={`categoria-${categoria.id}`}>{categoria.nome}{categoria.gruppo && categoria.gruppo !== categoria.nome && ` · filtro “${categoria.gruppo}”`}{categoria.bevanda && ' · bevande'}</h2>
 
           {categoria.voci.length === 0 ? (
             <p>Nessuna voce.</p>
@@ -47,7 +58,7 @@ export default async function PaginaMenuAdmin() {
                   className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"
                 >
                   <span>
-                    {voce.nome} — {euro.format(voce.prezzoCentesimi / 100)}
+                    {voce.nome} — {euro.format(voce.prezzoCentesimi / 100)}{voce.prezzo2Centesimi !== null && ` / ${euro.format(voce.prezzo2Centesimi / 100)}`}
                     {!voce.disponibile && <em> (nascosta dal sito)</em>}
                   </span>
                   <span className="flex flex-wrap items-baseline gap-x-4">
@@ -93,6 +104,18 @@ export default async function PaginaMenuAdmin() {
               <label>
                 Posizione (numero basso = più in alto)
                 <input type="number" name="ordine" defaultValue={categoria.ordine} />
+              </label>
+              <label>
+                <input type="checkbox" name="bevanda" defaultChecked={categoria.bevanda} /> È una categoria di
+                bevande (sul sito va a destra)
+              </label>
+              <label>
+                Filtro sul sito (facoltativo: categorie con lo stesso filtro si vedono insieme)
+                <input name="gruppo" maxLength={60} defaultValue={categoria.gruppo} placeholder="Es. Ciabatte & Pinse" />
+              </label>
+              <label>
+                Nota sotto il titolo (facoltativa)
+                <input name="nota" maxLength={200} defaultValue={categoria.nota} placeholder="Es. Calice — bottiglia" />
               </label>
               <button>Salva</button>
             </form>

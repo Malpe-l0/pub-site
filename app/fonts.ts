@@ -1,7 +1,6 @@
-import { Cinzel, EB_Garamond, Geist, Geist_Mono } from 'next/font/google'
+import { Geist, Geist_Mono, Josefin_Sans, Libre_Caslon_Display, Libre_Caslon_Text } from 'next/font/google'
 
-// Sistema pubblico "shadcn": Geist (sans) per testo e titoli, Geist Mono per
-// prezzi e numeri. Anche il pannello usa Geist per rendere leggibili i controlli.
+// Pannello admin: Geist (sans) per testi e controlli, Geist Mono per numeri.
 export const geistSans = Geist({
   subsets: ['latin'],
   variable: '--font-geist-sans',
@@ -12,16 +11,23 @@ export const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
 })
 
-// Font del pannello admin (invariati): Cinzel (display) + EB Garamond (testo).
-export const cinzel = Cinzel({
-  weight: ['400', '500', '600', '700'],
+// Sito pubblico da Baffo (design system "Devonshire"): insegna, testo e maiuscoletto.
+// Incorporati da next/font: il browser non contatta Google.
+export const caslonDisplay = Libre_Caslon_Display({
+  weight: '400',
   subsets: ['latin'],
-  variable: '--font-oswald',
+  variable: '--font-caslon-display',
 })
 
-export const ebGaramond = EB_Garamond({
-  weight: ['400', '500', '600'],
+export const caslonText = Libre_Caslon_Text({
+  weight: ['400', '700'],
   style: ['normal', 'italic'],
   subsets: ['latin'],
-  variable: '--font-mulish',
+  variable: '--font-caslon-text',
+})
+
+export const josefinSans = Josefin_Sans({
+  weight: ['300', '400', '600'],
+  subsets: ['latin'],
+  variable: '--font-josefin',
 })

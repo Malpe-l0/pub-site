@@ -1,15 +1,14 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { Button } from '@/components/ui/button'
 
 const CHIAVE_STORAGE = 'popup-avviso-chiuso'
 
 /**
- * Avviso a tutto schermo (pausa estiva ecc.). Usa l'elemento nativo <dialog>:
- * overlay, centratura e chiusura con Esc funzionano senza CSS.
- * Una volta chiuso non riappare nella stessa sessione di navigazione, ma un
- * avviso con testo diverso viene mostrato di nuovo.
+ * Avviso del pannello (Popup), con l'aspetto del Modal del design. Usa il
+ * <dialog> nativo: overlay, centratura, focus e chiusura con Esc li gestisce il
+ * browser. Una volta chiuso non riappare nella stessa sessione di navigazione,
+ * ma un avviso con testo diverso viene mostrato di nuovo.
  */
 export function Popup({
   titolo,
@@ -32,14 +31,20 @@ export function Popup({
   const ricordaChiusura = () => sessionStorage.setItem(CHIAVE_STORAGE, chiave)
 
   return (
-    <dialog ref={dialogo} onClose={ricordaChiusura} aria-labelledby="popup-titolo">
-      <h2 id="popup-titolo" className="text-lg font-semibold tracking-tight">
-        {titolo}
-      </h2>
-      {messaggio && <p className="text-muted-foreground mt-2 text-sm leading-6">{messaggio}</p>}
-      <form method="dialog" className="mt-6 flex justify-end">
-        <Button type="submit">{testoChiudi}</Button>
-      </form>
+    <dialog
+      ref={dialogo}
+      className="db-popup"
+      onClose={ricordaChiusura}
+      onClick={(e) => { if (e.target === dialogo.current) dialogo.current?.close() }}
+      aria-labelledby="popup-titolo"
+    >
+      <div className="db-popup-box">
+        <form method="dialog">
+          <button type="submit" className="db-popup-chiudi" aria-label={testoChiudi}>×</button>
+        </form>
+        <h2 id="popup-titolo">{titolo}</h2>
+        {messaggio && <p>{messaggio}</p>}
+      </div>
     </dialog>
   )
 }

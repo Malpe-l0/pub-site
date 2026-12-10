@@ -23,6 +23,11 @@ export async function salvaAspetto(form: FormData) {
   const next = { ...brand, colore, font: form.get('font') === 'serif' ? 'serif' as const : 'sans' as const }
   next.logo = await asset('logo', brand.logo, 400)
   next.hero = await asset('hero', brand.hero, 1800)
+  next.fotoEventi = await asset('fotoEventi', brand.fotoEventi, 1800)
+  next.fotoStoria = await asset('fotoStoria', brand.fotoStoria, 1400)
+  if (![next.hero, next.fotoEventi, next.fotoStoria].every(assetValido)) throw new Error('Immagine non valida')
+  next.riquadroCategoria = Number(testo(form, 'riquadroCategoria', 12) || 0)
+  if (!Number.isSafeInteger(next.riquadroCategoria) || next.riquadroCategoria < 0) throw new Error('Categoria non valida')
   next.heroAlt = testo(form, 'heroAlt', 250)
   for (const key of Object.keys(next.sezioni) as (keyof typeof next.sezioni)[]) next.sezioni[key] = form.get(`sezione_${key}`) === 'on'
   for (const lang of ['it','en'] as const) for (const key of Object.keys(CAMPI_TESTO)) {
@@ -40,7 +45,13 @@ export async function salvaAspetto(form: FormData) {
     if (!nome) { if (brand.birre[i]?.logo.startsWith('/uploads/')) await eliminaFoto(brand.birre[i].logo.slice(9)); continue }
     const logo = await asset(`birra_${i}`, brand.birre[i]?.logo || '', 400)
     if (!assetValido(logo)) throw new Error('Immagine non valida')
-    beers.push({ nome, stile: testo(form, `birra_${i}_stile`, 100), logo })
+    beers.push({
+      nome, stile: testo(form, `birra_${i}_stile`, 100), logo,
+      descrizione: testo(form, `birra_${i}_descrizione`, 300),
+      gradazione: testo(form, `birra_${i}_gradazione`, 12),
+      piccola: testo(form, `birra_${i}_piccola`, 20),
+      media: testo(form, `birra_${i}_media`, 20),
+    })
   }
   next.birre = beers
   db.prepare('UPDATE impostazioni SET branding_json=? WHERE id=1').run(JSON.stringify(next))

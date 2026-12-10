@@ -145,6 +145,17 @@ CREATE TABLE IF NOT EXISTS foto_instagram (
       -- Le vecchie scadenze erano stime di 60 giorni, non dati verificati da Meta.
       UPDATE instagram_stato SET token_scade_il=NULL;
     `) },
+    // Design da Baffo: menu diviso tra cibo e bevande, categorie raggruppate sotto
+    // un filtro con una nota, secondo prezzo facoltativo (calice — bottiglia),
+    // eventi che si ripetono ogni settimana.
+    (db) => { db.exec(`
+      ALTER TABLE categorie ADD COLUMN bevanda INTEGER NOT NULL DEFAULT 0;
+      ALTER TABLE categorie ADD COLUMN gruppo TEXT NOT NULL DEFAULT '';
+      ALTER TABLE categorie ADD COLUMN nota TEXT NOT NULL DEFAULT '';
+      ALTER TABLE voci_menu ADD COLUMN prezzo2_centesimi INTEGER;
+      ALTER TABLE eventi ADD COLUMN settimanale INTEGER NOT NULL DEFAULT 0;
+      ALTER TABLE eventi ADD COLUMN ora_fine TEXT NOT NULL DEFAULT '';
+    `) },
   ]
   const latest = (db.prepare('SELECT MAX(version) AS v FROM schema_migrations').get() as {v:number|null}).v || 0
   if (latest > migrations.length) throw new Error('Database più recente del codice: aggiorna l’applicazione.')

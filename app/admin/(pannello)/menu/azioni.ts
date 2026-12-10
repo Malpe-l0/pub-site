@@ -5,7 +5,7 @@ import { richiediAdmin, registraAudit } from '@/lib/auth'
 import { db } from '@/lib/db'
 import { getVoceMenu } from '@/lib/dati'
 import { eliminaFoto, fileDaForm } from '@/lib/upload'
-import { testo, numero, prezzo } from '@/lib/form'
+import { testo, numero, prezzo, prezzoFacoltativo } from '@/lib/form'
 
 // --- Categorie ---
 
@@ -13,9 +13,12 @@ export async function creaCategoria(formData: FormData) {
   const amministratore = await richiediAdmin()
   const nome = testo(formData, 'nome')
   if (nome) {
-    db.prepare('INSERT INTO categorie (nome, ordine) VALUES (?, ?)').run(
+    db.prepare('INSERT INTO categorie (nome, ordine, bevanda, gruppo, nota) VALUES (?, ?, ?, ?, ?)').run(
       nome,
-      numero(formData, 'ordine')
+      numero(formData, 'ordine'),
+      formData.get('bevanda') === 'on' ? 1 : 0,
+      testo(formData, 'gruppo', 60),
+      testo(formData, 'nota', 200)
     )
   }
   registraAudit('menu.creaCategoria', amministratore.id)
@@ -26,9 +29,12 @@ export async function aggiornaCategoria(formData: FormData) {
   const amministratore = await richiediAdmin()
   const nome = testo(formData, 'nome')
   if (nome) {
-    db.prepare('UPDATE categorie SET nome = ?, ordine = ? WHERE id = ?').run(
+    db.prepare('UPDATE categorie SET nome = ?, ordine = ?, bevanda = ?, gruppo = ?, nota = ? WHERE id = ?').run(
       nome,
       numero(formData, 'ordine'),
+      formData.get('bevanda') === 'on' ? 1 : 0,
+      testo(formData, 'gruppo', 60),
+      testo(formData, 'nota', 200),
       numero(formData, 'id')
     )
   }
@@ -57,15 +63,17 @@ export async function creaVoce(formData: FormData) {
   if (!nome) redirect('/admin/menu')
 
   const prezzoCentesimi = prezzo(formData)
+  const prezzo2Centesimi = prezzoFacoltativo(formData, 'prezzo2')
   const foto = await fileDaForm(formData, 'foto', 800, null)
 
   db.prepare(
-    `INSERT INTO voci_menu (nome, descrizione, prezzo_centesimi, categoria_id, disponibile, ordine, foto)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`
+    `INSERT INTO voci_menu (nome, descrizione, prezzo_centesimi, prezzo2_centesimi, categoria_id, disponibile, ordine, foto)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
   ).run(
     nome,
     testo(formData, 'descrizione'),
     prezzoCentesimi,
+    prezzo2Centesimi,
     numero(formData, 'categoriaId'),
     formData.get('disponibile') === 'on' ? 1 : 0,
     numero(formData, 'ordine'),
@@ -83,17 +91,19 @@ export async function aggiornaVoce(formData: FormData) {
   if (!esistente || !nome) redirect('/admin/menu')
 
   const prezzoCentesimi = prezzo(formData)
+  const prezzo2Centesimi = prezzoFacoltativo(formData, 'prezzo2')
   const foto = await fileDaForm(formData, 'foto', 800, esistente.foto)
 
   db.prepare(
     `UPDATE voci_menu
-     SET nome = ?, descrizione = ?, prezzo_centesimi = ?, categoria_id = ?,
+     SET nome = ?, descrizione = ?, prezzo_centesimi = ?, prezzo2_centesimi = ?, categoria_id = ?,
          disponibile = ?, ordine = ?, foto = ?
      WHERE id = ?`
   ).run(
     nome,
     testo(formData, 'descrizione'),
     prezzoCentesimi,
+    prezzo2Centesimi,
     numero(formData, 'categoriaId'),
     formData.get('disponibile') === 'on' ? 1 : 0,
     numero(formData, 'ordine'),

@@ -21,7 +21,7 @@ test('migrazioni idempotenti e dati preesistenti conservati', t=>{
   db.prepare('UPDATE impostazioni SET nome_pub=? WHERE id=1').run('Locale esistente')
   const second=apriDatabase(dir)
   assert.equal((second.prepare('SELECT nome_pub FROM impostazioni').get() as {nome_pub:string}).nome_pub,'Locale esistente')
-  assert.equal((second.prepare('SELECT count(*) AS n FROM schema_migrations').get() as {n:number}).n,3)
+  assert.equal((second.prepare('SELECT count(*) AS n FROM schema_migrations').get() as {n:number}).n,4)
   second.close()
 })
 test('migra un database precedente senza stile_sito e mantiene le categorie', t=>{

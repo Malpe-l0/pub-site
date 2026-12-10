@@ -12,10 +12,14 @@ export function numero(formData: FormData, nome: string): number {
   if (!Number.isSafeInteger(n) || n < 0 || n > 1000000000) throw new Error('Numero non valido')
   return n
 }
-export function prezzo(formData: FormData): number {
-  const value = testo(formData, 'prezzo', 16)
+export function prezzo(formData: FormData, nome = 'prezzo'): number {
+  const value = testo(formData, nome, 16)
   if (!/^\d{1,6}([.,]\d{1,2})?$/.test(value)) throw new Error('Prezzo non valido')
   return Math.round(Number(value.replace(',', '.')) * 100)
+}
+/** Prezzo facoltativo: campo vuoto = nessun prezzo. */
+export function prezzoFacoltativo(formData: FormData, nome: string): number | null {
+  return testo(formData, nome, 16) === '' ? null : prezzo(formData, nome)
 }
 export function urlSicuro(value: string): string {
   if (!value) return ''
