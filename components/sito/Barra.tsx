@@ -25,7 +25,6 @@ export function Barra({ voci, t, lang, logo, nome, telefono, home }: {
   const [scorso, setScorso] = useState(false)
   const [eventi, setEventi] = useState(false)
   const [chiare, setChiare] = useState<string[]>([])
-  const [sfondoChiaro, setSfondoChiaro] = useState(false)
   const [aperta, setAperta] = useState(false)
   const barra = useRef<HTMLElement>(null)
   const burger = useRef<HTMLButtonElement>(null)
@@ -47,9 +46,6 @@ export function Barra({ voci, t, lang, logo, nome, telefono, home }: {
         return zone.filter(({ r }) => x >= r.left && x < r.right && y >= r.top && y < r.bottom).pop()?.chiara ?? false
       }).map((el) => el.dataset.navItem ?? '')
       setChiare((prima) => (prima.join() === nuove.join() ? prima : nuove))
-      // Il vetro dietro la barra segue la maggioranza delle voci visibili: chiaro sopra le sezioni crema.
-      const visibili = voci.filter((el) => el.offsetParent !== null && !el.hasAttribute('data-nascosta')).length
-      setSfondoChiaro(visibili > 0 && nuove.length * 2 >= visibili)
     }
     const pianifica = () => { if (!frame) frame = requestAnimationFrame(misura) }
     misura()
@@ -68,7 +64,7 @@ export function Barra({ voci, t, lang, logo, nome, telefono, home }: {
   const cambio = `${percorsoAttuale.replace(/^\/en(?=\/|$)/, '') || '/'}?lingua=${altra}`
 
   return (
-    <header ref={barra} className="db-header" data-scorso={scorso ? 'si' : undefined} data-eventi={eventi ? 'on' : undefined} data-aperta={aperta ? 'si' : undefined} data-sfondo={sfondoChiaro && !aperta ? 'chiaro' : undefined}
+    <header ref={barra} className="db-header" data-scorso={scorso ? 'si' : undefined} data-eventi={eventi ? 'on' : undefined} data-aperta={aperta ? 'si' : undefined}
       onKeyDown={(e) => { if (e.key === 'Escape' && aperta) { setAperta(false); burger.current?.focus() } }}>
       <div className="db-nav-row">
         <nav aria-label={t.principale} className="db-nav-links">

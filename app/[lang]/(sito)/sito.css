@@ -101,18 +101,19 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 
 /* ---------- Barra in alto ---------- */
 .db-header { position: sticky; top: 0; z-index: 50; height: 0; pointer-events: none; color: var(--fg-on-green); }
-/* Vetro dietro la barra: compare piano mentre scorri e sfuma verso il basso, senza bordo netto. */
+/* Vetro dietro la barra: solo sfocatura, senza una tinta che cambia. Il colore della
+   sezione sotto passa attraverso il vetro, quindi il confine tra due sezioni scorre
+   sotto la barra in modo continuo, ammorbidito dalla sfocatura. Compare piano
+   scorrendo e sfuma verso il basso. */
 .db-nav-row::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: calc(var(--nav-h) + 34px); z-index: -1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(20, 17, 13, 0.34), rgba(20, 17, 13, 0.16));
-  -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
+  background: rgba(127, 120, 104, 0.06);
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
-  opacity: 0; transition: opacity var(--dur-slow) var(--ease), background var(--dur-slow) var(--ease); }
+  opacity: 0; transition: opacity var(--dur-slow) var(--ease); }
 .db-header[data-scorso='si'] .db-nav-row::before, .db-header[data-aperta='si'] .db-nav-row::before { opacity: 1; }
-.db-header[data-sfondo='chiaro'] .db-nav-row::before { background: linear-gradient(180deg, rgba(244, 236, 219, 0.78), rgba(244, 236, 219, 0.42)); }
 .db-header-chiaro .db-nav-row::before { display: none; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .db-nav-row::before { background: linear-gradient(180deg, rgba(20, 17, 13, 0.6), rgba(20, 17, 13, 0.3)); }
-  .db-header[data-sfondo='chiaro'] .db-nav-row::before { background: linear-gradient(180deg, rgba(244, 236, 219, 0.92), rgba(244, 236, 219, 0.6)); }
+  .db-nav-row::before { display: none; }
 }
 .db-nav-row { position: relative; z-index: 2; height: var(--nav-h); display: grid; align-items: center; padding: 0 26px;
   grid-template-columns: 15% 27% 16% calc(42% - 195px) 0% 195px;
@@ -124,7 +125,7 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 }
 .db-nav-links { display: contents; }
 .db-sito .db-nav-link { pointer-events: auto; justify-self: center; padding: 12px 0; font: var(--text-caps); font-size: clamp(14px, 1.65vw, 18px); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-on-green); text-shadow: 0 1px 8px rgba(20, 17, 13, 0.55); text-decoration: none; white-space: nowrap;
-  transition: color var(--dur) var(--ease), opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease), visibility var(--dur-slow) var(--ease); }
+  transition: color 120ms linear, text-shadow 120ms linear, opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease), visibility var(--dur-slow) var(--ease); }
 .db-sito .db-nav-link:first-child { justify-self: start; }
 .db-sito .db-nav-link:hover { color: var(--dv-brass); }
 .db-sito .db-nav-link[data-tono='chiaro'], .db-sito .db-burger[data-tono='chiaro'] { color: var(--dv-green-700); text-shadow: none; }
