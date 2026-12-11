@@ -1086,9 +1086,9 @@
     "semantic_hash": ""
   },
   "lib/dizionario.ts": {
-    "mtime": 1796940782.1942,
-    "seen": 1796941023.1579423,
-    "ast_hash": "fbe2410d9d85be853be3d20d32df8476",
+    "mtime": 1796975607.1011047,
+    "seen": 1797015365.8984125,
+    "ast_hash": "e9bd63fcca6e9e4f23064253d081e00e",
     "semantic_hash": ""
   },
   "lib/form.ts": {
@@ -2754,15 +2754,15 @@
     "semantic_hash": ""
   },
   "app/[lang]/(sito)/sito.css": {
-    "mtime": 1796940984.0867264,
-    "seen": 1796941023.1578734,
-    "ast_hash": "d427cf76161e56132c73855038991b84",
+    "mtime": 1797015294.7543168,
+    "seen": 1797015365.8983498,
+    "ast_hash": "b3ba6eea7466c79ccbf955add5af15ed",
     "semantic_hash": ""
   },
   "components/sito/Barra.tsx": {
-    "mtime": 1796937239.5218427,
-    "seen": 1796937789.0406342,
-    "ast_hash": "e4f54e96a5830d4bb0d64b1cd10d160a",
+    "mtime": 1797015294.7538755,
+    "seen": 1797015365.8983905,
+    "ast_hash": "35634976130d26fffb72664739f97b33",
     "semantic_hash": ""
   },
   "components/sito/GalleriaFoto.tsx": {

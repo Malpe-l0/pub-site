@@ -1,7 +1,7 @@
-# Graph Report - pub-site  (2026-12-10)
+# Graph Report - pub-site  (2026-12-11)
 
 ## Corpus Check
-- 449 files · ~607,023 words
+- 449 files · ~607,168 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 17 file(s) not represented in the graph (top: (none) 6, .toml 6, .example 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `42372afd`
+- Built from commit: `d81f8689`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1562,12 +1562,12 @@ Nodes (5): Button(), ButtonProps, buttonVariants, class-variance-authority@^0.7.
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `First-time setup (config missing or invalid)` connect `.opencode/skills/impeccable/reference/live.md` to `http.integration.ts`?**
-  _High betweenness centrality (0.098) - this node is a cross-community bridge._
+- **Why does `CSP detection (first-time only)` connect `http.integration.ts` to `.opencode/skills/impeccable/reference/live.md`?**
+  _High betweenness centrality (0.101) - this node is a cross-community bridge._
 - **Should `.claude/skills/impeccable/scripts/live-browser.js` be split into smaller, more focused modules?**
   _Cohesion score 0.03197674418604651 - nodes in this community are weakly interconnected._
-- **Why does `CSP detection (first-time only)` connect `http.integration.ts` to `.opencode/skills/impeccable/reference/live.md`?**
-  _High betweenness centrality (0.097) - this node is a cross-community bridge._
+- **Why does `First-time setup (config missing or invalid)` connect `.opencode/skills/impeccable/reference/live.md` to `http.integration.ts`?**
+  _High betweenness centrality (0.101) - this node is a cross-community bridge._
 - **Should `.opencode/skills/impeccable/scripts/live-browser.js` be split into smaller, more focused modules?**
   _Cohesion score 0.03197674418604651 - nodes in this community are weakly interconnected._
 - **Should `.opencode/skills/impeccable/scripts/detector/rules/checks.mjs` be split into smaller, more focused modules?**
