@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ['better-sqlite3', 'sharp'],
   poweredByHeader: false,
   logging: { serverFunctions: false, incomingRequests: { ignore: [/\/admin\/instagram\/callback/] } },
-  experimental: { serverActions: { bodySizeLimit: '45mb' } },
+  experimental: { serverActions: { bodySizeLimit: '45mb' }, globalNotFound: true },
   async headers() {
     return [{ source: '/:path*', headers: [
       { key: 'X-Content-Type-Options', value: 'nosniff' },
