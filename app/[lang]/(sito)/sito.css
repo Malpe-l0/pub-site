@@ -101,6 +101,20 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 
 /* ---------- Barra in alto ---------- */
 .db-header { position: sticky; top: 0; z-index: 50; height: 0; pointer-events: none; color: var(--fg-on-green); }
+/* Vetro dietro la barra: solo sfocatura, senza una tinta che cambia. Il colore della
+   sezione sotto passa attraverso il vetro, quindi il confine tra due sezioni scorre
+   sotto la barra in modo continuo, ammorbidito dalla sfocatura. Compare piano
+   scorrendo e sfuma verso il basso. */
+.db-nav-row::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: calc(var(--nav-h) + 34px); z-index: -1; pointer-events: none;
+  background: rgba(127, 120, 104, 0.06);
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  opacity: 0; transition: opacity var(--dur-slow) var(--ease); }
+.db-header[data-scorso='si'] .db-nav-row::before, .db-header[data-aperta='si'] .db-nav-row::before { opacity: 1; }
+.db-header-chiaro .db-nav-row::before { display: none; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .db-nav-row::before { display: none; }
+}
 .db-nav-row { position: relative; z-index: 2; height: var(--nav-h); display: grid; align-items: center; padding: 0 26px;
   grid-template-columns: 15% 27% 16% calc(42% - 195px) 0% 195px;
   transition: grid-template-columns var(--dur-slow) var(--ease); }
@@ -111,7 +125,7 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 }
 .db-nav-links { display: contents; }
 .db-sito .db-nav-link { pointer-events: auto; justify-self: center; padding: 12px 0; font: var(--text-caps); font-size: clamp(14px, 1.65vw, 18px); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-on-green); text-shadow: 0 1px 8px rgba(20, 17, 13, 0.55); text-decoration: none; white-space: nowrap;
-  transition: color var(--dur) var(--ease), opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease), visibility var(--dur-slow) var(--ease); }
+  transition: color 120ms linear, text-shadow 120ms linear, opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease), visibility var(--dur-slow) var(--ease); }
 .db-sito .db-nav-link:first-child { justify-self: start; }
 .db-sito .db-nav-link:hover { color: var(--dv-brass); }
 .db-sito .db-nav-link[data-tono='chiaro'], .db-sito .db-burger[data-tono='chiaro'] { color: var(--dv-green-700); text-shadow: none; }
@@ -304,6 +318,39 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 .db-popup h2 { margin: 0 0 20px; font: 400 36px/1.1 var(--font-display); }
 .db-popup p { margin: 0; font: var(--text-body); white-space: pre-line; }
 .db-popup-chiudi { position: absolute; top: 18px; right: 22px; padding: 0; border: 0; background: none; cursor: pointer; font: 300 30px/1 var(--font-caps); color: var(--fg-on-green); }
+
+/* ---------- Dati legali nel piede pagina ---------- */
+.db-legali { margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; font: var(--text-body); font-size: 14px; color: var(--fg-on-green-2); }
+.db-legali p { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
+.db-sito .db-legali a, .db-link-preferenze { color: var(--fg-on-green-2); text-decoration: underline; text-underline-offset: 4px; font: inherit; }
+.db-sito .db-legali a:hover, .db-link-preferenze:hover { color: var(--dv-brass); }
+.db-link-preferenze { padding: 0; border: 0; background: none; cursor: pointer; }
+.db-footer-semplice .db-legali { margin-top: 10px; }
+.db-sito .db-footer-semplice .db-legali a { font: inherit; letter-spacing: normal; text-transform: none; color: var(--fg-on-green-2); }
+
+/* ---------- Banner dei cookie (stile del Modal del design) ---------- */
+.db-consenso[hidden] { display: none; }
+.db-consenso { position: fixed; z-index: 120; left: 50%; bottom: 20px; transform: translateX(-50%); width: min(560px, calc(100% - 32px)); padding: 36px 36px 28px; background: var(--surface-brand); color: var(--fg-on-green); box-shadow: var(--shadow-modal); outline: 1px solid var(--border-on-green); outline-offset: -10px; text-align: center; }
+.db-consenso h2 { margin: 0 0 12px; font: 400 30px/1.1 var(--font-display); }
+.db-consenso p { margin: 0; font: var(--text-body); font-size: 16px; }
+.db-sito .db-consenso a { color: var(--dv-cream-100); text-underline-offset: 4px; }
+.db-sito .db-consenso a:hover { color: var(--dv-brass); }
+.db-consenso-azioni { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.db-consenso-chiudi { position: absolute; top: 14px; right: 18px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; font: 300 30px/1 var(--font-caps); color: var(--fg-on-green); }
+@media (max-width: 599px) { .db-consenso { bottom: 12px; padding: 32px 20px 20px; } .db-consenso h2 { font-size: 26px; } }
+
+/* ---------- Privacy e cookie policy ---------- */
+.db-informativa { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: var(--space-8) var(--gutter) var(--section-pad); color: var(--fg-1); }
+.db-informativa h1 { margin: 0; font: var(--text-display); color: var(--dv-green-800); }
+.db-informativa-data { margin: 12px 0 var(--space-6); font: var(--text-caps); font-size: 12px; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--fg-2); }
+.db-informativa h2 { margin: var(--space-7) 0 12px; font: 400 var(--fs-h2)/1.2 var(--font-display); color: var(--dv-green-800); }
+.db-informativa h3 { margin: var(--space-5) 0 8px; font: var(--text-body); font-weight: 700; }
+.db-informativa p { margin: 0 0 14px; font: var(--text-body); max-width: 70ch; }
+.db-tabella-scorre { overflow-x: auto; margin: 0 0 var(--space-5); }
+.db-tabella { width: 100%; border-collapse: collapse; font: var(--text-body); font-size: 15px; }
+.db-tabella th, .db-tabella td { padding: 10px 12px 10px 0; border-top: var(--rule); text-align: left; vertical-align: top; }
+.db-tabella thead th { border-top: 0; font: var(--text-caps); font-size: 11px; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--fg-2); }
+.db-tabella code { font-size: 14px; white-space: nowrap; }
 
 /* ---------- Pagina galleria ---------- */
 .db-pagina-galleria { flex: 1; padding: var(--space-8) var(--gutter) var(--section-pad); display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--dv-green-800); }

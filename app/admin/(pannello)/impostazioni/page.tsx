@@ -11,6 +11,7 @@ export default async function PaginaImpostazioni({
   await richiediAdmin('owner')
   const impostazioni = getImpostazioni()
   const { salvato } = await searchParams
+  const legale = impostazioni.legale
 
   return (
     <>
@@ -60,6 +61,58 @@ export default async function PaginaImpostazioni({
           <label>
             Profilo Instagram (link)
             <input type="url" name="instagram" defaultValue={impostazioni.instagram} />
+          </label>
+        </p>
+        <h2>Dati legali</h2>
+        <p>Compaiono nel piede pagina di ogni pagina e nelle pagine Privacy e Cookie. La Partita IVA in home page è obbligatoria (art. 35 DPR 633/1972).</p>
+        <p>
+          <label>
+            Ragione sociale (es. Rossi Mario, oppure da Baffo S.r.l.)
+            <input name="ragioneSociale" defaultValue={legale.ragioneSociale} />
+          </label>
+        </p>
+        <p>
+          <label>
+            Partita IVA
+            <input name="partitaIva" defaultValue={legale.partitaIva} inputMode="numeric" maxLength={16} />
+          </label>
+        </p>
+        <p>
+          <label>
+            Sede legale (se diversa dal locale)
+            <input name="sedeLegale" defaultValue={legale.sedeLegale} />
+          </label>
+        </p>
+        <p>
+          <label>
+            Numero REA (solo società, es. BO-123456)
+            <input name="rea" defaultValue={legale.rea} />
+          </label>
+        </p>
+        <p>
+          <label>
+            Capitale sociale versato (solo S.r.l., es. € 10.000,00 i.v.)
+            <input name="capitaleSociale" defaultValue={legale.capitaleSociale} />
+          </label>
+        </p>
+        <p>
+          <label>
+            Email per le richieste sulla privacy
+            <input name="emailPrivacy" defaultValue={legale.emailPrivacy} type="email" />
+          </label>
+        </p>
+        <p>
+          <label>
+            Fornitore di hosting del sito (es. Hetzner Online GmbH)
+            <input name="hosting" defaultValue={legale.hosting} />
+          </label>
+        </p>
+        <h2>Statistiche</h2>
+        <p>Con un ID impostato, il sito mostra il banner dei cookie e carica Google Analytics solo per chi accetta. Lascia vuoto per non usare Google Analytics.</p>
+        <p>
+          <label>
+            ID di misurazione Google Analytics (G-…)
+            <input name="gaId" defaultValue={legale.gaId} pattern="G-[A-Za-z0-9]{4,15}" autoComplete="off" />
           </label>
         </p>
         <OrariEditor iniziali={impostazioni.orari} />

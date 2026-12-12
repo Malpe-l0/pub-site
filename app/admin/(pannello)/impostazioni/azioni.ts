@@ -5,6 +5,7 @@ import { richiediAdmin, registraAudit } from '@/lib/auth'
 import { db } from '@/lib/db'
 import { testo, urlSicuro } from '@/lib/form'
 import type { FasciaOraria } from '@/lib/tipi'
+import { datiLegaliDaForm } from '@/lib/legale'
 
 export async function salvaImpostazioni(formData: FormData) {
   const user = await richiediAdmin('owner')
@@ -22,11 +23,17 @@ export async function salvaImpostazioni(formData: FormData) {
     .filter((fascia) => fascia.giorni || fascia.orario)
 
   const stileSito = formData.get('stileSito') === 'onepage' ? 'onepage' : 'multipagina'
+  const legale = datiLegaliDaForm({
+    ragioneSociale: testo(formData, 'ragioneSociale', 200), partitaIva: testo(formData, 'partitaIva', 40),
+    sedeLegale: testo(formData, 'sedeLegale', 300), rea: testo(formData, 'rea', 60),
+    capitaleSociale: testo(formData, 'capitaleSociale', 80), emailPrivacy: testo(formData, 'emailPrivacy', 200),
+    hosting: testo(formData, 'hosting', 200), gaId: testo(formData, 'gaId', 40),
+  })
 
   db.prepare(
     `UPDATE impostazioni
      SET nome_pub = ?, descrizione = ?, indirizzo = ?, telefono = ?,
-         email = ?, facebook = ?, instagram = ?, orari = ?, stile_sito = ?
+         email = ?, facebook = ?, instagram = ?, orari = ?, stile_sito = ?, dati_legali = ?
      WHERE id = 1`
   ).run(
     campo('nomePub'),
@@ -37,7 +44,8 @@ export async function salvaImpostazioni(formData: FormData) {
     urlSicuro(campo('facebook')),
     urlSicuro(campo('instagram')),
     JSON.stringify(orari),
-    stileSito
+    stileSito,
+    JSON.stringify(legale)
   )
 
   registraAudit('sito.impostazioni_aggiornate', user.id)

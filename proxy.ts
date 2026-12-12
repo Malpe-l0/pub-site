@@ -47,5 +47,5 @@ export function proxy(req: NextRequest) {
 // admin/uploads/asset non c'entrano con la lingua. Il toggle punta sempre a uno
 // di questi percorsi (senza prefisso) col parametro ?lingua, così passa di qui.
 export const config = {
-  matcher: ['/', '/menu', '/galleria', '/dove'],
+  matcher: ['/', '/menu', '/galleria', '/dove', '/privacy', '/cookie'],
 }

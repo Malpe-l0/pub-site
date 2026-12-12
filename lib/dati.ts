@@ -1,4 +1,5 @@
 import { leggiBranding } from './branding'
+import { leggiDatiLegali } from './legale'
 import { db } from './db'
 import { adessoInItalia, prossimaSerata } from './dataora'
 import type {
@@ -28,6 +29,7 @@ type RigaImpostazioni = {
   orari: string
   stile_sito: string
   branding_json: string
+  dati_legali: string
 }
 
 export function getImpostazioni(): Impostazioni {
@@ -43,6 +45,7 @@ export function getImpostazioni(): Impostazioni {
     instagram: riga.instagram,
     orari: JSON.parse(riga.orari),
     stileSito: riga.stile_sito === 'onepage' ? 'onepage' : 'multipagina',
+    legale: leggiDatiLegali(riga.dati_legali),
   }
 }
 

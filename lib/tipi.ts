@@ -13,6 +13,7 @@ export type Impostazioni = {
   instagram: string
   orari: FasciaOraria[]
   stileSito: StileSito
+  legale: import('./legale').DatiLegali
   branding: import('./branding').Branding
 }
 

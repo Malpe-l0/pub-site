@@ -1146,9 +1146,9 @@
     "semantic_hash": "11467d8f76f0a5b42f1a0d82072c4d3e"
   },
   "package.json": {
-    "mtime": 1796937169.2583475,
-    "seen": 1796937789.0406713,
-    "ast_hash": "1ad4903812f6c71eff5ce7f86b70ea23",
+    "mtime": 1796938304.2802427,
+    "seen": 1796938370.0210376,
+    "ast_hash": "0b75a46444752d58ad3985717f36edf0",
     "semantic_hash": ""
   },
   "ponytail/.agents/plugins/marketplace.json": {
@@ -2871,6 +2871,18 @@
     "mtime": 1796936899.3437557,
     "seen": 1796937789.0409062,
     "ast_hash": "4d3948006ec78d8b29e9cf62f6cecc51",
+    "semantic_hash": ""
+  },
+  "scripts/demo-dabaffo.ts": {
+    "mtime": 1796940018.5611916,
+    "seen": 1796940059.633884,
+    "ast_hash": "8d30724b10efc61f45b8587b8a857248",
+    "semantic_hash": ""
+  },
+  "scripts/demo-dabaffo/giovedi.jpg": {
+    "mtime": 1796938304.2034752,
+    "seen": 1796938370.0213013,
+    "ast_hash": "06dd4175caa3fa02cafc60f2c8e38a68",
     "semantic_hash": ""
   },
   "package-lock.json": {

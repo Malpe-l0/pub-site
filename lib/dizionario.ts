@@ -43,7 +43,7 @@ const it = {
   storia: {
     kicker: 'British Pub · Imola',
     testo:
-      'Da Baffo trovate la Guinness spillata come si deve, birre inglesi, belghe e bavaresi, e una cucina da pub senza fronzoli: hamburger, ciabatte, pinse e fritti. Si viene per una pinta, si resta per la compagnia.',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit.',
     altFoto: 'Una pinta di Guinness sul bancone',
   },
   birre: {
@@ -95,7 +95,16 @@ const it = {
     tutti: 'Tutti gli eventi su Instagram',
     locandina: 'Locandina: ',
   },
-  footer: { chiamateci: 'Chiamateci', sempre: 'Tutte le sere dalle 19.30' },
+  footer: { chiamateci: 'Chiamateci', sempre: 'Tutte le sere dalle 19.30', privacy: 'Privacy', cookie: 'Cookie', preferenze: 'Preferenze cookie', piva: 'P.IVA' },
+  consenso: {
+    titolo: 'Cookie',
+    testo: 'Usiamo cookie tecnici per far funzionare il sito. Con il tuo consenso usiamo anche Google Analytics, solo per contare le visite. Chiudendo con la X rifiuti.',
+    accetta: 'Accetta',
+    rifiuta: 'Rifiuta',
+    chiudi: 'Chiudi e rifiuta',
+    policy: 'Leggi la cookie policy',
+  },
+  informative: { privacy: 'Privacy policy', cookie: 'Cookie policy', aggiornata: 'Ultimo aggiornamento:' },
   popup: { chiudi: 'Chiudi' },
 }
 
@@ -180,7 +189,16 @@ const en: typeof it = {
     tutti: 'All events on Instagram',
     locandina: 'Poster: ',
   },
-  footer: { chiamateci: 'Call us', sempre: 'Every evening from 7.30pm' },
+  footer: { chiamateci: 'Call us', sempre: 'Every evening from 7.30pm', privacy: 'Privacy', cookie: 'Cookies', preferenze: 'Cookie preferences', piva: 'VAT no.' },
+  consenso: {
+    titolo: 'Cookies',
+    testo: 'We use technical cookies to make the site work. With your consent we also use Google Analytics, only to count visits. Closing with the X means no.',
+    accetta: 'Accept',
+    rifiuta: 'Reject',
+    chiudi: 'Close and reject',
+    policy: 'Read the cookie policy',
+  },
+  informative: { privacy: 'Privacy policy', cookie: 'Cookie policy', aggiornata: 'Last updated:' },
   popup: { chiudi: 'Close' },
 }
 
