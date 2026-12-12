@@ -27,7 +27,8 @@ export function proxy(req: NextRequest) {
 
   // Indirizzi che hanno già la lingua: passano così come sono (un /en/… che non
   // esiste mostra la 404 del sito).
-  if (/^\/(it|en)(\/|$)/.test(url.pathname)) return NextResponse.next()
+  const prefisso = url.pathname.match(/^\/(it|en)(\/|$)/)?.[1]
+  if (prefisso) return conLingua((init) => NextResponse.next(init), req, prefisso)
 
   const cookie = req.cookies.get('lingua')?.value
   const lingueDispositivo = (req.headers.get('accept-language') ?? '')
@@ -44,7 +45,14 @@ export function proxy(req: NextRequest) {
     return NextResponse.redirect(url)
   }
   url.pathname = url.pathname === '/' ? '/it' : `/it${url.pathname}`
-  return NextResponse.rewrite(url)
+  return conLingua((init) => NextResponse.rewrite(url, init), req, 'it')
+}
+
+/** Passa la lingua alla pagina 404 globale, che non vede l'indirizzo né i parametri. */
+function conLingua(risposta: (init: { request: { headers: Headers } }) => NextResponse, req: NextRequest, lingua: string) {
+  const headers = new Headers(req.headers)
+  headers.set('x-lingua', lingua)
+  return risposta({ request: { headers } })
 }
 
 // Solo le pagine pubbliche italiane: /en/* è servito nativamente da app/[lang],

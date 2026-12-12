@@ -1,19 +1,14 @@
-import { BoccaleRovesciato } from './BoccaleRovesciato'
-
-/** Contenuto comune delle pagine di errore: il boccale, il codice, il titolo, il testo e le azioni. */
-export function PaginaErrore({ codice, titolo, testo, etichetta, children }: {
-  codice?: string
+/** Pagina di errore minimale del design: il boccale rovesciato, un titolo, un'azione. */
+export function PaginaErrore({ titolo, etichetta, children }: {
   titolo: string
-  testo: string
   etichetta: string
   children: React.ReactNode
 }) {
   return (
     <main id="contenuto" className="db-errore" tabIndex={-1}>
-      <BoccaleRovesciato etichetta={etichetta} />
-      {codice && <p className="db-errore-codice">{codice}</p>}
+      {/* eslint-disable-next-line @next/next/no-img-element -- la 404 globale non passa dall'ottimizzazione immagini */}
+      <img className="db-boccale" src="/dabaffo/boccale-rovesciato.png" width={1100} height={774} alt={etichetta} />
       <h1>{titolo}</h1>
-      <p className="db-errore-testo">{testo}</p>
       <div className="db-errore-azioni">{children}</div>
     </main>
   )
