@@ -355,7 +355,8 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 /* ---------- Pagine di errore (minimali) ---------- */
 .db-errore { flex: 1; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-6); padding: var(--space-8) var(--gutter); text-align: center; background: var(--surface-page); color: var(--dv-green-800); }
 .db-boccale { width: min(520px, 86vw); height: auto; }
-.db-errore h1 { margin: 0; font: var(--text-display); font-size: clamp(32px, 3.6vw, 44px); letter-spacing: -0.005em; }
+/* Titolo in pixel, nello stesso tono dell'illustrazione (un po' più scuro, per leggerlo bene). */
+.db-errore h1 { margin: 0; font: 400 clamp(26px, 3.2vw, 40px)/1.2 var(--font-pixel), monospace; letter-spacing: 0.02em; color: #7d6b45; -webkit-font-smoothing: none; font-smooth: never; }
 .db-errore-azioni { display: flex; justify-content: center; }
 
 /* ---------- Pagina galleria ---------- */
