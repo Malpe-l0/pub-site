@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { cookies, headers } from 'next/headers'
-import { caslonDisplay, caslonText, josefinSans } from './fonts'
+import { caslonDisplay, caslonText, josefinSans, silkscreen } from './fonts'
 import { PaginaErrore } from '@/components/sito/PaginaErrore'
 import './globals.css'
 import './[lang]/(sito)/sito.css'
@@ -20,7 +20,7 @@ export default async function PaginaNonTrovata() {
   const lingue = (h.get('accept-language') ?? '').toLowerCase()
   const en = dalProxy ? dalProxy === 'en' : scelta ? scelta === 'en' : lingue !== '' && !/(^|,)\s*it(-|;|,|$)/.test(lingue)
   return (
-    <html lang={en ? 'en' : 'it'} className={`${caslonDisplay.variable} ${caslonText.variable} ${josefinSans.variable}`}>
+    <html lang={en ? 'en' : 'it'} className={`${caslonDisplay.variable} ${caslonText.variable} ${josefinSans.variable} ${silkscreen.variable}`}>
       <body>
         <div className="db-sito">
           <PaginaErrore titolo={en ? 'Page not found' : 'Pagina non trovata'} etichetta={en ? 'An overturned pint of beer' : 'Una pinta di birra rovesciata'}>

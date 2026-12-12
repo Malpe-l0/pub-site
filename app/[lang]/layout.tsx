@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { testoBrand } from '@/lib/branding'
 import { getImpostazioni } from '@/lib/dati'
 import { dizionario, haLingua, type Lang } from '@/lib/dizionario'
-import { caslonDisplay, caslonText, geistMono, geistSans, josefinSans } from '../fonts'
+import { caslonDisplay, caslonText, geistMono, geistSans, josefinSans, silkscreen } from '../fonts'
 import '../globals.css'
 
 // Un solo tema: dice ai browser di non generare una versione scura (Auto Dark ecc.).
@@ -39,7 +39,7 @@ export default async function RootLayout({
   return (
     <html
       lang={lang satisfies Lang}
-      className={`${geistSans.variable} ${geistMono.variable} ${caslonDisplay.variable} ${caslonText.variable} ${josefinSans.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${caslonDisplay.variable} ${caslonText.variable} ${josefinSans.variable} ${silkscreen.variable}`}
     >
       <body>{children}</body>
     </html>

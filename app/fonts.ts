@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Josefin_Sans, Libre_Caslon_Display, Libre_Caslon_Text } from 'next/font/google'
+import { Geist, Geist_Mono, Josefin_Sans, Libre_Caslon_Display, Libre_Caslon_Text, Silkscreen } from 'next/font/google'
 
 // Pannello admin: Geist (sans) per testi e controlli, Geist Mono per numeri.
 export const geistSans = Geist({
@@ -30,4 +30,13 @@ export const josefinSans = Josefin_Sans({
   weight: ['300', '400', '600'],
   subsets: ['latin'],
   variable: '--font-josefin',
+})
+
+// Titolo delle pagine di errore, in pixel come l'illustrazione del boccale.
+// Niente preload: serve solo lì.
+export const silkscreen = Silkscreen({
+  weight: '400',
+  subsets: ['latin'],
+  variable: '--font-pixel',
+  preload: false,
 })
