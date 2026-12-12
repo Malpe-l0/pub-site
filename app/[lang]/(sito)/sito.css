@@ -105,10 +105,10 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
    sezione sotto passa attraverso il vetro, quindi il confine tra due sezioni scorre
    sotto la barra in modo continuo, ammorbidito dalla sfocatura. Compare piano
    scorrendo e sfuma verso il basso. */
-/* Il vetro sale anche sopra la barra (-120px): su iPhone la pagina scorre dietro la
-   barra di stato e la Dynamic Island, e lì il contenuto deve restare sfocato. Fuori
-   dallo schermo, sui computer, quella parte non si vede. */
-.db-nav-row::before { content: ''; position: absolute; top: -120px; left: 0; right: 0; height: calc(var(--nav-h) + 154px); z-index: -1; pointer-events: none;
+/* Il vetro parte dal bordo dello schermo (top: 0): se sporge sopra la finestra
+   (es. top negativo per coprire la Dynamic Island), i browser non applicano più la
+   sfocatura e su iPhone il vetro sparisce. */
+.db-nav-row::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: calc(var(--nav-h) + 34px); z-index: -1; pointer-events: none;
   background: rgba(127, 120, 104, 0.06);
   -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
   -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 45px), transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 45px), transparent 100%);
