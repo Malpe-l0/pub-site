@@ -62,7 +62,6 @@
   "66": "parseRgb",
   "68": "parseRgb",
   "69": "robustness-audit.js",
-  "71": ".claude/skills/impeccable/scripts/detector/engines/static-html/detect-html.mjs",
   "72": ".claude/skills/impeccable/scripts/live-poll.mjs",
   "73": ".opencode/skills/impeccable/scripts/live-poll.mjs",
   "75": ".claude/skills/impeccable/scripts/detector/engines/browser/detect-url.mjs",

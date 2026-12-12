@@ -25,6 +25,11 @@ export function proxy(req: NextRequest) {
     return res
   }
 
+  // Indirizzi che hanno già la lingua: passano così come sono (un /en/… che non
+  // esiste mostra la 404 del sito).
+  const prefisso = url.pathname.match(/^\/(it|en)(\/|$)/)?.[1]
+  if (prefisso) return conLingua((init) => NextResponse.next(init), req, prefisso)
+
   const cookie = req.cookies.get('lingua')?.value
   const lingueDispositivo = (req.headers.get('accept-language') ?? '')
     .split(',')
@@ -40,12 +45,22 @@ export function proxy(req: NextRequest) {
     return NextResponse.redirect(url)
   }
   url.pathname = url.pathname === '/' ? '/it' : `/it${url.pathname}`
-  return NextResponse.rewrite(url)
+  return conLingua((init) => NextResponse.rewrite(url, init), req, 'it')
+}
+
+/** Passa la lingua alla pagina 404 globale, che non vede l'indirizzo né i parametri. */
+function conLingua(risposta: (init: { request: { headers: Headers } }) => NextResponse, req: NextRequest, lingua: string) {
+  const headers = new Headers(req.headers)
+  headers.set('x-lingua', lingua)
+  return risposta({ request: { headers } })
 }
 
 // Solo le pagine pubbliche italiane: /en/* è servito nativamente da app/[lang],
 // admin/uploads/asset non c'entrano con la lingua. Il toggle punta sempre a uno
 // di questi percorsi (senza prefisso) col parametro ?lingua, così passa di qui.
 export const config = {
-  matcher: ['/', '/menu', '/galleria', '/dove', '/privacy', '/cookie'],
+  // Tutte le pagine del sito pubblico, così anche un indirizzo sbagliato
+  // (/pagina-che-non-esiste) arriva su /it/… e mostra la 404 del sito.
+  // Esclusi: file statici (con un punto), pannello, immagini caricate, Next.
+  matcher: ['/((?!_next/|admin|uploads/|api/|.*\\.).*)'],
 }
