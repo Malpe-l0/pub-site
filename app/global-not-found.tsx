@@ -1,12 +1,14 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 import { cookies, headers } from 'next/headers'
 import { caslonDisplay, caslonText, josefinSans, silkscreen } from './fonts'
 import { PaginaErrore } from '@/components/sito/PaginaErrore'
 import './globals.css'
+import { BloccoTemaScuro } from './tema-scuro'
 import './[lang]/(sito)/sito.css'
 
 export const metadata: Metadata = { title: 'da Baffo · 404', robots: { index: false } }
+export const viewport: Viewport = { colorScheme: 'only light' }
 
 /**
  * Pagina 404 per ogni indirizzo che non esiste. Next la serve senza passare dai
@@ -22,6 +24,7 @@ export default async function PaginaNonTrovata() {
   return (
     <html lang={en ? 'en' : 'it'} className={`${caslonDisplay.variable} ${caslonText.variable} ${josefinSans.variable} ${silkscreen.variable}`}>
       <body>
+        <BloccoTemaScuro />
         <div className="db-sito">
           <PaginaErrore titolo={en ? 'Page not found' : 'Pagina non trovata'} etichetta={en ? 'An overturned pint of beer' : 'Una pinta di birra rovesciata'}>
             <Link href={en ? '/en' : '/'} className="db-btn db-btn-green">{en ? 'Back to the home page' : 'Torna alla home'}</Link>
