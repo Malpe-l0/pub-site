@@ -5,7 +5,7 @@ import { richiediAdmin, registraAudit } from '@/lib/auth'
 import { db } from '@/lib/db'
 import { getServizio } from '@/lib/dati'
 import { salvaFoto, eliminaFoto, fileCaricato } from '@/lib/upload'
-import { testo, numero } from '@/lib/form'
+import { testo, numero, posizione as posizioneDaForm } from '@/lib/form'
 
 export async function creaServizio(formData: FormData) {
   const amministratore = await richiediAdmin()
@@ -17,7 +17,7 @@ export async function creaServizio(formData: FormData) {
   db.prepare('INSERT INTO servizi (nome, logo, ordine, attivo) VALUES (?, ?, ?, 1)').run(
     nome,
     logo,
-    numero(formData, 'ordine')
+    posizioneDaForm(formData)
   )
   registraAudit('servizi.creaServizio', amministratore.id)
   redirect('/admin/servizi')
@@ -40,7 +40,7 @@ export async function aggiornaServizio(formData: FormData) {
   db.prepare('UPDATE servizi SET nome = ?, logo = ?, ordine = ? WHERE id = ?').run(
     nome,
     logo,
-    numero(formData, 'ordine'),
+    posizioneDaForm(formData),
     id
   )
   registraAudit('servizi.aggiornaServizio', amministratore.id)

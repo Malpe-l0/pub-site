@@ -19,8 +19,8 @@ export default async function PaginaServiziAdmin() {
             <input name="nome" placeholder="Es. Sky" required />
           </label>
           <label>
-            Posizione (numero basso = più in alto)
-            <input type="number" name="ordine" defaultValue={servizi.length} />
+            Posizione (1 = il primo)
+            <input type="number" name="ordine" defaultValue={servizi.length + 1} min={1} />
           </label>
           <label>
             Logo
@@ -46,8 +46,8 @@ export default async function PaginaServiziAdmin() {
                   <input name="nome" defaultValue={servizio.nome} required />
                 </label>
                 <label>
-                  Posizione (numero basso = più in alto)
-                  <input type="number" name="ordine" defaultValue={servizio.ordine} />
+                  Posizione (1 = il primo)
+                  <input type="number" name="ordine" defaultValue={servizio.ordine + 1} min={1} />
                 </label>
                 <label>
                   Sostituisci logo
@@ -61,7 +61,7 @@ export default async function PaginaServiziAdmin() {
                   <input type="hidden" name="attivo" value={servizio.attivo ? '0' : '1'} />
                   <button className="secondario">{servizio.attivo ? 'Nascondi dal sito' : 'Mostra sul sito'}</button>
                 </form>
-                <details className="pericolo admin-voce-elimina">
+                <details className="pericolo admin-popover-elimina">
                   <summary>Elimina</summary>
                   <form action={eliminaServizio}>
                     <input type="hidden" name="id" value={servizio.id} />

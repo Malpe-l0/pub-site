@@ -32,7 +32,7 @@ export default async function PaginaEventiAdmin() {
               </span>
               <div className="admin-voce-azioni due">
                 <Link href={`/admin/eventi/${evento.id}`} className="admin-button secondario">Modifica</Link>
-                <details className="pericolo admin-voce-elimina">
+                <details className="pericolo admin-popover-elimina">
                   <summary>Elimina</summary>
                   <form action={eliminaEvento}>
                     <input type="hidden" name="id" value={evento.id} />
