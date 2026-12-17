@@ -25,3 +25,12 @@ test('la conferma di eliminazione richiede il nome della categoria', () => {
   assert.equal(confermaNome('Hambur', 'Hamburger'), false)
   assert.equal(confermaNome('', ''), false)
 })
+
+test('le posizioni scritte partono da 1 e si salvano da 0', async () => {
+  const { posizione } = await import('../lib/form.ts')
+  const fd = (v: string) => { const f = new FormData(); f.set('ordine', v); return f }
+  assert.equal(posizione(fd('1')), 0)
+  assert.equal(posizione(fd('3')), 2)
+  assert.equal(posizione(fd('0')), 0)
+  assert.equal(posizione(fd('')), 0)
+})
