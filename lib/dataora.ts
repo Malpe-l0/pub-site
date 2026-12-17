@@ -109,8 +109,8 @@ export function orarioEvento(naive: string, settimanale: boolean, oraFine: strin
 }
 
 /**
- * Raggruppa gli eventi (già ordinati per prossima serata) per giorno della settimana:
- * il gruppo compare alla posizione del suo primo evento.
+ * Raggruppa gli eventi (già ordinati per prossima serata) per giorno della settimana,
+ * con i giorni in ordine da lunedì a domenica.
  */
 export function eventiPerGiorno<T extends { prossima: string }>(eventi: T[]): { chiave: string; prossima: string; eventi: T[] }[] {
   const gruppi = new Map<string, { chiave: string; prossima: string; eventi: T[] }>()
@@ -120,5 +120,6 @@ export function eventiPerGiorno<T extends { prossima: string }>(eventi: T[]): { 
     if (gruppo) gruppo.eventi.push(e)
     else gruppi.set(chiave, { chiave, prossima: e.prossima, eventi: [e] })
   }
-  return [...gruppi.values()]
+  // getUTCDay: domenica = 0, quindi (giorno + 6) % 7 mette il lunedì per primo
+  return [...gruppi.values()].sort((a, b) => (Number(a.chiave) + 6) % 7 - (Number(b.chiave) + 6) % 7)
 }
