@@ -39,7 +39,7 @@ export default async function PaginaServiziAdmin() {
               {servizio.logo && (
                 <img src={`/uploads/${servizio.logo}`} alt="" style={{ height: 40 }} />
               )}
-              <form action={aggiornaServizio} encType="multipart/form-data" style={{ display: 'inline' }}>
+              <form id={`servizio-${servizio.id}`} action={aggiornaServizio} encType="multipart/form-data">
                 <input type="hidden" name="id" value={servizio.id} />
                 <label>
                   Nome
@@ -53,21 +53,23 @@ export default async function PaginaServiziAdmin() {
                   Sostituisci logo
                   <input type="file" name="logo" accept="image/*" />
                 </label>
-                <button>Salva</button>
-              </form>{' '}
-              <form action={impostaAttivo} style={{ display: 'inline' }}>
-                <input type="hidden" name="id" value={servizio.id} />
-                <input type="hidden" name="attivo" value={servizio.attivo ? '0' : '1'} />
-                <button>{servizio.attivo ? 'Nascondi dal sito' : 'Mostra sul sito'}</button>
-              </form>{' '}
-              {!servizio.attivo && '(nascosto)'}{' '}
-              <details style={{ display: 'inline-block' }} className="pericolo">
-                <summary>Elimina</summary>
-                <form action={eliminaServizio}>
+              </form>
+              <div className="admin-actions admin-servizio-azioni">
+                <button form={`servizio-${servizio.id}`}>Salva</button>
+                <form action={impostaAttivo}>
                   <input type="hidden" name="id" value={servizio.id} />
-                  <button>Conferma eliminazione di “{servizio.nome}”</button>
+                  <input type="hidden" name="attivo" value={servizio.attivo ? '0' : '1'} />
+                  <button className="secondario">{servizio.attivo ? 'Nascondi dal sito' : 'Mostra sul sito'}</button>
                 </form>
-              </details>
+                <details className="pericolo admin-voce-elimina">
+                  <summary>Elimina</summary>
+                  <form action={eliminaServizio}>
+                    <input type="hidden" name="id" value={servizio.id} />
+                    <button>Conferma eliminazione di “{servizio.nome}”</button>
+                  </form>
+                </details>
+                {!servizio.attivo && <span className="admin-badge">Nascosto dal sito</span>}
+              </div>
             </li>
           ))}
         </ul>
