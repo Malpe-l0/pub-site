@@ -25,7 +25,7 @@ export default async function PaginaGalleria({ params }: { params: Promise<{ lan
       <p>{t.galleria.paginaLede}</p>
       {foto.length > 0 ? <GalleriaFoto foto={foto} t={t.galleria} /> : <p>{t.galleria.fotoPresto}</p>}
       <div className="db-galleria-fondo">
-        <a href={instagram} rel="noopener noreferrer">{t.galleria.altreFoto} ↗</a>
+        <a href={instagram} rel="noopener noreferrer">{t.galleria.altreFoto} {'↗\uFE0E'}</a>
         <a href={home}>← {t.galleria.torna}</a>
       </div>
     </main>

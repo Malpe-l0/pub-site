@@ -7,7 +7,10 @@ import { caslonDisplay, caslonText, geistMono, geistSans, josefinSans, silkscree
 import '../globals.css'
 
 // Un solo tema: dice ai browser di non generare una versione scura (Auto Dark ecc.).
-export const viewport: Viewport = { colorScheme: 'only light' }
+// viewportFit 'cover': su iPhone la pagina parte dal bordo dello schermo, sotto la
+// Dynamic Island, così il vetro della barra può coprire anche quella zona. I margini
+// di sicurezza (env(safe-area-inset-*)) sono gestiti in sito.css.
+export const viewport: Viewport = { colorScheme: 'only light', viewportFit: 'cover' }
 
 export async function generateMetadata({
   params,

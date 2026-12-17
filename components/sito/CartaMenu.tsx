@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState, type MouseEvent } from 'react'
 import type { CategoriaConVoci } from '@/lib/tipi'
 import { prezzoVoce } from '@/lib/prezzi'
 
@@ -28,24 +28,42 @@ export function CartaMenu({ categorie, etichette }: {
 }) {
   const filtri = filtriMenu(categorie)
   const [attivo, setAttivo] = useState(0)
+  const barraFiltri = useRef<HTMLDivElement>(null)
+  const voci = useRef<HTMLDivElement>(null)
   const corrente = filtri[attivo] ?? filtri[0]
   if (!corrente) return null
+
+  // Da telefono la riga dei filtri resta in alto (sticky, vedi sito.css): toccando un
+  // filtro la riga si sposta per mostrarlo e, se si è già scesi nella lista, la pagina
+  // torna all'inizio della nuova categoria, appena sotto la riga.
+  const scegli = (i: number, e: MouseEvent<HTMLButtonElement>) => {
+    setAttivo(i)
+    const riga = barraFiltri.current, bottone = e.currentTarget
+    if (riga && riga.scrollWidth > riga.clientWidth)
+      riga.scrollTo({ left: bottone.offsetLeft - (riga.clientWidth - bottone.offsetWidth) / 2, behavior: 'smooth' })
+    requestAnimationFrame(() => {
+      if (!riga || !voci.current) return
+      const fissa = getComputedStyle(riga).position === 'sticky' ? riga.getBoundingClientRect().bottom : 0
+      const inizio = voci.current.getBoundingClientRect().top
+      if (inizio < fissa) window.scrollTo({ top: window.scrollY + inizio - fissa - 16 })
+    })
+  }
   const pulsante = (f: Filtro) => {
     const i = filtri.indexOf(f)
     return (
       <button key={`${f.nome}-${i}`} type="button" aria-pressed={f === corrente} aria-controls="db-menu-voci"
-        className={`db-btn db-btn-sm ${f === corrente ? 'db-btn-green' : 'db-btn-outline'}`} onClick={() => setAttivo(i)}>
+        className={`db-btn db-btn-sm ${f === corrente ? 'db-btn-green' : 'db-btn-outline'}`} onClick={(e) => scegli(i, e)}>
         {f.nome}
       </button>
     )
   }
 
   return <>
-    <div className="db-filtri">
+    <div ref={barraFiltri} className="db-filtri">
       <div role="group" aria-label={etichette.cibo} className="db-filtri-gruppo">{filtri.filter((f) => !f.bevanda).map(pulsante)}</div>
       <div role="group" aria-label={etichette.bevande} className="db-filtri-gruppo">{filtri.filter((f) => f.bevanda).map(pulsante)}</div>
     </div>
-    <div id="db-menu-voci" className="db-menu-gruppi" aria-live="polite">
+    <div ref={voci} id="db-menu-voci" className="db-menu-gruppi" aria-live="polite">
       {corrente.categorie.map((c) => (
         <section key={c.id} className="db-menu-gruppo" aria-labelledby={`db-cat-${c.id}`}>
           <h3 id={`db-cat-${c.id}`}>{c.nome}</h3>

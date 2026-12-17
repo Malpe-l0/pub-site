@@ -58,7 +58,7 @@ export function Piede({ t, lang, legale, nome, indirizzo, telefono, instagram, v
             : <div />}
           <div>{voci.map((v) => <a key={v.href} href={v.href}>{v.testo}</a>)}</div>
           <div>
-            {instagram && <a href={instagram} rel="noopener noreferrer">Instagram ↗</a>}
+            {instagram && <a href={instagram} rel="noopener noreferrer">Instagram {'↗\uFE0E'}</a>}
             <span className="db-quieto">{t.footer.sempre}</span>
           </div>
         </div>

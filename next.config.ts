@@ -3,6 +3,10 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || '.next',
   serverExternalPackages: ['better-sqlite3', 'sharp'],
   poweredByHeader: false,
+  // Solo in sviluppo: permette di aprire `npm run dev` dal telefono sulla rete locale
+  // (es. http://172.20.10.2:3000). Senza, Next blocca i JS di sviluppo, la pagina non
+  // diventa interattiva e la barra non reagisce allo scorrimento.
+  allowedDevOrigins: ['10.*.*.*', '172.*.*.*', '192.168.*.*'],
   logging: { serverFunctions: false, incomingRequests: { ignore: [/\/admin\/instagram\/callback/] } },
   experimental: { serverActions: { bodySizeLimit: '45mb' }, globalNotFound: true },
   async headers() {

@@ -69,7 +69,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <h2>{t.apertura.eventi}</h2>
             {primo && mostra.eventi
               ? <><p>{primo.titolo}</p><a href="#eventi" className="db-btn">{t.apertura.scopriEvento}</a></>
-              : <><p>{t.apertura.nessunEvento}</p><a href={instagram} className="db-btn" rel="noopener noreferrer">Instagram ↗</a></>}
+              : <><p>{t.apertura.nessunEvento}</p><a href={instagram} className="db-btn" rel="noopener noreferrer">Instagram {'↗\uFE0E'}</a></>}
           </div>
         </div>
       </section>
@@ -178,8 +178,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             ))}
           </ul>
           <div className="db-galleria-link">
-            <a href={percorso(lang, '/galleria')} className="db-sottolinea">{t.galleria.tutta} →</a>
-            <a href={instagram} className="db-sottolinea" rel="noopener noreferrer">
+            <a href={percorso(lang, '/galleria')} className="db-sottolinea">{t.galleria.tutta} <span className="db-freccia-giu" aria-hidden="true">→</span></a>
+            <a href={instagram} className="db-sottolinea db-instagram" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r=".6" fill="currentColor" /></svg>
               <span>Instagram</span>
             </a>
@@ -198,12 +198,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             {imp.telefono && <div><dt>{t.dove.telefono}</dt><dd><a href={telefonoHref(imp.telefono)}>{imp.telefono}</a></dd></div>}
           </dl>
           <div className="db-dove-azioni">
-            {imp.indirizzo && <a href={mappeHref(imp.indirizzo)} className="db-btn db-btn-green" rel="noopener noreferrer">{t.dove.apriMaps} ↗</a>}
-            {imp.telefono && <a href={telefonoHref(imp.telefono)} className="db-btn db-btn-outline">{t.nav.chiama}</a>}
+            {imp.indirizzo && <a href={mappeHref(imp.indirizzo)} className="db-btn db-btn-green" rel="noopener noreferrer">{t.dove.apriMaps} {'↗\uFE0E'}</a>}
           </div>
         </div>
-        {/* Spazio della mappa: per ora resta vuoto. */}
-        <div className="db-mappa" aria-hidden="true" />
       </section>
 
       {mostra.eventi && (
@@ -230,7 +227,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               </ul>
             )
             : <p className="db-eventi-vuoto">{t.eventi.nessuno}</p>}
-          <a href={instagram} className="db-eventi-link" rel="noopener noreferrer">{t.eventi.tutti} ↗</a>
+          <a href={instagram} className="db-eventi-link" rel="noopener noreferrer">{t.eventi.tutti} {'↗\uFE0E'}</a>
         </section>
       )}
     </main>

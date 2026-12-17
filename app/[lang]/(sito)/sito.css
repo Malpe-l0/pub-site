@@ -60,6 +60,7 @@
   --dur: 320ms;
   --dur-slow: 700ms;
   --nav-h: 66px;
+  --sicura-alto: env(safe-area-inset-top, 0px);
 
   min-height: 100vh;
   display: flex;
@@ -69,7 +70,7 @@
   font: var(--text-body);
   -webkit-font-smoothing: antialiased;
 }
-html:has(.db-sito) { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html:has(.db-sito) { scroll-behavior: smooth; scroll-padding-top: calc(80px + env(safe-area-inset-top, 0px)); }
 body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 .db-sito *, .db-sito *::before, .db-sito *::after { box-sizing: border-box; }
 .db-sito a { color: var(--dv-green-700); transition: color var(--dur) var(--ease); }
@@ -105,20 +106,29 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
    sezione sotto passa attraverso il vetro, quindi il confine tra due sezioni scorre
    sotto la barra in modo continuo, ammorbidito dalla sfocatura. Compare piano
    scorrendo e sfuma verso il basso. */
-/* Il vetro parte dal bordo dello schermo (top: 0): se sporge sopra la finestra
-   (es. top negativo per coprire la Dynamic Island), i browser non applicano più la
-   sfocatura e su iPhone il vetro sparisce. */
-.db-nav-row::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: calc(var(--nav-h) + 34px); z-index: -1; pointer-events: none;
+/* Il vetro parte dal bordo dello schermo e copre anche la zona della Dynamic Island
+   (--sicura-alto, grazie a viewportFit 'cover'). Non deve mai sporgere sopra la
+   finestra: i browser smetterebbero di applicare la sfocatura. */
+.db-nav-row::before { content: ''; position: absolute; top: calc(-1 * var(--sicura-alto)); left: 0; right: 0; height: calc(var(--nav-h) + 34px + var(--sicura-alto)); z-index: -1; pointer-events: none;
   background: rgba(127, 120, 104, 0.06);
   -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
   -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 45px), transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 45px), transparent 100%);
   opacity: 0; transition: opacity var(--dur-slow) var(--ease); }
 .db-header[data-scorso='si'] .db-nav-row::before, .db-header[data-aperta='si'] .db-nav-row::before { opacity: 1; }
 .db-header-chiaro .db-nav-row::before { display: none; }
+/* Safari 26 su iPhone non lascia sfocare alla pagina la zona della barra di stato:
+   lì il contenuto resta nitido (o diventa una tinta unita, WebKit bug 319479). Per
+   non avere uno stacco netto sotto l'orologio, su iOS la sfocatura entra piano nei
+   primi 28px invece di partire di colpo dal bordo. */
+@supports (-webkit-touch-callout: none) {
+  .db-nav-row::before {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 28px, #000 calc(100% - 45px), transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 28px, #000 calc(100% - 45px), transparent 100%); }
+}
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .db-nav-row::before { display: none; }
 }
-.db-nav-row { position: relative; z-index: 2; height: var(--nav-h); display: grid; align-items: center; padding: 0 26px;
+.db-nav-row { position: relative; z-index: 2; height: var(--nav-h); margin-top: var(--sicura-alto); display: grid; align-items: center; padding: 0 max(26px, env(safe-area-inset-right, 0px)) 0 max(26px, env(safe-area-inset-left, 0px));
   grid-template-columns: 15% 27% 16% calc(42% - 195px) 0% 195px;
   transition: grid-template-columns var(--dur-slow) var(--ease); }
 .db-header[data-eventi='on'] .db-nav-row { grid-template-columns: 12% 19% 18% 18% calc(33% - 195px) 195px; }
@@ -144,10 +154,12 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 .db-logo img { height: 26px; width: auto; display: block; filter: brightness(0) invert(0.94) sepia(0.25); }
 .db-logo-nome { font: 400 46px/1 var(--font-display); letter-spacing: -0.005em; white-space: nowrap; }
 .db-logo-dal { font: 400 17px/1.1 var(--font-serif); white-space: nowrap; }
-.db-mobile-nav { position: absolute; z-index: 1; top: 0; left: 0; right: 0; pointer-events: auto; display: flex; flex-direction: column; padding: var(--nav-h) var(--gutter) var(--space-5); background: var(--surface-brand); border-bottom: var(--rule-on-green); }
+.db-mobile-nav { position: absolute; z-index: 1; top: 0; left: 0; right: 0; pointer-events: auto; display: flex; flex-direction: column; padding: calc(var(--nav-h) + var(--sicura-alto)) var(--gutter) var(--space-5); background: var(--surface-brand); border-bottom: var(--rule-on-green); }
 .db-sito .db-mobile-nav a { padding: 16px 0; border-bottom: var(--rule-on-green); font: var(--text-caps); font-size: 18px; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--fg-on-green); text-decoration: none; }
 @media (max-width: 859px) {
-  .db-nav-row, .db-header[data-eventi='on'] .db-nav-row { grid-template-columns: minmax(0, 1fr) auto; padding: 0 20px; }
+  /* Da telefono la barra non segue lo scorrimento: resta in cima alla pagina. */
+  .db-header { position: relative; }
+  .db-nav-row, .db-header[data-eventi='on'] .db-nav-row { grid-template-columns: minmax(0, 1fr) auto; padding: 0 max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px)); }
   .db-nav-links { display: none; }
   .db-burger { display: grid; }
   .db-logo img { height: 22px; }
@@ -156,7 +168,7 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 }
 /* Pagina galleria: barra su fondo crema, voci verdi. */
 .db-header-chiaro { position: static; height: auto; pointer-events: auto; padding: 0 26px; color: var(--dv-green-800); }
-.db-header-chiaro .db-nav-row { padding: 0; grid-template-columns: repeat(5, minmax(0, 1fr)) auto; }
+.db-header-chiaro .db-nav-row { padding: 0; margin-top: var(--sicura-alto); grid-template-columns: repeat(5, minmax(0, 1fr)) auto; }
 .db-sito .db-header-chiaro .db-nav-link { color: var(--dv-green-800); text-shadow: none; }
 .db-sito .db-header-chiaro .db-nav-link:first-child { justify-self: start; }
 .db-sito .db-header-chiaro .db-nav-link:hover { color: var(--dv-claret); }
@@ -238,9 +250,16 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 .db-filtri { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px 40px; }
 .db-filtri-gruppo { display: flex; flex-wrap: wrap; gap: 8px; }
 .db-filtri-gruppo + .db-filtri-gruppo { justify-content: flex-end; }
+/* Da telefono i filtri stanno su una riga che scorre di lato e resta in alto mentre si
+   scorre il menu. Il fondo è pieno: su iPhone Safari usa quel colore anche sotto
+   l'orologio, così non si vede il contenuto nitido dietro. */
 @media (max-width: 859px) {
-  .db-filtri { grid-template-columns: minmax(0, 1fr); }
+  .db-filtri { position: sticky; top: 0; z-index: 10; display: flex; gap: 8px; margin: 0 calc(-1 * var(--gutter)); padding: 12px var(--gutter);
+    overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; background: var(--surface-panel); border-bottom: var(--rule); }
+  .db-filtri::-webkit-scrollbar { display: none; }
+  .db-filtri-gruppo { flex: none; flex-wrap: nowrap; }
   .db-filtri-gruppo + .db-filtri-gruppo { justify-content: flex-start; }
+  .db-filtri .db-btn { flex: none; white-space: nowrap; }
 }
 .db-menu-gruppi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--space-7) var(--space-8); align-items: start; }
 .db-menu-gruppo h3 { margin: 0 0 6px; font: 400 clamp(32px, 3.2vw, 40px) / 1.1 var(--font-display); }
@@ -264,6 +283,9 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 .db-sito .db-sottolinea { display: inline-flex; align-items: center; gap: 10px; padding: 8px 0; font: var(--text-caps); font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-on-green); text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0% 1px; transition: color var(--dur) var(--ease), background-size var(--dur) var(--ease); }
 .db-sito .db-sottolinea:hover { color: var(--dv-brass); background-size: 100% 1px; }
 .db-sottolinea svg { flex: none; }
+/* Instagram come bottone con bordo: senza, da telefono (niente hover) non sembrava cliccabile. */
+.db-sito .db-sottolinea.db-instagram { padding: 12px 22px; border: 1px solid currentColor; background: none; transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+.db-sito .db-sottolinea.db-instagram:hover { color: var(--dv-stout); background-color: var(--dv-brass); border-color: var(--dv-brass); }
 
 /* ---------- Dove siamo ---------- */
 .db-dove { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); background: var(--surface-page); }
@@ -275,8 +297,9 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 .db-dove-dati dd { margin: 0; font: var(--text-body); font-size: 19px; white-space: pre-line; }
 .db-sito .db-dove-dati dd a { text-decoration: none; }
 .db-dove-azioni { display: flex; flex-wrap: wrap; gap: 12px; }
-/* Spazio della mappa: per ora vuoto, come deciso. */
-.db-mappa { position: relative; min-height: 520px; background: var(--dv-cream-200); }
+/* "Tutta la galleria →": da telefono la freccia diventa verticale (↓). */
+.db-freccia-giu { display: inline-block; }
+@media (max-width: 859px) { .db-freccia-giu { transform: rotate(90deg); } }
 
 /* ---------- Eventi ---------- */
 .db-eventi { background: var(--surface-page); padding: var(--section-pad) var(--gutter); display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--dv-green-800); }
