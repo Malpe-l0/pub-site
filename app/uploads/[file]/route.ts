@@ -23,17 +23,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
   }
 
   if (r2Attivo()) {
-    // Niente redirect: l'ottimizzatore di next/image non li segue verso altri domini.
-    const risposta = await fetch(urlPubblicoR2(file))
-    if (!risposta.ok) return new Response('Non trovato', { status: 404 })
-    return new Response(await risposta.arrayBuffer(), {
-      headers: {
-        'Content-Type': tipo,
-        'X-Content-Type-Options': 'nosniff',
-        'Cache-Control': 'public, max-age=31536000, immutable',
-        'Content-Security-Policy': "sandbox; default-src 'none'; style-src 'unsafe-inline'",
-      },
-    })
+    // Reindirizza a R2: così non vale il limite di 4,5 MB delle risposte di Vercel.
+    return new Response(null, { status: 302, headers: { Location: urlPubblicoR2(file), 'Cache-Control': 'public, max-age=86400' } })
   }
 
   try {
