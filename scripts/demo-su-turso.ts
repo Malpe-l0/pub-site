@@ -37,7 +37,21 @@ db.exec("UPDATE instagram_stato SET access_token='', user_id='', token_scade_il=
 
 const remoto = createClient({ url, authToken: token })
 const esistenti = await remoto.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_litestream%'")
-if (esistenti.rows.length) throw new Error(`Il database Turso non è vuoto (${esistenti.rows.map((r) => r.name).join(', ')}). Interrompo.`)
+if (esistenti.rows.length) {
+  // Il sito crea da solo le tabelle al primo avvio: si può sostituire solo se non c'è ancora nessun contenuto.
+  const contenuti = ['categorie', 'voci_menu', 'eventi', 'servizi', 'foto_galleria', 'foto_instagram']
+  const pieno: string[] = []
+  for (const t of contenuti) {
+    const r = await remoto.execute(`SELECT COUNT(*) AS n FROM "${t}"`).catch(() => null)
+    if (r && Number(r.rows[0].n) > 0) pieno.push(`${t} (${r.rows[0].n})`)
+  }
+  if (pieno.length) throw new Error(`Turso contiene già contenuti: ${pieno.join(', ')}. Non li sovrascrivo.`)
+  if (!process.argv.includes('--sostituisci')) throw new Error('Turso ha già le tabelle ma nessun contenuto (create dal sito al primo avvio). Rilancia con --sostituisci per ricrearle con i dati della demo.')
+  const ok = await chiedi('Cancello le tabelle vuote su Turso e le ricreo con la demo. Scrivi si per continuare: ', false)
+  if (ok.toLowerCase() !== 'si') throw new Error('Annullato.')
+  await remoto.executeMultiple('PRAGMA foreign_keys=OFF')
+  for (const r of esistenti.rows) await remoto.execute(`DROP TABLE IF EXISTS "${r.name}"`)
+}
 
 const oggetti = db.prepare("SELECT type,name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY CASE type WHEN 'table' THEN 0 ELSE 1 END, rowid").all() as { type: string; name: string; sql: string }[]
 await remoto.executeMultiple('PRAGMA foreign_keys=OFF')
