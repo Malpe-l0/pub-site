@@ -3,6 +3,11 @@ import { getCategorie, getImpostazioni } from '@/lib/dati'
 import { CAMPI_TESTO } from '@/lib/branding'
 import { salvaAspetto } from './azioni'
 import { AnteprimaSito } from '@/components/admin/AnteprimaSito'
+import { FileConRitaglio, type Formato } from '@/components/admin/FileConRitaglio'
+
+// Le foto dell'apertura cambiano proporzione con lo schermo: si offrono più formati.
+const APERTURA: Formato[] = [{ etichetta: 'verticale 4:5', rapporto: 4 / 5 }, { etichetta: 'quadrata 1:1', rapporto: 1 }, { etichetta: 'orizzontale 3:2', rapporto: 3 / 2 }]
+const formati: Record<'hero' | 'fotoEventi' | 'fotoStoria', Formato[]> = { hero: APERTURA, fotoEventi: APERTURA, fotoStoria: [{ etichetta: 'racconto 9:16', rapporto: 9 / 16 }] }
 
 export default async function Aspetto({ searchParams }: { searchParams: Promise<{ salvato?: string }> }) {
   await richiediAdmin('owner')
@@ -18,7 +23,7 @@ export default async function Aspetto({ searchParams }: { searchParams: Promise<
       <p>Il colore viene adattato quando serve a mantenere leggibile il testo.</p><label>Carattere<select name="font" defaultValue={b.font}><option value="sans">Contemporaneo</option><option value="serif">Classico</option></select></label>
       <p>Immagini statiche fino a 8 MB; puoi sostituirne fino a 5 con un salvataggio.</p>
       {(['logo','hero','fotoEventi','fotoStoria'] as const).map(key => <div key={key} className="admin-foto-campo py-4"><div>
-        <label>{foto[key]}<input type="file" name={key} accept="image/png,image/jpeg,image/webp,image/avif,image/svg+xml" /></label>
+        <label>{foto[key]}{key==='logo'?<input type="file" name={key} accept="image/png,image/jpeg,image/webp,image/avif,image/svg+xml" />:<FileConRitaglio name={key} accept="image/png,image/jpeg,image/webp,image/avif,image/svg+xml" formati={formati[key]} />}</label>
         {b[key] && <><img src={b[key]} alt={`${foto[key]}: immagine attuale`} className="my-2 max-h-32 max-w-full" /><label><input type="checkbox" name={`rimuovi${key[0].toUpperCase()}${key.slice(1)}`} /> Rimuovi immagine</label></>}
       </div><AnteprimaSito chiave={key} /></div>)}
       <label>Descrizione della foto principale<input name="heroAlt" defaultValue={b.heroAlt} maxLength={250} /></label>
