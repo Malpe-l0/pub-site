@@ -4,6 +4,7 @@ import { CAMPI_TESTO } from '@/lib/branding'
 import { salvaAspetto } from './azioni'
 import { AnteprimaSito } from '@/components/admin/AnteprimaSito'
 import { FileConRitaglio, type Formato } from '@/components/admin/FileConRitaglio'
+import { Submit } from '@/components/admin/Submit'
 
 // Le foto dell'apertura cambiano proporzione con lo schermo: si offrono più formati.
 const APERTURA: Formato[] = [{ etichetta: 'verticale 4:5', rapporto: 4 / 5 }, { etichetta: 'quadrata 1:1', rapporto: 1 }, { etichetta: 'orizzontale 3:2', rapporto: 3 / 2 }]
@@ -43,6 +44,6 @@ export default async function Aspetto({ searchParams }: { searchParams: Promise<
         <div className="admin-foto-campo"><div><label>Logo<input type="file" name={`birra_${i}`} accept="image/*" /></label>
         {b.birre[i]?.logo && <><img src={b.birre[i].logo} alt="Logo attuale" className="my-2 h-16 w-auto" /><label><input type="checkbox" name={`rimuoviBirra_${i}`} /> Rimuovi logo</label></>}</div>
         <AnteprimaSito chiave="birra" /></div>
-      </fieldset></details>)}<button>Salva personalizzazione</button>
+      </fieldset></details>)}<Submit>Salva personalizzazione</Submit>
     </form></>
 }

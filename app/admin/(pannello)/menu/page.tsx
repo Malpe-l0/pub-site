@@ -4,6 +4,7 @@ import { richiediAdmin } from '@/lib/auth'
 import { getMenuCompleto } from '@/lib/dati'
 import { filtriEsistenti } from '@/lib/menu-ordine'
 import type { Categoria } from '@/lib/tipi'
+import { Submit } from '@/components/admin/Submit'
 import {
   creaCategoria,
   aggiornaCategoria,
@@ -35,16 +36,16 @@ function Frecce({
       <form action={azione}>
         <input type="hidden" name="id" value={id} />
         <input type="hidden" name="direzione" value="su" />
-        <button className="secondario" disabled={primo} aria-label={`Sposta “${nome}” più in alto`} title="Sposta più in alto">
+        <Submit className="secondario" disabled={primo} aria-label={`Sposta “${nome}” più in alto`} title="Sposta più in alto" pending={null}>
           <ChevronUp aria-hidden size={16} />
-        </button>
+        </Submit>
       </form>
       <form action={azione}>
         <input type="hidden" name="id" value={id} />
         <input type="hidden" name="direzione" value="giu" />
-        <button className="secondario" disabled={ultimo} aria-label={`Sposta “${nome}” più in basso`} title="Sposta più in basso">
+        <Submit className="secondario" disabled={ultimo} aria-label={`Sposta “${nome}” più in basso`} title="Sposta più in basso" pending={null}>
           <ChevronDown aria-hidden size={16} />
-        </button>
+        </Submit>
       </form>
     </div>
   )
@@ -188,7 +189,7 @@ export default async function PaginaMenuAdmin({
                       Per confermare scrivi «{categoria.nome}»
                       <input name="conferma" required autoComplete="off" />
                     </label>
-                    <button>Elimina definitivamente</button>
+                    <Submit pending="Eliminazione…">Elimina definitivamente</Submit>
                   </form>
                 </details>
               </div>
@@ -206,7 +207,7 @@ export default async function PaginaMenuAdmin({
                   <input type="hidden" name="id" value={categoria.id} />
                   <CampiCategoria categoria={categoria} filtri={filtri} />
                   <div className="admin-actions">
-                    <button>Salva</button>
+                    <Submit>Salva</Submit>
                     <Link href={`/admin/menu#categoria-${categoria.id}`} className="admin-button secondario">
                       Annulla
                     </Link>
@@ -245,13 +246,13 @@ export default async function PaginaMenuAdmin({
                       <form action={impostaDisponibile}>
                         <input type="hidden" name="id" value={voce.id} />
                         <input type="hidden" name="disponibile" value={voce.disponibile ? '0' : '1'} />
-                        <button className="secondario">{voce.disponibile ? 'Nascondi' : 'Mostra'}</button>
+                        <Submit className="secondario" pending="Aggiornamento…">{voce.disponibile ? 'Nascondi' : 'Mostra'}</Submit>
                       </form>
                       <details className="pericolo admin-popover-elimina">
                         <summary>Elimina</summary>
                         <form action={eliminaVoce}>
                           <input type="hidden" name="id" value={voce.id} />
-                          <button>Conferma eliminazione di “{voce.nome}”</button>
+                          <Submit pending="Eliminazione…">Conferma eliminazione di “{voce.nome}”</Submit>
                         </form>
                       </details>
                     </div>
@@ -268,7 +269,7 @@ export default async function PaginaMenuAdmin({
         <p className="admin-help">Viene aggiunta in fondo al menu: poi puoi spostarla con le frecce.</p>
         <form action={creaCategoria}>
           <CampiCategoria filtri={filtri} />
-          <button>Crea categoria</button>
+          <Submit pending="Creazione…">Crea categoria</Submit>
         </form>
       </section>
     </>

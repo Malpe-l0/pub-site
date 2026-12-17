@@ -102,7 +102,7 @@
 .ritaglio-dialogo::backdrop{background:rgba(20,25,30,.7)}
 .ritaglio-dialogo h2{font-size:18px;font-weight:650;margin:0 0 4px}.ritaglio-dialogo h2 span{font-weight:400;color:#535e68;font-size:15px}
 .ritaglio-dialogo p{margin:0 0 12px;color:#535e68;font-size:14px}
-.ritaglio-dialogo button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 15px;border:1px solid transparent;border-radius:5px;background:#1f3d2b;color:white;font:inherit;font-size:14px;font-weight:550;cursor:pointer}
+.ritaglio-dialogo button{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:40px;padding:9px 15px;border:1px solid transparent;border-radius:5px;background:#1f3d2b;color:white;font:inherit;font-size:14px;font-weight:550;cursor:pointer}
 .ritaglio-dialogo button.secondario{background:white;color:#1f3d2b;border-color:#adb6bf}
 .ritaglio-dialogo button:disabled{opacity:.6;cursor:wait}
 .ritaglio-dialogo :focus-visible{outline:3px solid #36634c;outline-offset:3px}
@@ -116,3 +116,10 @@
 .ritaglio-zoom{display:block;margin:14px 0 0;font-size:14px;font-weight:550}.ritaglio-zoom input{display:block;width:100%;margin-top:6px;accent-color:#1f3d2b}
 .ritaglio-azioni{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:16px}
 @media (max-width:600px){.ritaglio-dialogo{padding:16px}.ritaglio-dialogo p{font-size:13px}.ritaglio-cornice{width:min(100%,calc(46dvh * var(--r)));max-height:46dvh}}
+
+/* Ruota di caricamento: nei pulsanti d'invio e tra una pagina e l'altra del pannello. */
+.admin-ruota{display:inline-block;flex-shrink:0;width:1em;height:1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:admin-ruota .7s linear infinite;vertical-align:-.15em}
+@keyframes admin-ruota{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.admin-ruota{animation-duration:1.6s}}
+.admin button[aria-busy=true]:disabled{opacity:.85;cursor:progress}
+.admin-attesa{display:flex;align-items:center;justify-content:center;gap:12px;min-height:50vh;color:var(--admin-muted);font-size:15px}.admin-attesa .admin-ruota{width:28px;height:28px;border-width:3px;color:var(--admin-accent)}

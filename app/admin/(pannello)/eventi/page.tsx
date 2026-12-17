@@ -3,6 +3,7 @@ import { richiediAdmin } from '@/lib/auth'
 import { getEventi } from '@/lib/dati'
 import { adessoInItalia, formattaDataOra } from '@/lib/dataora'
 import { eliminaEvento } from './azioni'
+import { Submit } from '@/components/admin/Submit'
 
 export default async function PaginaEventiAdmin() {
   await richiediAdmin()
@@ -36,7 +37,7 @@ export default async function PaginaEventiAdmin() {
                   <summary>Elimina</summary>
                   <form action={eliminaEvento}>
                     <input type="hidden" name="id" value={evento.id} />
-                    <button>Conferma eliminazione di “{evento.titolo}”</button>
+                    <Submit pending="Eliminazione…">Conferma eliminazione di “{evento.titolo}”</Submit>
                   </form>
                 </details>
               </div>

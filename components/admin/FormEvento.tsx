@@ -1,5 +1,6 @@
 import type { Evento } from '@/lib/tipi'
 import { FileConRitaglio } from './FileConRitaglio'
+import { Submit } from './Submit'
 
 export function FormEvento({
   evento,
@@ -64,7 +65,7 @@ export function FormEvento({
           <FileConRitaglio name="immagine" accept="image/*" formati={[{ etichetta: 'locandina 4:5', rapporto: 4 / 5 }]} />
         </label>
       </p>
-      <button>Salva</button>
+      <Submit>Salva</Submit>
     </form>
   )
 }

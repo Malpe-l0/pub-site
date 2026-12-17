@@ -2,6 +2,7 @@ import { richiediAdmin } from '@/lib/auth'
 import Link from 'next/link'
 import { getImpostazioni, getServizi } from '@/lib/dati'
 import { creaServizio, aggiornaServizio, impostaAttivo, eliminaServizio } from './azioni'
+import { Submit } from '@/components/admin/Submit'
 
 export default async function PaginaServiziAdmin() {
   await richiediAdmin()
@@ -33,7 +34,7 @@ export default async function PaginaServiziAdmin() {
             Logo
             <input type="file" name="logo" accept="image/*" />
           </label>
-          <button>Aggiungi</button>
+          <Submit pending="Creazione…">Aggiungi</Submit>
         </form>
       </section>
 
@@ -62,17 +63,17 @@ export default async function PaginaServiziAdmin() {
                 </label>
               </form>
               <div className="admin-actions admin-servizio-azioni">
-                <button form={`servizio-${servizio.id}`}>Salva</button>
+                <Submit form={`servizio-${servizio.id}`}>Salva</Submit>
                 <form action={impostaAttivo}>
                   <input type="hidden" name="id" value={servizio.id} />
                   <input type="hidden" name="attivo" value={servizio.attivo ? '0' : '1'} />
-                  <button className="secondario">{servizio.attivo ? 'Nascondi dal sito' : 'Mostra sul sito'}</button>
+                  <Submit className="secondario" pending="Aggiornamento…">{servizio.attivo ? 'Nascondi dal sito' : 'Mostra sul sito'}</Submit>
                 </form>
                 <details className="pericolo admin-popover-elimina">
                   <summary>Elimina</summary>
                   <form action={eliminaServizio}>
                     <input type="hidden" name="id" value={servizio.id} />
-                    <button>Conferma eliminazione di “{servizio.nome}”</button>
+                    <Submit pending="Eliminazione…">Conferma eliminazione di “{servizio.nome}”</Submit>
                   </form>
                 </details>
                 {!servizio.attivo && <span className="admin-badge">Nascosto dal sito</span>}

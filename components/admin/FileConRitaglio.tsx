@@ -289,7 +289,7 @@ function Ritaglio({ voce, formati, posizione, totale, onConferma, onAnnulla }: {
     </label>}
     <div className="ritaglio-azioni">
       <button type="button" className="secondario" disabled={lavoro} onClick={intera}>Lascia la foto intera</button>
-      {!guasta && <button type="button" disabled={lavoro || !img} onClick={applica}>{lavoro ? 'Ritaglio…' : 'Usa questo ritaglio'}</button>}
+      {!guasta && <button type="button" disabled={lavoro || !img} onClick={applica}>{lavoro ? <><span className="admin-ruota" aria-hidden="true" />Ritaglio…</> : 'Usa questo ritaglio'}</button>}
     </div>
   </dialog>
 }
