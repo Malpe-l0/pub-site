@@ -2,6 +2,7 @@ import { richiediAdmin } from '@/lib/auth'
 import { getCategorie, getImpostazioni } from '@/lib/dati'
 import { CAMPI_TESTO } from '@/lib/branding'
 import { salvaAspetto } from './azioni'
+import { SchemaFoto } from '@/components/admin/SchemaFoto'
 
 export default async function Aspetto({ searchParams }: { searchParams: Promise<{ salvato?: string }> }) {
   await richiediAdmin('owner')
@@ -16,10 +17,10 @@ export default async function Aspetto({ searchParams }: { searchParams: Promise<
       <h2 id="identita">Identità del locale</h2><label>Colore principale<input name="colore" type="color" defaultValue={b.colore} required /></label>
       <p>Il colore viene adattato quando serve a mantenere leggibile il testo.</p><label>Carattere<select name="font" defaultValue={b.font}><option value="sans">Contemporaneo</option><option value="serif">Classico</option></select></label>
       <p>Immagini statiche fino a 8 MB; puoi sostituirne fino a 5 con un salvataggio.</p>
-      {(['logo','hero','fotoEventi','fotoStoria'] as const).map(key => <div key={key} className="py-4">
+      {(['logo','hero','fotoEventi','fotoStoria'] as const).map(key => <div key={key} className="admin-foto-campo py-4"><div>
         <label>{foto[key]}<input type="file" name={key} accept="image/png,image/jpeg,image/webp,image/avif,image/svg+xml" /></label>
         {b[key] && <><img src={b[key]} alt={`${foto[key]}: immagine attuale`} className="my-2 max-h-32 max-w-full" /><label><input type="checkbox" name={`rimuovi${key[0].toUpperCase()}${key.slice(1)}`} /> Rimuovi immagine</label></>}
-      </div>)}
+      </div><SchemaFoto posto={key} /></div>)}
       <label>Descrizione della foto principale<input name="heroAlt" defaultValue={b.heroAlt} maxLength={250} /></label>
       <h2 id="sezioni">Sezioni della pagina iniziale</h2>{Object.entries(b.sezioni).map(([key,value]) => <label key={key}><input type="checkbox" name={`sezione_${key}`} defaultChecked={value} /> {{birre:'Birre',menu:'Menu',galleria:'Galleria',eventi:'Eventi',servizi:'Servizi'}[key]}</label>)}
       <h2 id="testi">Testi del sito</h2><p>Lascia un campo vuoto per usare il testo predefinito. La presentazione italiana usa la descrizione nelle Impostazioni quando non la personalizzi qui.</p>
@@ -34,8 +35,9 @@ export default async function Aspetto({ searchParams }: { searchParams: Promise<
         <label>Gradazione<input name={`birra_${i}_gradazione`} defaultValue={b.birre[i]?.gradazione || ''} maxLength={12} placeholder="4,9%" /></label>
         <label>Prezzo piccola<input name={`birra_${i}_piccola`} defaultValue={b.birre[i]?.piccola || ''} maxLength={20} placeholder="€ 3,50" /></label>
         <label>Prezzo media<input name={`birra_${i}_media`} defaultValue={b.birre[i]?.media || ''} maxLength={20} placeholder="€ 5,50" /></label>
-        <label>Logo<input type="file" name={`birra_${i}`} accept="image/*" /></label>
-        {b.birre[i]?.logo && <><img src={b.birre[i].logo} alt="Logo attuale" className="my-2 h-16 w-auto" /><label><input type="checkbox" name={`rimuoviBirra_${i}`} /> Rimuovi logo</label></>}
+        <div className="admin-foto-campo"><div><label>Logo<input type="file" name={`birra_${i}`} accept="image/*" /></label>
+        {b.birre[i]?.logo && <><img src={b.birre[i].logo} alt="Logo attuale" className="my-2 h-16 w-auto" /><label><input type="checkbox" name={`rimuoviBirra_${i}`} /> Rimuovi logo</label></>}</div>
+        <SchemaFoto posto="birra" riga={i} /></div>
       </fieldset></details>)}<button>Salva personalizzazione</button>
     </form></>
 }
