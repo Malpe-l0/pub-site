@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { sessioneValida } from '@/lib/auth'
 import { accedi } from './azioni'
+import { Submit } from '@/components/admin/Submit'
 
 export const metadata: Metadata = { title: 'Accesso pannello', robots: { index: false } }
 
@@ -27,7 +28,7 @@ export default async function PaginaLogin({
           Password
           <input type="password" name="password" required autoComplete="current-password" maxLength={128} />
         </label>
-        <button>Entra</button>
+        <Submit pending="Accesso…">Entra</Submit>
       </form>
       <p>Accesso perso? Il titolare può reimpostare il tuo account. Per recuperare il primo account contatta chi gestisce il sito.</p>
     </main>

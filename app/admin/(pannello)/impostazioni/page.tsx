@@ -2,6 +2,7 @@ import { richiediAdmin } from '@/lib/auth'
 import { getImpostazioni } from '@/lib/dati'
 import { OrariEditor } from '@/components/admin/OrariEditor'
 import { salvaImpostazioni } from './azioni'
+import { Submit } from '@/components/admin/Submit'
 
 export default async function PaginaImpostazioni({
   searchParams,
@@ -141,7 +142,7 @@ export default async function PaginaImpostazioni({
             </label>
           </p>
         </fieldset>
-        <button>Salva informazioni</button>
+        <Submit>Salva informazioni</Submit>
       </form>
     </>
   )

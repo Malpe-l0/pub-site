@@ -91,3 +91,35 @@
 .admin-content>ul>li.admin-voce{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding:14px 18px}
 @media(max-width:760px){.admin-content>ul>li.admin-voce{flex-direction:column;align-items:stretch;padding:14px 16px}}
 .admin .admin-upload{max-width:none}
+
+/* Ritaglio delle foto al caricamento: la finestra sta in <body>, fuori da .admin. */
+.ritaglio-elenco{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 12px;font-weight:400}
+.ritaglio-voce{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:140px;font-size:12px;color:#535e68}
+.ritaglio-voce img{width:140px;height:140px;object-fit:contain;background:#eef0f2;border:1px solid #dce1e5;border-radius:5px}
+.ritaglio-voce button{min-height:32px!important;padding:5px 10px!important;font-size:13px!important}
+.ritaglio-errore{display:block;font-weight:400}
+.ritaglio-dialogo{margin:auto;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:10px;padding:20px;background:white;color:#20252b;font-family:var(--font-geist-sans),system-ui,sans-serif;font-size:15px;line-height:1.5;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:auto}
+.ritaglio-dialogo::backdrop{background:rgba(20,25,30,.7)}
+.ritaglio-dialogo h2{font-size:18px;font-weight:650;margin:0 0 4px}.ritaglio-dialogo h2 span{font-weight:400;color:#535e68;font-size:15px}
+.ritaglio-dialogo p{margin:0 0 12px;color:#535e68;font-size:14px}
+.ritaglio-dialogo button{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:40px;padding:9px 15px;border:1px solid transparent;border-radius:5px;background:#1f3d2b;color:white;font:inherit;font-size:14px;font-weight:550;cursor:pointer}
+.ritaglio-dialogo button.secondario{background:white;color:#1f3d2b;border-color:#adb6bf}
+.ritaglio-dialogo button:disabled{opacity:.6;cursor:wait}
+.ritaglio-dialogo :focus-visible{outline:3px solid #36634c;outline-offset:3px}
+.ritaglio-formati{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.ritaglio-area{display:flex;justify-content:center;background:#1b1f23;border-radius:6px;padding:12px}
+.ritaglio-cornice{position:relative;overflow:hidden;width:min(100%,calc(min(52dvh,520px) * var(--r)));max-height:min(52dvh,520px);touch-action:none;cursor:grab;background:#2a3036;user-select:none}
+.ritaglio-cornice:active{cursor:grabbing}
+.ritaglio-cornice img{position:absolute;max-width:none;pointer-events:none}
+.ritaglio-griglia{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.9);background:linear-gradient(to right,transparent calc(33.33% - .5px),rgba(255,255,255,.35) calc(33.33% - .5px),rgba(255,255,255,.35) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.35) calc(66.66% - .5px),rgba(255,255,255,.35) calc(66.66% + .5px),transparent calc(66.66% + .5px)),linear-gradient(to bottom,transparent calc(33.33% - .5px),rgba(255,255,255,.35) calc(33.33% - .5px),rgba(255,255,255,.35) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.35) calc(66.66% - .5px),rgba(255,255,255,.35) calc(66.66% + .5px),transparent calc(66.66% + .5px))}
+.ritaglio-guasta{color:#e8ecef!important;padding:24px;margin:0!important}
+.ritaglio-zoom{display:block;margin:14px 0 0;font-size:14px;font-weight:550}.ritaglio-zoom input{display:block;width:100%;margin-top:6px;accent-color:#1f3d2b}
+.ritaglio-azioni{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:16px}
+@media (max-width:600px){.ritaglio-dialogo{padding:16px}.ritaglio-dialogo p{font-size:13px}.ritaglio-cornice{width:min(100%,calc(46dvh * var(--r)));max-height:46dvh}}
+
+/* Ruota di caricamento: nei pulsanti d'invio e tra una pagina e l'altra del pannello. */
+.admin-ruota{display:inline-block;flex-shrink:0;width:1em;height:1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:admin-ruota .7s linear infinite;vertical-align:-.15em}
+@keyframes admin-ruota{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.admin-ruota{animation-duration:1.6s}}
+.admin button[aria-busy=true]:disabled{opacity:.85;cursor:progress}
+.admin-attesa{display:flex;align-items:center;justify-content:center;gap:12px;min-height:50vh;color:var(--admin-muted);font-size:15px}.admin-attesa .admin-ruota{width:28px;height:28px;border-width:3px;color:var(--admin-accent)}

@@ -1,4 +1,5 @@
 import type { Categoria, VoceMenu } from '@/lib/tipi'
+import { Submit } from './Submit'
 
 /**
  * Form condiviso per creare/modificare una voce del menu.
@@ -94,7 +95,7 @@ export function FormVoce({
           <input type="file" name="foto" accept="image/*" />
         </label>
       </p>
-      <button>Salva</button>
+      <Submit>Salva</Submit>
     </form>
   )
 }

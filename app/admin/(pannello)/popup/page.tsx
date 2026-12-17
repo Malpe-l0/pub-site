@@ -2,6 +2,7 @@ import { richiediAdmin } from '@/lib/auth'
 import { getPopup } from '@/lib/dati'
 import { popupDaMostrare } from '@/lib/popup'
 import { salvaPopup } from './azioni'
+import { Submit } from '@/components/admin/Submit'
 
 export default async function PaginaPopup({
   searchParams,
@@ -55,7 +56,7 @@ export default async function PaginaPopup({
             <input type="date" name="dataFine" defaultValue={popup.dataFine ?? ''} />
           </label>
         </p>
-        <button>Salva avviso</button>
+        <Submit>Salva avviso</Submit>
       </form>
     </>
   )

@@ -1,6 +1,7 @@
 import { richiediAdmin } from '@/lib/auth'
 import { db } from '@/lib/db'
 import { aggiornaPassword, disconnettiTutti, creaUtente, modificaUtente } from './azioni'
+import { Submit } from '@/components/admin/Submit'
 
 const nomeEvento = (event: string) => {
   const eventi: Record<string,string> = {
@@ -37,10 +38,10 @@ export default async function Account({ searchParams }: { searchParams: Promise<
       <label>Password attuale<input name="attuale" type="password" autoComplete="current-password" required maxLength={128} /></label>
       <label>Nuova password<input name="nuova" type="password" autoComplete="new-password" required minLength={12} maxLength={128} /></label>
       <label>Ripeti la nuova password<input name="conferma" type="password" autoComplete="new-password" required minLength={12} maxLength={128} /></label>
-      <button>Salva password</button>
+      <Submit>Salva password</Submit>
     </form>
     <h2>Dispositivi collegati</h2><p>{sessions.n} sessioni attive. L’accesso scade dopo 7 giorni o 24 ore di inattività.</p>
-    <form action={disconnettiTutti}><button className="secondario">Disconnetti tutti i dispositivi, incluso questo</button></form>
+    <form action={disconnettiTutti}><Submit className="secondario" pending="Disconnessione…">Disconnetti tutti i dispositivi, incluso questo</Submit></form>
     {user.role === 'owner' && <>
       <h2>Persone con accesso</h2><p>I collaboratori gestiscono i contenuti. I titolari gestiscono anche account, identità del sito e collegamenti esterni.</p>
       {users.map(u => <section key={u.id} className="border-t py-4">
@@ -49,13 +50,13 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           <input type="hidden" name="id" value={u.id} />
           <label><input type="checkbox" name="attivo" defaultChecked={Boolean(u.active)} /> Accesso abilitato</label>
           <label>Reimposta password (facoltativo)<input name="password" type="password" autoComplete="new-password" minLength={12} maxLength={128} /></label>
-          <button>Salva e disconnetti i dispositivi</button>
+          <Submit>Salva e disconnetti i dispositivi</Submit>
         </form>}
       </section>)}
       <h3>Aggiungi una persona</h3><form action={creaUtente}>
         <label>Nome utente<input name="username" required minLength={3} maxLength={64} autoComplete="off" pattern="[a-zA-Z0-9._\-]+" /></label>
         <label>Password iniziale<input name="password" type="password" autoComplete="new-password" required minLength={12} maxLength={128} /></label>
-        <label>Permessi<select name="ruolo"><option value="editor">Collaboratore</option><option value="owner">Titolare</option></select></label><button>Crea account</button>
+        <label>Permessi<select name="ruolo"><option value="editor">Collaboratore</option><option value="owner">Titolare</option></select></label><Submit pending="Creazione…">Crea account</Submit>
       </form>
       <h2>Attività recenti</h2><div className="overflow-x-auto"><table><caption className="sr-only">Ultime operazioni amministrative</caption><thead><tr><th>Quando</th><th>Persona</th><th>Operazione</th></tr></thead><tbody>{logs.map(l => <tr key={l.id}><td>{new Date(l.created_at).toLocaleString('it-IT')}</td><td>{l.username || 'Accesso pubblico'}</td><td>{nomeEvento(l.event)}</td></tr>)}</tbody></table></div>
     </>}
