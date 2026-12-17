@@ -53,17 +53,20 @@ export default async function PaginaMenuAdmin() {
           ) : (
             <ul>
               {categoria.voci.map((voce) => (
-                <li
-                  key={voce.id}
-                  className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"
-                >
-                  <span>
-                    {voce.nome} — {euro.format(voce.prezzoCentesimi / 100)}{voce.prezzo2Centesimi !== null && ` / ${euro.format(voce.prezzo2Centesimi / 100)}`}
-                    {!voce.disponibile && <em> (nascosta dal sito)</em>}
+                <li key={voce.id} className="admin-voce">
+                  <span className="admin-voce-testo">
+                    <span className="admin-voce-nome">{voce.nome}</span>
+                    <span className="admin-voce-prezzo">
+                      {euro.format(voce.prezzoCentesimi / 100)}
+                      {voce.prezzo2Centesimi !== null && ` / ${euro.format(voce.prezzo2Centesimi / 100)}`}
+                    </span>
+                    {!voce.disponibile && <span className="admin-badge">Nascosta dal sito</span>}
                   </span>
-                  <span className="flex flex-wrap items-baseline gap-x-4">
-                    <Link href={`/admin/menu/voce/${voce.id}`}>Modifica</Link>
-                    <form action={impostaDisponibile} style={{ display: 'inline' }}>
+                  <div className="admin-voce-azioni">
+                    <Link href={`/admin/menu/voce/${voce.id}`} className="admin-button secondario">
+                      Modifica
+                    </Link>
+                    <form action={impostaDisponibile}>
                       <input type="hidden" name="id" value={voce.id} />
                       <input
                         type="hidden"
@@ -74,14 +77,14 @@ export default async function PaginaMenuAdmin() {
                         {voce.disponibile ? 'Nascondi' : 'Mostra'}
                       </button>
                     </form>
-                    <details style={{ display: 'inline-block' }} className="pericolo">
+                    <details className="pericolo admin-voce-elimina">
                       <summary>Elimina</summary>
                       <form action={eliminaVoce}>
                         <input type="hidden" name="id" value={voce.id} />
                         <button>Conferma eliminazione di “{voce.nome}”</button>
                       </form>
                     </details>
-                  </span>
+                  </div>
                 </li>
               ))}
             </ul>
