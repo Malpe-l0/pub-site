@@ -210,10 +210,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             ? (
               <div className="db-eventi-giorni">
                 {eventiPerGiorno(eventi).map((g) => (
-                  <section key={g.giorno} className="db-eventi-giorno" aria-labelledby={`giorno-${g.giorno}`}>
-                    <h3 id={`giorno-${g.giorno}`} className="db-eventi-data">
-                      {(() => { const [settimana, ...resto] = giornoEvento(g.giorno + 'T00:00', lang).split(' '); return <><span className="db-eventi-data-sett">{settimana}</span> <span className="db-eventi-data-giorno">{resto.join(' ')}</span></> })()}
-                    </h3>
+                  <section key={g.chiave} className="db-eventi-giorno" aria-labelledby={`giorno-${g.chiave}`}>
+                    <h3 id={`giorno-${g.chiave}`} className="db-eventi-data">{giornoEvento(g.prossima, g.settimanale, lang)}</h3>
                     <ul className="db-eventi-griglia">
                       {g.eventi.map((e) => (
                         <li key={e.id}>

@@ -16,9 +16,24 @@ export function FormEvento({
           <input name="titolo" defaultValue={evento?.titolo ?? ''} required />
         </label>
       </p>
+      <fieldset>
+        <legend>Tipo di evento</legend>
+        <p>
+          <label>
+            <input type="radio" name="settimanale" value="" defaultChecked={!evento?.settimanale} /> Singolo: una sola
+            serata (sul sito sotto la locandina compare la data, per esempio “22 dicembre · 20.30”)
+          </label>
+        </p>
+        <p>
+          <label>
+            <input type="radio" name="settimanale" value="on" defaultChecked={evento?.settimanale ?? false} /> Ricorrente:
+            si ripete ogni settimana nello stesso giorno e alla stessa ora (sul sito compare per esempio “Ogni giovedì · 19.30”)
+          </label>
+        </p>
+      </fieldset>
       <p>
         <label>
-          Data e ora
+          Data e ora (per un evento ricorrente: la prima serata)
           <input type="datetime-local" name="dataOra" defaultValue={evento?.dataOra ?? ''} required />
         </label>
       </p>
@@ -26,12 +41,6 @@ export function FormEvento({
         <label>
           Ora di fine (facoltativa)
           <input type="time" name="oraFine" defaultValue={evento?.oraFine ?? ''} />
-        </label>
-      </p>
-      <p>
-        <label>
-          <input type="checkbox" name="settimanale" defaultChecked={evento?.settimanale ?? false} /> Si ripete ogni
-          settimana, nello stesso giorno e alla stessa ora
         </label>
       </p>
       <p>

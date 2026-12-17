@@ -306,9 +306,7 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 .db-eventi-giorni { display: flex; flex-direction: column; gap: var(--space-8); width: 100%; max-width: var(--content-max); margin: var(--space-8) 0 0; }
 .db-eventi-giorno { display: flex; flex-direction: column; align-items: center; }
 .db-eventi-giorno + .db-eventi-giorno { border-top: 1px solid color-mix(in srgb, var(--dv-green-800) 18%, transparent); padding-top: var(--space-8); }
-.db-eventi-data { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--dv-claret); }
-.db-eventi-data-sett { font: var(--text-caps); font-size: clamp(15px, 1.4vw, 18px); letter-spacing: 0.26em; text-transform: uppercase; }
-.db-eventi-data-giorno { font: 400 clamp(44px, 6vw, 72px) / 1 var(--font-display, var(--font-serif)); letter-spacing: 0.01em; }
+.db-eventi-data { margin: 0; font: 400 clamp(36px, 5vw, 60px) / 1.1 var(--font-display); color: var(--dv-claret); text-wrap: balance; }
 .db-eventi-griglia { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 360px)); justify-content: center; gap: var(--space-8) var(--space-7); margin: var(--space-6) 0 0; padding: 0; list-style: none; width: 100%; max-width: var(--content-max); }
 .db-evento { display: flex; flex-direction: column; align-items: center; }
 .db-evento-foto { position: relative; width: 100%; aspect-ratio: 4 / 5; background: var(--dv-green-700); display: grid; place-items: center; overflow: hidden; }
