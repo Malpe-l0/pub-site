@@ -98,10 +98,10 @@
 .pub-beers p { margin-top: 5px; font-size: 16px; color: var(--pub-muted); }
 .pub-menu-section { background: var(--pub-green); }
 .pub-menu-preview { max-width: 1040px; margin-inline: auto; }
-.pub-categories { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 40px; }
+.pub-categories { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; margin: 0 0 40px; }
 .pub-categories button, .pub-category-index a { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 9px 18px; font-size: 18px; line-height: 1.4; border: 1px solid var(--pub-rule); cursor: pointer; transition: background .2s, color .2s; }
 .pub-categories button[aria-pressed='true'], .pub-categories button:hover { color: var(--pub-deep); background: var(--pub-gold); border-color: var(--pub-gold); }
-.pub-menu-category-title { font-family: var(--pub-heading-font); font-size: 25px; font-weight: 500; text-align: center; margin-bottom: 24px; }
+.pub-menu-category-title { font-family: var(--pub-heading-font); font-size: 25px; font-weight: 500; text-align: left; margin-bottom: 24px; }
 .pub-menu-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 65px; }
 .pub-menu-item { min-width: 0; padding-block: 18px; border-bottom: 1px solid rgb(212 177 107 / .25); }
 .pub-menu-item-top { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
@@ -119,10 +119,10 @@
 .pub-page-intro > p { color: var(--pub-muted); max-width: 62ch; margin: 20px auto 0; font-size: 22px; }
 .pub-menu-page { padding-block: 35px 75px; }
 .pub-printed-menu { width: min(960px, calc(100% - 80px)); padding: 45px 55px; border: 1px solid var(--pub-rule); outline: 1px solid var(--pub-rule); outline-offset: 6px; margin: 12px auto 0; }
-.pub-category-index { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 40px; max-width: 960px; }
+.pub-category-index { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; margin: 0 auto 40px; max-width: 960px; }
 .pub-category-index a:hover { color: var(--pub-cream); background: var(--pub-green); }
 .pub-full-category + .pub-full-category { margin-top: 55px; }
-.pub-full-category h2 { text-align: center; font-size: 29px; margin-bottom: 20px; }
+.pub-full-category h2 { text-align: left; font-size: 29px; margin-bottom: 20px; }
 .pub-full-category .pub-menu-item { display: flex; align-items: center; gap: 20px; border-color: var(--pub-rule); }
 .pub-menu-item-copy { flex: 1; min-width: 0; }
 .pub-menu-thumb { width: 72px; height: 72px; object-fit: cover; flex-shrink: 0; }
