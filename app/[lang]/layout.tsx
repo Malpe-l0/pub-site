@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
-import { testoBrand } from '@/lib/branding'
 import { getImpostazioni } from '@/lib/dati'
-import { dizionario, haLingua, type Lang } from '@/lib/dizionario'
+import { haLingua, type Lang } from '@/lib/dizionario'
+import { descrizioneSito, immagineCondivisione, urlSito } from '@/lib/seo'
 import { caslonDisplay, caslonText, geistMono, geistSans, josefinSans, silkscreen } from '../fonts'
 import '../globals.css'
 
@@ -21,12 +21,21 @@ export async function generateMetadata({
   if (!haLingua(lang)) return {}
   const impostazioni = getImpostazioni()
   const nome = impostazioni.nomePub || 'Il nostro pub'
-  // La descrizione dal pannello è in italiano; in inglese si usa il testo fisso.
-  const descrizione =
-    testoBrand(impostazioni.branding, lang, 'home.raccontoDefault', (lang === 'it' && impostazioni.descrizione) || dizionario(lang).storia.testo)
+  const immagine = immagineCondivisione(impostazioni)
   return {
+    // Rende assoluti canonico, hreflang e immagini delle anteprime.
+    metadataBase: new URL(await urlSito()),
     title: { default: nome, template: `%s — ${nome}` },
-    description: descrizione,
+    description: descrizioneSito(impostazioni, lang),
+    // Anteprima quando il link si condivide (WhatsApp, Facebook, Telegram…).
+    openGraph: {
+      type: 'website',
+      siteName: nome,
+      locale: lang === 'it' ? 'it_IT' : 'en_GB',
+      alternateLocale: lang === 'it' ? 'en_GB' : 'it_IT',
+      ...(immagine && { images: [{ url: immagine, alt: impostazioni.branding.heroAlt || nome }] }),
+    },
+    twitter: { card: immagine ? 'summary_large_image' : 'summary' },
   }
 }
 
