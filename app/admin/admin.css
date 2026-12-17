@@ -85,16 +85,9 @@
 .admin details.admin-popover-elimina>form>button{width:100%;white-space:normal;margin-top:12px}
 .admin-categoria-azioni details.admin-popover-elimina>form{width:20rem}
 @media(max-width:760px){.admin-categoria-testa{grid-template-columns:auto minmax(0,1fr)}.admin-categoria-azioni{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.admin .admin-categoria-azioni>.admin-button{width:100%}.admin-content section>ul>li.admin-voce{grid-template-columns:auto minmax(0,1fr);padding:12px}.admin-voce-azioni{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}.admin details.admin-popover-elimina>form,.admin-categoria-azioni details.admin-popover-elimina>form{width:max-content;max-width:calc(100vw - 64px)}}
-.admin details.admin-voce-elimina{position:relative;margin:0;padding:0}
-.admin details.admin-voce-elimina>summary{display:flex;align-items:center;justify-content:center;min-height:40px;padding:9px 15px;margin:0;border:1px solid #e3b9b5;border-radius:5px;background:white;font-size:14px;line-height:1.4;text-decoration:none;list-style:none;box-sizing:border-box}
-.admin details.admin-voce-elimina>summary::-webkit-details-marker{display:none}
-.admin details.admin-voce-elimina>summary:hover,.admin details.admin-voce-elimina[open]>summary{background:#fbeeed;border-color:#c98a84}
-.admin details.admin-voce-elimina>form{position:absolute;right:0;top:calc(100% + 6px);z-index:5;width:max-content;max-width:min(22rem,80vw);padding:10px;background:white;border:1px solid var(--admin-border);border-radius:6px;box-shadow:0 8px 24px rgba(20,30,25,.12)}
-.admin details.admin-voce-elimina>form>button{width:100%;white-space:normal}
-@media(max-width:760px){.admin-voce-azioni{grid-template-columns:repeat(3,minmax(0,1fr))}.admin details.admin-voce-elimina>form{max-width:calc(100vw - 64px)}}
 .admin-voce-azioni.due{grid-template-columns:repeat(2,6.5rem)}
-.admin .admin-servizio-azioni details.admin-voce-elimina>form{left:0;right:auto}
-@media(max-width:760px){.admin-voce-azioni.due{grid-template-columns:repeat(2,minmax(0,1fr))}.admin .admin-servizio-azioni details.admin-voce-elimina{flex:1 1 100%}}
+.admin .admin-servizio-azioni details.admin-popover-elimina>form{left:0;right:auto}
+@media(max-width:760px){.admin-voce-azioni.due{grid-template-columns:repeat(2,minmax(0,1fr))}.admin .admin-servizio-azioni details.admin-popover-elimina{flex:1 1 100%}}
 .admin-content>ul>li.admin-voce{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding:14px 18px}
 @media(max-width:760px){.admin-content>ul>li.admin-voce{flex-direction:column;align-items:stretch;padding:14px 16px}}
 .admin .admin-upload{max-width:none}

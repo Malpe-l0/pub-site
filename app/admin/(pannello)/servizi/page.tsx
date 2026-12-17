@@ -61,7 +61,7 @@ export default async function PaginaServiziAdmin() {
                   <input type="hidden" name="attivo" value={servizio.attivo ? '0' : '1'} />
                   <button className="secondario">{servizio.attivo ? 'Nascondi dal sito' : 'Mostra sul sito'}</button>
                 </form>
-                <details className="pericolo admin-voce-elimina">
+                <details className="pericolo admin-popover-elimina">
                   <summary>Elimina</summary>
                   <form action={eliminaServizio}>
                     <input type="hidden" name="id" value={servizio.id} />
