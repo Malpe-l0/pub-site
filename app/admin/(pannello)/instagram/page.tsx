@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import {redirect} from 'next/navigation'
+import {instagramAttivo} from '@/lib/instagram-attivo'
 import {richiediAdmin} from '@/lib/auth'
 import {getStatoInstagram,getStatoWorker,configurazioneOAuth} from '@/lib/instagram'
 import {StatoInstagram,dataAdmin} from '@/components/admin/StatoInstagram'
@@ -8,6 +10,7 @@ const errori:Record<string,string>={configurazione:'Il collegamento guidato non 
 const esiti:Record<string,string>={collegato:'Account collegato e verificato. Ora puoi importare le foto.',scollegato:'Account scollegato. Le foto Instagram sono state rimosse dal sito; le foto manuali sono conservate.',verificato:'Account e lettura delle foto verificati.',sincronizzato:'Sincronizzazione completata.'}
 export default async function Instagram({searchParams}:{searchParams:Promise<{errore?:string;esito?:string}>}){
   await richiediAdmin('owner')
+  if(!instagramAttivo()) redirect('/admin')
   const ig=getStatoInstagram(),worker=getStatoWorker(),oauth=configurazioneOAuth(),q=await searchParams
   return <><div className="admin-page-heading"><h1>Instagram</h1><p>Collega l’account professionale del locale per importare le foto nella galleria.</p></div>
     {q.errore&&<p role="alert" className="admin-notice danger">{errori[q.errore]||'Collegamento non riuscito. Riprova o contatta chi gestisce il sito.'}</p>}

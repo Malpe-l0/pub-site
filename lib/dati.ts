@@ -1,6 +1,7 @@
 import { leggiBranding } from './branding'
 import { leggiDatiLegali } from './legale'
 import { db } from './db'
+import { instagramAttivo } from './instagram-attivo'
 import { adessoInItalia, prossimaSerata } from './dataora'
 import type {
   Impostazioni,
@@ -229,6 +230,8 @@ export function getGalleriaPubblica(): { fonte: 'instagram' | 'manuale' | 'mista
     didascalia: f.didascalia,
     href: null,
   }))
+  // Con Instagram nascosto dal pannello la fonte non è modificabile: si usano le foto manuali.
+  if (!instagramAttivo()) return { fonte: 'manuale', foto: manuali }
   if (config.fonte === 'mista') return {fonte:'mista',foto:[...manuali,...instagram]}
   if (config.fonte === 'instagram') return {fonte:'instagram',foto:instagram}
   if (config.fonte === 'automatica' && instagram.length) return {fonte:'instagram',foto:instagram}
