@@ -42,7 +42,7 @@ export function leggiBranding(value: string): Branding {
     fotoStoria: raw.fotoStoria ?? (raw.legacy ? '/taproom/dabaffo-guinness.jpg' : ''),
     riquadroCategoria: Number.isSafeInteger(raw.riquadroCategoria) ? Number(raw.riquadroCategoria) : 0,
     birre: raw.birre || (raw.legacy ? BIRRE_STORICHE : []),
-    sezioni: { birre:true,menu:true,galleria:true,eventi:true,servizi:false,...raw.sezioni },
+    sezioni: { birre:true,menu:true,galleria:true,eventi:true,servizi:true,...raw.sezioni },
     testi: { it: {...(raw.legacy ? {} : generici.it),...raw.testi?.it}, en: {...(raw.legacy ? {} : generici.en),...raw.testi?.en} },
   }
 }

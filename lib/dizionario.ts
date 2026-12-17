@@ -95,6 +95,10 @@ const it = {
     tutti: 'Tutti gli eventi su Instagram',
     locandina: 'Locandina: ',
   },
+  servizi: {
+    titolo: 'Da noi',
+    lede: 'Partite e sport in diretta, da guardare insieme.',
+  },
   footer: { chiamateci: 'Chiamateci', sempre: 'Tutte le sere dalle 19.30', privacy: 'Privacy', cookie: 'Cookie', preferenze: 'Preferenze cookie', piva: 'P.IVA' },
   consenso: {
     titolo: 'Cookie',
@@ -188,6 +192,10 @@ const en: typeof it = {
     nessuno: 'Upcoming events on our Instagram',
     tutti: 'All events on Instagram',
     locandina: 'Poster: ',
+  },
+  servizi: {
+    titolo: 'At the pub',
+    lede: 'Live matches and sport, to watch together.',
   },
   footer: { chiamateci: 'Call us', sempre: 'Every evening from 7.30pm', privacy: 'Privacy', cookie: 'Cookies', preferenze: 'Cookie preferences', piva: 'VAT no.' },
   consenso: {
