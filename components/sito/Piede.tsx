@@ -62,7 +62,7 @@ export function Piede({ t, lang, legale, nome, indirizzo, telefono, instagram, v
             <span className="db-quieto">{t.footer.sempre}</span>
           </div>
         </div>
-        <p className="db-colophon">© {nome} · Birreria Chelsea House · British Pub · Imola · {t.dal}</p>
+        <p className="db-colophon">{nome} · Birreria Chelsea House · British Pub · Imola · {t.dal}</p>
         <LinkLegali t={t} lang={lang} legale={legale} nome={nome} />
       </div>
     </footer>
