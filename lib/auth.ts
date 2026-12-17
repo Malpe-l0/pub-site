@@ -66,9 +66,12 @@ export async function indirizzoLogin() {
 let sincronizzato = false
 export async function sincronizzaAdminDaEnv() {
   if (process.env.ADMIN_SYNC_FROM_ENV !== '1' || sincronizzato) return
-  const password = process.env.ADMIN_PASSWORD
-  const username = (process.env.ADMIN_USERNAME || 'admin').toLowerCase()
-  if (!password || !passwordValida(password) || !/^[a-z0-9._-]{3,64}$/.test(username)) return
+  // Spazi o virgolette incollati per sbaglio nelle variabili vengono tolti.
+  const pulisci = (v?: string) => (v ?? '').trim().replace(/^(["'])(.*)\1$/, '$2').trim()
+  const password = pulisci(process.env.ADMIN_PASSWORD)
+  const username = (pulisci(process.env.ADMIN_USERNAME) || 'admin').toLowerCase()
+  if (!password || !passwordValida(password)) { console.warn(`[admin-sync] ADMIN_PASSWORD assente o non valida (lunghezza ${password.length}, servono 12-128 caratteri)`); return }
+  if (!/^[a-z0-9._-]{3,64}$/.test(username)) { console.warn(`[admin-sync] ADMIN_USERNAME non valido (lunghezza ${username.length}): usa 3-64 caratteri tra lettere minuscole, numeri, punto, trattino, underscore`); return }
   const utente = db.prepare('SELECT id,password_hash FROM admin_users WHERE username=?').get(username) as { id: number; password_hash: string } | undefined
   if (!utente) {
     const result = db.prepare("INSERT INTO admin_users (username,password_hash,role,created_at) VALUES (?,?,'owner',?)").run(username, await hashPassword(password), Date.now())
@@ -79,5 +82,6 @@ export async function sincronizzaAdminDaEnv() {
     audit(db, 'account.sincronizzato_da_env', utente.id)
   }
   db.prepare('DELETE FROM login_limits').run()
+  console.warn(`[admin-sync] account "${username}" allineato alle variabili d'ambiente`)
   sincronizzato = true
 }
