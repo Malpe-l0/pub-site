@@ -2,7 +2,7 @@ import { richiediAdmin } from '@/lib/auth'
 import { getCategorie, getImpostazioni } from '@/lib/dati'
 import { CAMPI_TESTO } from '@/lib/branding'
 import { salvaAspetto } from './azioni'
-import { SchemaFoto } from '@/components/admin/SchemaFoto'
+import { AnteprimaSito } from '@/components/admin/AnteprimaSito'
 
 export default async function Aspetto({ searchParams }: { searchParams: Promise<{ salvato?: string }> }) {
   await richiediAdmin('owner')
@@ -20,11 +20,11 @@ export default async function Aspetto({ searchParams }: { searchParams: Promise<
       {(['logo','hero','fotoEventi','fotoStoria'] as const).map(key => <div key={key} className="admin-foto-campo py-4"><div>
         <label>{foto[key]}<input type="file" name={key} accept="image/png,image/jpeg,image/webp,image/avif,image/svg+xml" /></label>
         {b[key] && <><img src={b[key]} alt={`${foto[key]}: immagine attuale`} className="my-2 max-h-32 max-w-full" /><label><input type="checkbox" name={`rimuovi${key[0].toUpperCase()}${key.slice(1)}`} /> Rimuovi immagine</label></>}
-      </div><SchemaFoto posto={key} /></div>)}
+      </div><AnteprimaSito chiave={key} /></div>)}
       <label>Descrizione della foto principale<input name="heroAlt" defaultValue={b.heroAlt} maxLength={250} /></label>
       <h2 id="sezioni">Sezioni della pagina iniziale</h2>{Object.entries(b.sezioni).map(([key,value]) => <label key={key}><input type="checkbox" name={`sezione_${key}`} defaultChecked={value} /> {{birre:'Birre',menu:'Menu',galleria:'Galleria',eventi:'Eventi',servizi:'Servizi'}[key]}</label>)}
       <h2 id="testi">Testi del sito</h2><p>Lascia un campo vuoto per usare il testo predefinito. La presentazione italiana usa la descrizione nelle Impostazioni quando non la personalizzi qui.</p>
-      {(['it','en'] as const).map(lang => <details key={lang} className="my-4"><summary>{lang === 'it' ? 'Italiano' : 'English'}</summary>{Object.entries(CAMPI_TESTO).map(([key,label]) => <label key={key}>{label}<textarea name={`${lang}_${key}`} defaultValue={b.testi[lang][key] || ''} rows={2} maxLength={5000} /></label>)}</details>)}
+      {(['it','en'] as const).map(lang => <details key={lang} className="my-4"><summary>{lang === 'it' ? 'Italiano' : 'English'}</summary>{Object.entries(CAMPI_TESTO).map(([key,label]) => <div key={key} className="admin-foto-campo py-2"><label>{label}<textarea name={`${lang}_${key}`} defaultValue={b.testi[lang][key] || ''} rows={2} maxLength={5000} /></label><AnteprimaSito chiave={key} /></div>)}</details>)}
       <h2 id="birre">Selezione delle birre</h2><p>Lascia vuoto il nome per togliere una birra. I campi vuoti in fondo consentono di aggiungerne altre.</p>
       <label>Riquadro sotto le birre (es. Beer Board)<select name="riquadroCategoria" defaultValue={String(b.riquadroCategoria)}><option value="0">Nessuno</option>{categorie.map(c => <option key={c.id} value={c.id}>{c.nome}</option>)}</select></label>
       <p>Le voci della categoria scelta compaiono nel riquadro verde sotto le birre e non tra i filtri del menu.</p>
@@ -37,7 +37,7 @@ export default async function Aspetto({ searchParams }: { searchParams: Promise<
         <label>Prezzo media<input name={`birra_${i}_media`} defaultValue={b.birre[i]?.media || ''} maxLength={20} placeholder="€ 5,50" /></label>
         <div className="admin-foto-campo"><div><label>Logo<input type="file" name={`birra_${i}`} accept="image/*" /></label>
         {b.birre[i]?.logo && <><img src={b.birre[i].logo} alt="Logo attuale" className="my-2 h-16 w-auto" /><label><input type="checkbox" name={`rimuoviBirra_${i}`} /> Rimuovi logo</label></>}</div>
-        <SchemaFoto posto="birra" riga={i} /></div>
+        <AnteprimaSito chiave="birra" /></div>
       </fieldset></details>)}<button>Salva personalizzazione</button>
     </form></>
 }
