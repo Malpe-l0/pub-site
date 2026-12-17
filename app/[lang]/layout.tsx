@@ -5,6 +5,7 @@ import { haLingua, type Lang } from '@/lib/dizionario'
 import { descrizioneSito, immagineCondivisione, urlSito } from '@/lib/seo'
 import { caslonDisplay, caslonText, geistMono, geistSans, josefinSans, silkscreen } from '../fonts'
 import '../globals.css'
+import { BloccoTemaScuro } from '../tema-scuro'
 
 // Un solo tema: dice ai browser di non generare una versione scura (Auto Dark ecc.).
 // viewportFit 'cover': su iPhone la pagina parte dal bordo dello schermo, sotto la
@@ -53,7 +54,10 @@ export default async function RootLayout({
       lang={lang satisfies Lang}
       className={`${geistSans.variable} ${geistMono.variable} ${caslonDisplay.variable} ${caslonText.variable} ${josefinSans.variable} ${silkscreen.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <BloccoTemaScuro />
+        {children}
+      </body>
     </html>
   )
 }
