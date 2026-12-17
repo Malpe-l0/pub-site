@@ -1,15 +1,22 @@
 import { richiediAdmin } from '@/lib/auth'
-import { getServizi } from '@/lib/dati'
+import Link from 'next/link'
+import { getImpostazioni, getServizi } from '@/lib/dati'
 import { creaServizio, aggiornaServizio, impostaAttivo, eliminaServizio } from './azioni'
 
 export default async function PaginaServiziAdmin() {
   await richiediAdmin()
   const servizi = getServizi()
+  const sezioneAttiva = getImpostazioni().branding.sezioni.servizi
 
   return (
     <>
       <h1>Servizi</h1>
-      <p>Gestisci i servizi e i loro loghi, ad esempio Sky o DAZN. La sezione compare se è abilitata in Aspetto e testi.</p>
+      <p>Gestisci i servizi e i loro loghi, ad esempio Sky o DAZN. Sul sito compaiono in fondo alla pagina iniziale, sotto gli eventi; senza servizi visibili la sezione non compare.</p>
+      {!sezioneAttiva && (
+        <div className="admin-notice warning">
+          <p>La sezione Servizi è spenta: i servizi non compaiono sul sito. <Link href="/admin/aspetto#sezioni">Accendila in Aspetto e testi</Link>.</p>
+        </div>
+      )}
 
       <section aria-label="Nuovo servizio">
         <h2>Nuovo servizio</h2>

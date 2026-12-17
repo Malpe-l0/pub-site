@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Fragment } from 'react'
 import Image from 'next/image'
-import { getEventiFuturi, getGalleriaPubblica, getImpostazioni, getMenuPubblico } from '@/lib/dati'
+import { getEventiFuturi, getGalleriaPubblica, getImpostazioni, getMenuPubblico, getServiziAttivi } from '@/lib/dati'
 import { dizionario, percorso, type Lang } from '@/lib/dizionario'
 import { testoBrand } from '@/lib/branding'
 import { quandoEvento } from '@/lib/dataora'
@@ -31,6 +31,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const riquadro = brand.riquadroCategoria ? menu.find((c) => c.id === brand.riquadroCategoria) : undefined
   const carta = menu.filter((c) => c !== riquadro)
   const eventi = brand.sezioni.eventi ? getEventiFuturi() : []
+  // Senza servizi attivi la sezione non compare, anche se è abilitata in Aspetto e testi.
+  const servizi = brand.sezioni.servizi ? getServiziAttivi() : []
   const foto = fotoDelLocale(getGalleriaPubblica().foto, brand.legacy, lang).slice(0, 6)
   const mostra = {
     birre: brand.sezioni.birre && brand.birre.length > 0,
@@ -228,6 +230,25 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             )
             : <p className="db-eventi-vuoto">{t.eventi.nessuno}</p>}
           <a href={instagram} className="db-eventi-link" rel="noopener noreferrer">{t.eventi.tutti} {'↗\uFE0E'}</a>
+        </section>
+      )}
+
+      {servizi.length > 0 && (
+        <section id="servizi" className="db-servizi" data-nav-zone="light" aria-labelledby="servizi-titolo">
+          <h2 id="servizi-titolo" className="db-kicker">{t.servizi.titolo}</h2>
+          <p>{t.servizi.lede}</p>
+          <ul className="db-servizi-elenco">
+            {servizi.map((s) => (
+              <li key={s.id} className="db-servizio">
+                {s.logo
+                  ? <>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- loghi piccoli caricati dal pannello */}
+                    <img src={`/uploads/${s.logo}`} alt={s.nome} loading="lazy" />
+                  </>
+                  : <span className="db-servizio-nome">{s.nome}</span>}
+              </li>
+            ))}
+          </ul>
         </section>
       )}
     </main>
