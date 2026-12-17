@@ -24,17 +24,22 @@ export default async function PaginaEventiAdmin() {
       ) : (
         <ul>
           {eventi.map((evento) => (
-            <li key={evento.id}>
-              {evento.titolo} — {formattaDataOra(evento.dataOra)}
-              {evento.settimanale ? ' (ogni settimana)' : evento.dataOra < adesso && ' (passato, non visibile sul sito)'}{' '}
-              <Link href={`/admin/eventi/${evento.id}`}>Modifica</Link>{' '}
-              <details style={{ display: 'inline-block' }} className="pericolo">
-                <summary>Elimina</summary>
-                <form action={eliminaEvento}>
-                  <input type="hidden" name="id" value={evento.id} />
-                  <button>Conferma eliminazione di “{evento.titolo}”</button>
-                </form>
-              </details>
+            <li key={evento.id} className="admin-voce">
+              <span className="admin-voce-testo">
+                <span className="admin-voce-nome">{evento.titolo}</span>
+                <span className="admin-voce-prezzo">{formattaDataOra(evento.dataOra)}</span>
+                {evento.settimanale ? <span className="admin-badge">Ogni settimana</span> : evento.dataOra < adesso && <span className="admin-badge">Passato, non visibile sul sito</span>}
+              </span>
+              <div className="admin-voce-azioni due">
+                <Link href={`/admin/eventi/${evento.id}`} className="admin-button secondario">Modifica</Link>
+                <details className="pericolo admin-popover-elimina">
+                  <summary>Elimina</summary>
+                  <form action={eliminaEvento}>
+                    <input type="hidden" name="id" value={evento.id} />
+                    <button>Conferma eliminazione di “{evento.titolo}”</button>
+                  </form>
+                </details>
+              </div>
             </li>
           ))}
         </ul>
