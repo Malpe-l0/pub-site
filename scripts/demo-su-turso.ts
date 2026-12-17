@@ -1,0 +1,64 @@
+// Copia database e foto di una cartella dati locale (pub.db + uploads/) su Turso e R2.
+// Uso: node scripts/demo-su-turso.ts ~/dabaffo-prova-2
+// Chiede nel terminale (senza mostrarli) token Turso e chiavi R2: non vengono salvati.
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import readline from 'node:readline'
+import Database from 'better-sqlite3'
+import { createClient } from '@libsql/client'
+import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3'
+
+const cartella = process.argv[2]?.replace(/^~/, os.homedir())
+if (!cartella || !fs.existsSync(path.join(cartella, 'pub.db'))) throw new Error('Indica la cartella con pub.db')
+const chiedi = (domanda: string, nascosto = true) => new Promise<string>((resolve) => {
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout, terminal: true })
+  const w = (rl as unknown as { _writeToOutput: (s: string) => void })
+  w._writeToOutput = (s: string) => { if (!nascosto || s.includes(domanda)) process.stdout.write(s) }
+  rl.question(domanda, (r) => { rl.close(); process.stdout.write('\n'); resolve(r.trim()) })
+})
+const url = process.env.TURSO_DATABASE_URL || await chiedi('URL Turso (libsql://...): ', false)
+const token = process.env.TURSO_AUTH_TOKEN || await chiedi('Token Turso: ')
+const accountId = process.env.R2_ACCOUNT_ID || await chiedi('R2 Account ID: ', false)
+const bucket = process.env.R2_BUCKET || await chiedi('R2 bucket: ', false)
+const accessKey = process.env.R2_ACCESS_KEY_ID || await chiedi('R2 Access Key ID: ')
+const secretKey = process.env.R2_SECRET_ACCESS_KEY || await chiedi('R2 Secret Access Key: ')
+
+// Copia di lavoro: il WAL viene incorporato e vengono tolti account, sessioni e token (l'admin nasce da ADMIN_PASSWORD).
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'demo-'))
+const locale = path.join(tmp, 'pub.db')
+const sorgente = new Database(path.join(cartella, 'pub.db'), { readonly: false })
+sorgente.pragma('wal_checkpoint(TRUNCATE)')
+sorgente.exec(`VACUUM INTO '${locale.replace(/'/g, "''")}'`)
+sorgente.close()
+const db = new Database(locale)
+for (const t of ['instagram_oauth', 'admin_sessions', 'login_limits', 'audit_log', 'integration_locks', 'admin_users']) db.exec(`DELETE FROM ${t}`)
+db.exec("UPDATE instagram_stato SET access_token='', user_id='', token_scade_il=NULL")
+
+const remoto = createClient({ url, authToken: token })
+const esistenti = await remoto.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_litestream%'")
+if (esistenti.rows.length) throw new Error(`Il database Turso non è vuoto (${esistenti.rows.map((r) => r.name).join(', ')}). Interrompo.`)
+
+const oggetti = db.prepare("SELECT type,name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY CASE type WHEN 'table' THEN 0 ELSE 1 END, rowid").all() as { type: string; name: string; sql: string }[]
+await remoto.executeMultiple('PRAGMA foreign_keys=OFF')
+for (const o of oggetti) await remoto.execute(o.sql)
+for (const o of oggetti.filter((x) => x.type === 'table')) {
+  const righe = db.prepare(`SELECT * FROM "${o.name}"`).raw().all() as unknown[][]
+  const colonne = (db.prepare(`SELECT * FROM "${o.name}"`).columns()).map((c) => `"${c.name}"`)
+  for (let i = 0; i < righe.length; i += 100) {
+    await remoto.batch(righe.slice(i, i + 100).map((args) => ({ sql: `INSERT INTO "${o.name}" (${colonne.join(',')}) VALUES (${colonne.map(() => '?').join(',')})`, args: args as never })), 'write')
+  }
+  console.log(`tabella ${o.name}: ${righe.length} righe`)
+}
+db.close()
+
+const s3 = new S3Client({ region: 'auto', endpoint: `https://${accountId}.r2.cloudflarestorage.com`, credentials: { accessKeyId: accessKey, secretAccessKey: secretKey } })
+let n = 0
+for (const nome of fs.readdirSync(path.join(cartella, 'uploads'))) {
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]*\.(webp|svg)$/.test(nome)) continue
+  await s3.send(new PutObjectCommand({ Bucket: bucket, Key: nome, Body: fs.readFileSync(path.join(cartella, 'uploads', nome)), ContentType: nome.endsWith('.svg') ? 'image/svg+xml' : 'image/webp', CacheControl: 'public, max-age=31536000, immutable' }))
+  n++
+}
+console.log(`foto caricate su R2: ${n}`)
+fs.rmSync(tmp, { recursive: true, force: true })
+console.log('Fatto.')
