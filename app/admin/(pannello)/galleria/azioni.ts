@@ -5,7 +5,7 @@ import { richiediAdmin, registraAudit } from '@/lib/auth'
 import { db } from '@/lib/db'
 import { salvaFoto, eliminaFoto, fileCaricato } from '@/lib/upload'
 import { MAX_FILES } from '@/lib/media'
-import { testo, numero } from '@/lib/form'
+import { testo, numero, posizione as posizioneDaForm } from '@/lib/form'
 import { salvaConfigInstagram, salvaConfigGalleria, sincronizzaInstagram } from '@/lib/instagram'
 
 export async function caricaFoto(formData: FormData) {
@@ -34,7 +34,7 @@ export async function aggiornaFoto(formData: FormData) {
   const amministratore = await richiediAdmin()
   db.prepare('UPDATE foto_galleria SET didascalia = ?, ordine = ? WHERE id = ?').run(
     testo(formData, 'didascalia'),
-    numero(formData, 'ordine'),
+    posizioneDaForm(formData),
     numero(formData, 'id')
   )
   registraAudit('galleria.aggiornaFoto', amministratore.id)

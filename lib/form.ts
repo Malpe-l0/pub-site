@@ -12,6 +12,13 @@ export function numero(formData: FormData, nome: string): number {
   if (!Number.isSafeInteger(n) || n < 0 || n > 1000000000) throw new Error('Numero non valido')
   return n
 }
+/**
+ * Posizione scritta da una persona (1 = la prima) convertita nell'ordine salvato (0 = il primo).
+ * Nel database l'ordine resta com'era; cambia solo come lo vede e lo scrive chi usa il pannello.
+ */
+export function posizione(formData: FormData, nome = 'ordine'): number {
+  return Math.max(0, numero(formData, nome) - 1)
+}
 export function prezzo(formData: FormData, nome = 'prezzo'): number {
   const value = testo(formData, nome, 16)
   if (!/^\d{1,6}([.,]\d{1,2})?$/.test(value)) throw new Error('Prezzo non valido')
