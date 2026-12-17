@@ -71,11 +71,8 @@ export function FormVoce({
           </select>
         </label>
       </p>
-      <p>
-        <label>
-          Posizione nella categoria (numero basso = più in alto)
-          <input type="number" name="ordine" defaultValue={voce?.ordine ?? 0} />
-        </label>
+      <p className="admin-help">
+        {voce ? 'Per cambiare la posizione usa le frecce ↑ ↓ nella pagina Menu.' : 'La voce viene aggiunta in fondo alla categoria: poi puoi spostarla con le frecce ↑ ↓.'}
       </p>
       <p>
         <label>
