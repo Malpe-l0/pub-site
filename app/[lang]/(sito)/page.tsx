@@ -12,8 +12,18 @@ import { CartaMenu } from '@/components/sito/CartaMenu'
 import { Piede } from '@/components/sito/Piede'
 import { fotoDelLocale } from '@/components/sito/foto'
 import { MappaDove } from '@/components/sito/MappaDove'
+import { alternatiPagina, descrizioneSito, immagineCondivisione, urlSito } from '@/lib/seo'
+import { datiStrutturatiHome, jsonLd } from '@/lib/dati-strutturati'
 
-export const metadata: Metadata = { alternates: { languages: { it: '/', en: '/en' } } }
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const lang = (await params).lang as Lang
+  // Titolo intero (senza il « — nome» del modello): si cambia da Aspetto e testi.
+  const predefinito = dizionario(lang).apertura.titolo.split(', ').join(' · ')
+  return {
+    title: { absolute: testoBrand(getImpostazioni().branding, lang, 'home.titoloPagina', predefinito) },
+    alternates: alternatiPagina(lang, ''),
+  }
+}
 
 const LOGO_PREDEFINITO = '/dabaffo/baffi.svg'
 const INSTAGRAM_PREDEFINITO = 'https://www.instagram.com/dabaffo_britishpub/'
@@ -50,8 +60,14 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     ...(mostra.eventi ? [{ testo: t.nav.eventi, href: '#eventi', eventi: true }] : []),
   ]
   const primo = eventi[0]
+  const base = await urlSito()
+  const schema = datiStrutturatiHome({
+    imp, base, url: `${base}${alternatiPagina(lang, '').canonical}`,
+    descrizione: descrizioneSito(imp, lang), immagine: immagineCondivisione(imp), eventi,
+  })
 
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
     <Barra voci={voci} t={t.nav} lang={lang} logo={logo} nome={nome} telefono={imp.telefono} home="#top" />
     <main id="contenuto" className="db-main" tabIndex={-1}>
       <section id="top" className="db-apertura">

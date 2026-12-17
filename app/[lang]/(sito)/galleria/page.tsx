@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import { getGalleriaPubblica, getImpostazioni } from '@/lib/dati'
 import { dizionario, percorso, type Lang } from '@/lib/dizionario'
+import { alternatiPagina } from '@/lib/seo'
 import { PaginaChiara } from '@/components/sito/PaginaChiara'
 import { GalleriaFoto } from '@/components/sito/GalleriaFoto'
 import { fotoDelLocale } from '@/components/sito/foto'
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const lang = (await params).lang as Lang
-  return { title: dizionario(lang).galleria.pagina, alternates: { languages: { it: '/galleria', en: '/en/galleria' } } }
+  return { title: dizionario(lang).galleria.pagina, alternates: alternatiPagina(lang, '/galleria') }
 }
 
 export default async function PaginaGalleria({ params }: { params: Promise<{ lang: string }> }) {

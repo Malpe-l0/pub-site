@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 import { getImpostazioni } from '@/lib/dati'
 import { dizionario, type Lang } from '@/lib/dizionario'
+import { alternatiPagina } from '@/lib/seo'
 import { PaginaChiara } from '@/components/sito/PaginaChiara'
 import { AGGIORNAMENTO_INFORMATIVE, Privacy } from '@/components/sito/Informative'
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const lang = (await params).lang as Lang
-  return { title: dizionario(lang).informative.privacy, alternates: { languages: { it: '/privacy', en: '/en/privacy' } } }
+  return { title: dizionario(lang).informative.privacy, alternates: alternatiPagina(lang, '/privacy') }
 }
 
 export default async function PaginaPrivacy({ params }: { params: Promise<{ lang: string }> }) {

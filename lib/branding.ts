@@ -12,6 +12,7 @@ export type Branding = {
   testi: Record<Lang, Record<string, string>>;
 }
 export const CAMPI_TESTO = {
+  'home.titoloPagina': 'Titolo della pagina iniziale (scheda del browser e risultati di Google)',
   'home.kicker': 'Frase sopra il nome', 'home.raccontoDefault': 'Presentazione',
   'home.nostreBirre': 'Titolo birre', 'home.birreBlurb': 'Introduzione alle birre',
   'home.ilMenu': 'Titolo menu', 'home.menuBlurb': 'Introduzione al menu',
