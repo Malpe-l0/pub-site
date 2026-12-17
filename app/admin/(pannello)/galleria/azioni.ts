@@ -82,3 +82,31 @@ export async function visibilitaInstagram(formData: FormData) {
   registraAudit('galleria.visibilita_instagram',user.id)
   redirect('/admin/galleria?salvato=1')
 }
+
+const MAX_SELEZIONE = 500
+
+export async function eliminaFotoSelezionate(formData: FormData) {
+  const amministratore = await richiediAdmin()
+  const ids = [
+    ...new Set(
+      formData.getAll('id').map((v) => {
+        if (typeof v !== 'string' || !/^\d{1,10}$/.test(v)) throw new Error('Selezione non valida.')
+        return Number(v)
+      })
+    ),
+  ]
+  if (!ids.length) redirect('/admin/galleria')
+  if (ids.length > MAX_SELEZIONE) throw new Error('Troppe foto selezionate.')
+  const leggi = db.prepare('SELECT file FROM foto_galleria WHERE id = ?')
+  const cancella = db.prepare('DELETE FROM foto_galleria WHERE id = ?')
+  let eliminate = 0
+  for (const id of ids) {
+    const riga = leggi.get(id) as { file: string } | undefined
+    if (!riga) continue
+    await eliminaFoto(riga.file)
+    cancella.run(id)
+    eliminate++
+  }
+  registraAudit('galleria.eliminaFotoSelezionate', amministratore.id)
+  redirect(`/admin/galleria?eliminate=${eliminate}`)
+}
