@@ -2,7 +2,7 @@ import 'server-only'
 import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { db } from './db'
-import { audit, hashPassword, leggiSessione, nuovaSessione, passwordValida, revocaSessione, SESSION_MS } from './security'
+import { audit, hashPassword, verificaHash, leggiSessione, nuovaSessione, passwordValida, revocaSessione, SESSION_MS } from './security'
 
 const COOKIE = 'sessione-admin-v2'
 export async function inizializzaAdmin() {
@@ -59,4 +59,25 @@ export async function indirizzoLogin() {
   // Fidarsi dell'header solo se il proxy configurato lo sovrascrive, mai dal client diretto.
   if (process.env.TRUST_PROXY !== '1') return 'direct'
   return (await headers()).get('x-real-ip')?.slice(0, 64) || 'unknown'
+}
+
+// Solo per demo: con ADMIN_SYNC_FROM_ENV=1 l'account ADMIN_USERNAME viene allineato a ADMIN_PASSWORD
+// (creato o aggiornato) e i blocchi dei tentativi vengono azzerati. Da togliere dopo la demo.
+let sincronizzato = false
+export async function sincronizzaAdminDaEnv() {
+  if (process.env.ADMIN_SYNC_FROM_ENV !== '1' || sincronizzato) return
+  const password = process.env.ADMIN_PASSWORD
+  const username = (process.env.ADMIN_USERNAME || 'admin').toLowerCase()
+  if (!password || !passwordValida(password) || !/^[a-z0-9._-]{3,64}$/.test(username)) return
+  const utente = db.prepare('SELECT id,password_hash FROM admin_users WHERE username=?').get(username) as { id: number; password_hash: string } | undefined
+  if (!utente) {
+    const result = db.prepare("INSERT INTO admin_users (username,password_hash,role,created_at) VALUES (?,?,'owner',?)").run(username, await hashPassword(password), Date.now())
+    audit(db, 'account.sincronizzato_da_env', Number(result.lastInsertRowid))
+  } else if (!await verificaHash(password, utente.password_hash)) {
+    db.prepare('UPDATE admin_users SET password_hash=?, active=1 WHERE id=?').run(await hashPassword(password), utente.id)
+    db.prepare('DELETE FROM admin_sessions WHERE user_id=?').run(utente.id)
+    audit(db, 'account.sincronizzato_da_env', utente.id)
+  }
+  db.prepare('DELETE FROM login_limits').run()
+  sincronizzato = true
 }

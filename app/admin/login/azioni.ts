@@ -1,12 +1,13 @@
 'use server'
 import { redirect } from 'next/navigation'
-import { creaSessione, inizializzaAdmin, indirizzoLogin } from '@/lib/auth'
+import { creaSessione, inizializzaAdmin, indirizzoLogin, sincronizzaAdminDaEnv } from '@/lib/auth'
 import { db } from '@/lib/db'
 import { audit, prenotaTentativo, tokenHash, verificaHash } from '@/lib/security'
 
 export async function accedi(formData: FormData) {
   const username = String(formData.get('username') || 'admin').trim().toLowerCase().slice(0, 65)
   const password = String(formData.get('password') || '')
+  await sincronizzaAdminDaEnv()
   const allowed = prenotaTentativo(db, [
     { key: 'global', max: 100 },
     { key: `user:${tokenHash(username)}`, max: 8 },
