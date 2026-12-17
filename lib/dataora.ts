@@ -94,13 +94,10 @@ export function quandoEvento(naive: string, settimanale: boolean, oraFine: strin
   return `${data.charAt(0).toUpperCase()}${data.slice(1)} · ${orario}`
 }
 
-/** Titolo di un gruppo nella sezione Eventi: "Martedì 22 dicembre", o solo "Giovedì" per gli eventi settimanali. */
-export function giornoEvento(naive: string, settimanale: boolean, lang: 'it' | 'en'): string {
-  const opzioni: Intl.DateTimeFormatOptions = settimanale
-    ? { weekday: 'long', timeZone: 'UTC' }
-    : { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }
-  const data = new Intl.DateTimeFormat(lang === 'it' ? 'it-IT' : 'en-GB', opzioni).format(naiveUTC(naive))
-  return `${data.charAt(0).toUpperCase()}${data.slice(1)}`
+/** Titolo di un gruppo nella sezione Eventi: solo il giorno della settimana, "Martedì". */
+export function giornoEvento(naive: string, lang: 'it' | 'en'): string {
+  const giorno = new Intl.DateTimeFormat(lang === 'it' ? 'it-IT' : 'en-GB', { weekday: 'long', timeZone: 'UTC' }).format(naiveUTC(naive))
+  return `${giorno.charAt(0).toUpperCase()}${giorno.slice(1)}`
 }
 
 /** Riga sotto la locandina: "22 dicembre · 20.30" per i singoli, "Ogni giovedì · 19.30 — 22.30" per i ricorrenti. */
@@ -112,16 +109,16 @@ export function orarioEvento(naive: string, settimanale: boolean, oraFine: strin
 }
 
 /**
- * Raggruppa gli eventi (già ordinati per prossima serata): quelli singoli per data,
- * quelli settimanali per giorno della settimana.
+ * Raggruppa gli eventi (già ordinati per prossima serata) per giorno della settimana:
+ * il gruppo compare alla posizione del suo primo evento.
  */
-export function eventiPerGiorno<T extends { prossima: string; settimanale: boolean }>(eventi: T[]): { chiave: string; settimanale: boolean; prossima: string; eventi: T[] }[] {
-  const gruppi = new Map<string, { chiave: string; settimanale: boolean; prossima: string; eventi: T[] }>()
+export function eventiPerGiorno<T extends { prossima: string }>(eventi: T[]): { chiave: string; prossima: string; eventi: T[] }[] {
+  const gruppi = new Map<string, { chiave: string; prossima: string; eventi: T[] }>()
   for (const e of eventi) {
-    const chiave = e.settimanale ? `ogni-${naiveUTC(e.prossima).getUTCDay()}` : e.prossima.slice(0, 10)
+    const chiave = String(naiveUTC(e.prossima).getUTCDay())
     const gruppo = gruppi.get(chiave)
     if (gruppo) gruppo.eventi.push(e)
-    else gruppi.set(chiave, { chiave, settimanale: e.settimanale, prossima: e.prossima, eventi: [e] })
+    else gruppi.set(chiave, { chiave, prossima: e.prossima, eventi: [e] })
   }
   return [...gruppi.values()]
 }

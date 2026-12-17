@@ -211,7 +211,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <div className="db-eventi-giorni">
                 {eventiPerGiorno(eventi).map((g) => (
                   <section key={g.chiave} className="db-eventi-giorno" aria-labelledby={`giorno-${g.chiave}`}>
-                    <h3 id={`giorno-${g.chiave}`} className="db-eventi-data">{giornoEvento(g.prossima, g.settimanale, lang)}</h3>
+                    <h3 id={`giorno-${g.chiave}`} className="db-eventi-data">{giornoEvento(g.prossima, lang)}</h3>
                     <ul className="db-eventi-griglia">
                       {g.eventi.map((e) => (
                         <li key={e.id}>
