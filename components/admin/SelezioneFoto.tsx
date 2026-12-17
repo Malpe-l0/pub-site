@@ -36,18 +36,19 @@ export function SelezioneFoto({ formId, totale, azione }: { formId: string; tota
   }
   const etichetta = selezionate === 1 ? '1 foto' : `${selezionate} foto`
   return (
-    <form id={formId} action={azione} className="admin-selection-bar" aria-label="Selezione multipla delle foto">
+    <form id={formId} action={azione} className="admin-selection-bar" autoComplete="off" aria-label="Selezione multipla delle foto">
       <label className="admin-selection-all">
         <input
           ref={tutte}
           type="checkbox"
+          autoComplete="off"
           checked={totale > 0 && selezionate === totale}
           onChange={(e) => selezionaTutte(e.target.checked)}
         />{' '}
         Seleziona tutte
       </label>
       <span className="admin-selection-count" aria-live="polite">
-        {selezionate ? `${etichetta} selezionate` : 'Nessuna foto selezionata'}
+        {selezionate === 1 ? '1 foto selezionata' : selezionate ? `${etichetta} selezionate` : 'Nessuna foto selezionata'}
       </span>
       {!conferma ? (
         <button type="button" className="admin-danger-button" disabled={!selezionate} onClick={() => setConferma(true)}>
@@ -56,7 +57,7 @@ export function SelezioneFoto({ formId, totale, azione }: { formId: string; tota
       ) : (
         <div className="admin-selection-confirm" role="alert">
           <p>
-            Vuoi eliminare {etichetta}? Verranno rimosse dalla galleria del sito e non sarà possibile recuperarle.
+            Vuoi eliminare {etichetta}? Spariranno dalla galleria del sito e non potrai recuperarle.
           </p>
           <div>
             <Submit className="admin-danger-button" pending="Eliminazione…">
