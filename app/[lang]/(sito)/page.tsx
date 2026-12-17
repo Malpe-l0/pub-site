@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { getEventiFuturi, getGalleriaPubblica, getImpostazioni, getMenuPubblico } from '@/lib/dati'
 import { dizionario, percorso, type Lang } from '@/lib/dizionario'
 import { testoBrand } from '@/lib/branding'
-import { quandoEvento } from '@/lib/dataora'
+import { eventiPerGiorno, giornoEvento, orarioEvento } from '@/lib/dataora'
 import { prezzoVoce } from '@/lib/prezzi'
 import { mappeHref, righeIndirizzo, telefonoHref } from '@/lib/contatti'
 import { Barra, type VoceBarra } from '@/components/sito/Barra'
@@ -208,23 +208,32 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <h2 id="eventi-titolo" className="db-kicker">{t.eventi.titolo}</h2>
           {eventi.length > 0
             ? (
-              <ul className="db-eventi-griglia">
-                {eventi.map((e) => (
-                  <li key={e.id}>
-                    <article className="db-evento">
-                      <div className="db-evento-foto">
-                        {e.immagine
-                          ? <Image className="db-evento-locandina" src={`/uploads/${e.immagine}`} alt={t.eventi.locandina + e.titolo} fill sizes="(max-width: 420px) 100vw, 360px" />
-                          // eslint-disable-next-line @next/next/no-img-element -- logo colorato con un filtro
-                          : <img className="db-evento-baffi" src={logo} alt="" />}
-                      </div>
-                      <p className="db-evento-quando">{quandoEvento(e.prossima, e.settimanale, e.oraFine, lang)}</p>
-                      <h3>{e.titolo}</h3>
-                      {e.descrizione && <p>{e.descrizione}</p>}
-                    </article>
-                  </li>
+              <div className="db-eventi-giorni">
+                {eventiPerGiorno(eventi).map((g) => (
+                  <section key={g.giorno} className="db-eventi-giorno" aria-labelledby={`giorno-${g.giorno}`}>
+                    <h3 id={`giorno-${g.giorno}`} className="db-eventi-data">
+                      {(() => { const [settimana, ...resto] = giornoEvento(g.giorno + 'T00:00', lang).split(' '); return <><span className="db-eventi-data-sett">{settimana}</span> <span className="db-eventi-data-giorno">{resto.join(' ')}</span></> })()}
+                    </h3>
+                    <ul className="db-eventi-griglia">
+                      {g.eventi.map((e) => (
+                        <li key={e.id}>
+                          <article className="db-evento">
+                            <div className="db-evento-foto">
+                              {e.immagine
+                                ? <Image className="db-evento-locandina" src={`/uploads/${e.immagine}`} alt={t.eventi.locandina + e.titolo} fill sizes="(max-width: 420px) 100vw, 360px" />
+                                // eslint-disable-next-line @next/next/no-img-element -- logo colorato con un filtro
+                                : <img className="db-evento-baffi" src={logo} alt="" />}
+                            </div>
+                            <p className="db-evento-quando">{orarioEvento(e.prossima, e.settimanale, e.oraFine, lang)}</p>
+                            <h4>{e.titolo}</h4>
+                            {e.descrizione && <p>{e.descrizione}</p>}
+                          </article>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
                 ))}
-              </ul>
+              </div>
             )
             : <p className="db-eventi-vuoto">{t.eventi.nessuno}</p>}
           <a href={instagram} className="db-eventi-link" rel="noopener noreferrer">{t.eventi.tutti} {'↗\uFE0E'}</a>
