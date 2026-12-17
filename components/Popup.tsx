@@ -43,7 +43,7 @@ export function Popup({
           <button type="submit" className="db-popup-chiudi" aria-label={testoChiudi}>×</button>
         </form>
         <h2 id="popup-titolo">{titolo}</h2>
-        {messaggio && <p>{messaggio}</p>}
+        {messaggio && <p style={{ whiteSpace: 'pre-line' }}>{messaggio}</p>}
       </div>
     </dialog>
   )
