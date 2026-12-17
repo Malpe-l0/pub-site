@@ -11,6 +11,7 @@ import { Barra, type VoceBarra } from '@/components/sito/Barra'
 import { CartaMenu } from '@/components/sito/CartaMenu'
 import { Piede } from '@/components/sito/Piede'
 import { fotoDelLocale } from '@/components/sito/foto'
+import { MappaDove } from '@/components/sito/MappaDove'
 
 export const metadata: Metadata = { alternates: { languages: { it: '/', en: '/en' } } }
 
@@ -201,6 +202,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             {imp.indirizzo && <a href={mappeHref(imp.indirizzo)} className="db-btn db-btn-green" rel="noopener noreferrer">{t.dove.apriMaps} {'↗\uFE0E'}</a>}
           </div>
         </div>
+        <MappaDove t={t.dove} lang={lang} logo={logo} nome={nome} />
       </section>
 
       {mostra.eventi && (
