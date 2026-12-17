@@ -3,6 +3,7 @@ import fs from 'node:fs/promises'
 import { constants } from 'node:fs'
 import { nomeFileSicuro } from '@/lib/media'
 import { UPLOADS_DIR } from '@/lib/db'
+import { r2Attivo, urlPubblicoR2 } from '@/lib/r2'
 
 const TIPI: Record<string, string> = {
   '.webp': 'image/webp',
@@ -19,6 +20,10 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
   // Solo nomi file generati da noi: niente path traversal, niente altri tipi.
   if (file !== path.basename(file) || !tipo || !nomeFileSicuro(file)) {
     return new Response('Non trovato', { status: 404 })
+  }
+
+  if (r2Attivo()) {
+    return new Response(null, { status: 302, headers: { Location: urlPubblicoR2(file), 'Cache-Control': 'public, max-age=86400' } })
   }
 
   try {
