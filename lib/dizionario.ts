@@ -88,6 +88,11 @@ const it = {
     apriMaps: 'Indicazioni su Maps',
     indicazioni: 'Indicazioni',
     mappa: 'Mappa: da Baffo, Imola',
+    parcheggi: 'Parcheggi vicini',
+    piedi: 'a piedi',
+    areaBlu: 'Parcheggi Area Blu.',
+    apriParcheggio: 'apri su Maps',
+    duomo: 'Duomo',
   },
   eventi: {
     titolo: 'Eventi',
@@ -186,6 +191,11 @@ const en: typeof it = {
     apriMaps: 'Directions on Maps',
     indicazioni: 'Directions',
     mappa: 'Map: da Baffo, Imola',
+    parcheggi: 'Parking nearby',
+    piedi: 'walk',
+    areaBlu: 'Area Blu car parks.',
+    apriParcheggio: 'open in Maps',
+    duomo: 'Cathedral',
   },
   eventi: {
     titolo: 'Events',
