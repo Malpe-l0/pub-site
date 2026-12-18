@@ -20,7 +20,7 @@ export type VoceBarra = { testo: string; href: string; dopoApertura?: boolean; e
  * (lì ci sono già i loro due riquadri); ogni voce
  * diventa verde quando passa sopra una zona chiara ([data-nav-zone='light']).
  */
-export function Barra({ voci, t, lang, logo, nome, telefono, home }: {
+export function Barra({ voci, t, lang, logo, nome, telefono, home, chiara = false }: {
   voci: VoceBarra[]
   t: Dizionario['nav']
   lang: Lang
@@ -28,6 +28,8 @@ export function Barra({ voci, t, lang, logo, nome, telefono, home }: {
   nome: string
   telefono: string
   home: string
+  /** Pagina senza apertura (es. /menu): fondo crema, voci e logo verdi, stesso comportamento della home. */
+  chiara?: boolean
 }) {
   const percorsoAttuale = usePathname()
   const [scorso, setScorso] = useState(false)
@@ -42,16 +44,21 @@ export function Barra({ voci, t, lang, logo, nome, telefono, home }: {
     const misura = () => {
       frame = 0
       const apertura = document.getElementById('top')
-      if (!apertura) return
-      const r = apertura.getBoundingClientRect()
-      setScorso(r.top < -24)
-      setOltre(r.bottom < 66)
+      if (apertura) {
+        const r = apertura.getBoundingClientRect()
+        setScorso(r.top < -24)
+        setOltre(r.bottom < 66)
+      } else {
+        // Nessuna apertura: il logo sparisce appena si scorre, le voci ci sono tutte.
+        setScorso(window.scrollY > 24)
+        setOltre(true)
+      }
       const zone = [...document.querySelectorAll<HTMLElement>('[data-nav-zone]')].map((z) => ({ r: z.getBoundingClientRect(), chiara: z.dataset.navZone === 'light' }))
       const voci = [...(barra.current?.querySelectorAll<HTMLElement>('[data-nav-item]') ?? [])]
       const nuove = voci.filter((el) => {
         const b = el.getBoundingClientRect()
         const x = b.left + b.width / 2, y = b.top + b.height / 2
-        return zone.filter(({ r }) => x >= r.left && x < r.right && y >= r.top && y < r.bottom).pop()?.chiara ?? false
+        return zone.filter(({ r }) => x >= r.left && x < r.right && y >= r.top && y < r.bottom).pop()?.chiara ?? chiara
       }).map((el) => el.dataset.navItem ?? '')
       setChiare((prima) => (prima.join() === nuove.join() ? prima : nuove))
     }
@@ -64,7 +71,7 @@ export function Barra({ voci, t, lang, logo, nome, telefono, home }: {
       window.removeEventListener('resize', pianifica)
       cancelAnimationFrame(frame)
     }
-  }, [])
+  }, [chiara])
 
   const nascosta = (v: VoceBarra) => !!v.dopoApertura && !oltre
   // Una colonna per voce: le voci nascoste valgono 0 e si allargano quando compaiono.
@@ -80,21 +87,21 @@ export function Barra({ voci, t, lang, logo, nome, telefono, home }: {
   const cambio = `${percorsoAttuale.replace(/^\/en(?=\/|$)/, '') || '/'}?lingua=${altra}`
 
   return (
-    <header ref={barra} className="db-header" data-scorso={scorso ? 'si' : undefined} data-oltre={oltre ? 'si' : undefined} data-aperta={aperta ? 'si' : undefined}
+    <header ref={barra} className={chiara ? 'db-header db-header-pagina' : 'db-header'} data-scorso={scorso ? 'si' : undefined} data-oltre={oltre ? 'si' : undefined} data-aperta={aperta ? 'si' : undefined}
       style={{ '--nav-colonne': colonne } as CSSProperties}
       onKeyDown={(e) => { if (e.key === 'Escape' && aperta) { setAperta(false); burger.current?.focus() } }}>
       <div className="db-nav-row">
         <nav aria-label={t.principale} className="db-nav-links">
           {voci.map((v, i) => (
             <a key={v.href} href={v.href} className="db-nav-link" data-nav-item={`l${i}`} data-tono={tono(`l${i}`)}
-              data-nascosta={nascosta(v) ? '' : undefined} aria-hidden={nascosta(v) || undefined} tabIndex={nascosta(v) ? -1 : undefined}>{v.testo}</a>
+              data-nascosta={nascosta(v) ? '' : undefined} aria-current={v.attiva ? 'page' : undefined} aria-hidden={nascosta(v) || undefined} tabIndex={nascosta(v) ? -1 : undefined}>{v.testo}</a>
           ))}
         </nav>
         <button ref={burger} type="button" className="db-burger" data-nav-item="menu" data-tono={tono('menu')} onClick={() => setAperta(!aperta)}
           aria-expanded={aperta} aria-controls="db-menu-mobile" aria-label={aperta ? t.chiudiMenu : t.apriMenu}>{aperta ? '×' : '≡'}</button>
         <div className="db-nav-actions">
           <a href={cambio} className="db-btn db-btn-sm db-btn-brass" aria-label={t.cambiaLingua} hrefLang={altra}>{t.linguaBreve}</a>
-          {telefono && <a href={telefonoHref(telefono)} className="db-btn db-btn-sm">{t.chiama}</a>}
+          {telefono && <a href={telefonoHref(telefono)} className={chiara ? 'db-btn db-btn-sm db-btn-green' : 'db-btn db-btn-sm'}>{t.chiama}</a>}
         </div>
       </div>
       <div className="db-logo-row">

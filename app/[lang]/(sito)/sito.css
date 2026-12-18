@@ -168,6 +168,13 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
   .db-logo-nome { font-size: 38px; }
   .db-logo-dal { font-size: 15px; }
 }
+/* Pagina del menu: la barra della home su fondo crema. Occupa il suo spazio in cima
+   (non c'è un'apertura sotto) e resta fissa scorrendo; voci, ≡ e logo verdi. */
+.db-header-pagina { height: auto; }
+.db-sito .db-header-pagina .db-logo, .db-sito .db-header-pagina .db-logo:hover { color: var(--dv-green-800); text-shadow: none; }
+.db-header-pagina .db-logo img { filter: brightness(0) invert(26%) sepia(22%) saturate(700%) hue-rotate(82deg); }
+/* Con il menu da telefono aperto il fondo è verde: Chiama torna crema come nella home. */
+.db-sito .db-header-pagina[data-aperta='si'] .db-btn.db-btn-green { background: var(--dv-cream-100); border-color: var(--dv-cream-100); color: var(--dv-green-800); }
 /* Pagina galleria: barra su fondo crema, voci verdi. */
 .db-header-chiaro { position: static; height: auto; pointer-events: auto; padding: 0 26px; color: var(--dv-green-800); }
 .db-header-chiaro .db-nav-row { padding: 0; margin-top: var(--sicura-alto); grid-template-columns: repeat(5, minmax(0, 1fr)) auto; }
@@ -252,43 +259,32 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 /* Filtri tutti a sinistra: i cibi nella prima riga, le bevande in quella sotto. */
 .db-filtri { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 10px; }
 .db-filtri-gruppo { display: flex; flex-wrap: wrap; gap: 8px; }
-/* Tendina "Categoria": solo da telefono. */
-.db-filtri-scelta { display: none; }
-.db-tendina, .db-tendina-velo { display: none; }
-/* Da telefono la barra resta in alto mentre si scorre il menu, con un solo pulsante:
-   la categoria scelta. Toccandolo si apre dal basso l'elenco di tutte le categorie,
-   divise in Da mangiare e Da bere. Il fondo della barra è pieno: su iPhone Safari usa
-   quel colore anche sotto l'orologio, così non si vede il contenuto nitido dietro. */
+/* Da PC i filtri e il filtro scelto; da telefono la lista lunga con l'indice (CartaMenu.tsx). */
+.db-carta-pc { display: flex; flex-direction: column; gap: var(--space-7); }
+.db-carta-lista { display: none; }
 @media (max-width: 859px) {
-  .db-filtri { position: sticky; top: 0; z-index: 10; display: block; margin: 0 calc(-1 * var(--gutter)); padding: 12px var(--gutter);
-    background: var(--surface-panel); border-bottom: var(--rule); }
-  .db-filtri .db-filtri-gruppo { display: none; }
-  .db-filtri-scelta { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 10px 16px; border: 1px solid var(--dv-green-700);
-    background: transparent; color: var(--dv-green-700); font: var(--text-caps); font-size: 13px; letter-spacing: var(--tracking-caps); text-transform: uppercase; cursor: pointer; text-align: left; }
-  .db-filtri-scelta-etichetta { opacity: .65; }
-  .db-filtri-scelta-nome { margin-left: auto; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .db-filtri-scelta-freccia { font-size: 12px; }
-  .db-tendina { display: block; position: absolute; z-index: 61; left: 0; right: 0; width: 100%; max-height: 80dvh; margin: 0; padding: 0; border: 0;
-    background: var(--surface-panel); color: var(--fg-1, inherit); overflow: auto; overscroll-behavior: contain; animation: db-tendina-su .22s var(--ease);
-    /* La seconda ombra è una copia piena del fondo, spostata sotto il bordo: se il browser
-       dice un'altezza della schermata più bassa di quella vera (Firefox su iPhone con la
-       barra nascosta), sotto la tendina si vede crema e non il menu della pagina.
-       La posizione verticale la calcola CartaMenu.tsx. */
-    box-shadow: 0 -10px 30px rgb(0 0 0 / .2), 0 100vh 0 0 var(--surface-panel); }
-  .db-tendina-velo { display: block; position: absolute; z-index: 60; left: 0; right: 0; background: rgba(20, 17, 13, 0.5); }
-  .db-tendina-foglio { padding: 0 var(--gutter) calc(24px + env(safe-area-inset-bottom)); outline: none; }
-  .db-tendina-testa { position: sticky; top: 0; display: flex; justify-content: center; align-items: center; height: 48px; background: inherit; }
-  .db-tendina-maniglia { width: 40px; height: 4px; border-radius: 2px; background: currentColor; opacity: .2; }
-  .db-tendina-chiudi { position: absolute; right: -8px; top: 2px; width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 28px; line-height: 1; cursor: pointer; }
-  .db-tendina-gruppo { margin: 8px 0 4px; font: var(--text-caps); font-size: 12px; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--dv-green-700); opacity: .8; }
-  .db-tendina ul { margin: 0 0 12px; padding: 0; list-style: none; }
-  .db-tendina li button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 52px; padding: 0; border: 0; border-bottom: var(--rule);
-    background: none; color: inherit; font: var(--text-body); font-size: 20px; text-align: left; cursor: pointer; }
-  .db-tendina li button[aria-current] { font-weight: 600; color: var(--dv-green-700); }
-  .db-tendina li button[aria-current]::after { content: '✓'; }
+  .db-carta-pc { display: none; }
+  .db-carta-lista { display: flex; flex-direction: column; gap: var(--space-8); }
+  /* Indice: le categorie divise in Da mangiare e Da bere, ognuna porta alla sua sezione. */
+  .db-indice { display: flex; flex-direction: column; gap: var(--space-5); padding: var(--space-5) 0; border-top: var(--rule); border-bottom: var(--rule); }
+  .db-indice h2 { margin: 0 0 6px; font: var(--text-caps); font-size: 12px; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--dv-green-700); }
+  .db-indice ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .db-sito .db-indice a { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border: 1px solid var(--dv-green-700); color: var(--dv-green-700);
+    font: var(--text-caps); font-size: 12px; letter-spacing: var(--tracking-caps); text-transform: uppercase; text-decoration: none; }
+  .db-sito .db-indice a:active { background: var(--dv-green-700); color: var(--dv-cream-100); }
+  /* Ogni filtro: un titolo grande, poi le sue categorie. */
+  .db-lista-filtro { display: flex; flex-direction: column; gap: var(--space-6); scroll-margin-top: 16px; }
+  .db-lista-filtro > h2 { margin: 0; padding-bottom: 10px; border-bottom: 2px solid var(--dv-green-700); font: 400 clamp(36px, 9vw, 44px) / 1.05 var(--font-display); color: var(--dv-green-800); }
+  .db-lista-filtro .db-menu-gruppo h3 { font-size: 26px; }
+  /* Freccia per tornare all'indice: compare dopo averlo superato. */
+  .db-sito .db-torna-su { position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--dv-green-700); color: var(--dv-cream-100);
+    font: 400 22px/1 var(--font-caps); text-decoration: none; box-shadow: 0 4px 14px rgb(20 17 13 / .25);
+    opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility var(--dur) var(--ease); }
+  .db-sito .db-torna-su[data-visibile] { opacity: 1; visibility: visible; transform: none; }
+  html:has(.db-carta-lista) { scroll-behavior: smooth; }
 }
-@keyframes db-tendina-su { from { transform: translateY(100%); } }
-@media (prefers-reduced-motion: reduce) { .db-tendina { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html:has(.db-carta-lista) { scroll-behavior: auto; } }
 .db-menu-gruppi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--space-7) var(--space-8); align-items: start; }
 .db-menu-gruppo h3 { margin: 0 0 6px; font: 400 clamp(32px, 3.2vw, 40px) / 1.1 var(--font-display); }
 .db-menu-nota { margin: 0 0 10px; font: var(--text-body); font-size: 18px; font-style: italic; color: var(--fg-2); }
