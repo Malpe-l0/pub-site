@@ -54,10 +54,10 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
   const voci: VoceBarra[] = [
     ...(mostra.birre ? [{ testo: t.nav.voci[0], href: '#birre' }] : []),
-    ...(mostra.menu ? [{ testo: t.nav.voci[1], href: '#menu' }] : []),
+    ...(mostra.menu ? [{ testo: t.nav.voci[1], href: '#menu', dopoApertura: true }] : []),
     ...(mostra.galleria ? [{ testo: t.nav.voci[2], href: '#galleria' }] : []),
     { testo: t.nav.voci[3], href: '#dove' },
-    ...(mostra.eventi ? [{ testo: t.nav.eventi, href: '#eventi', eventi: true }] : []),
+    ...(mostra.eventi ? [{ testo: t.nav.eventi, href: '#eventi', dopoApertura: true, eventi: true }] : []),
   ]
   const primo = eventi[0]
   const base = await urlSito()

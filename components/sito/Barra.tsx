@@ -1,15 +1,21 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { usePathname } from 'next/navigation'
 import type { Dizionario, Lang } from '@/lib/dizionario'
 import { telefonoHref } from '@/lib/contatti'
 
-export type VoceBarra = { testo: string; href: string; eventi?: boolean; attiva?: boolean }
+/**
+ * dopoApertura: la voce compare nella barra solo dopo aver superato l'apertura,
+ * dove c'è già il suo riquadro (Menu ed Eventi). eventi: la voce Eventi, che
+ * anche nel menu da telefono compare solo dopo l'apertura.
+ */
+export type VoceBarra = { testo: string; href: string; dopoApertura?: boolean; eventi?: boolean; attiva?: boolean }
 
 /**
  * Barra trasparente del design: voci su una riga, logo centrato sotto.
- * Il logo sparisce scorrendo; la voce Eventi compare dopo l'apertura; ogni voce
+ * Il logo sparisce scorrendo; le voci Menu ed Eventi compaiono dopo l'apertura
+ * (lì ci sono già i loro due riquadri); ogni voce
  * diventa verde quando passa sopra una zona chiara ([data-nav-zone='light']).
  */
 export function Barra({ voci, t, lang, logo, nome, telefono, home }: {
@@ -23,7 +29,7 @@ export function Barra({ voci, t, lang, logo, nome, telefono, home }: {
 }) {
   const percorsoAttuale = usePathname()
   const [scorso, setScorso] = useState(false)
-  const [eventi, setEventi] = useState(false)
+  const [oltre, setOltre] = useState(false)
   const [chiare, setChiare] = useState<string[]>([])
   const [aperta, setAperta] = useState(false)
   const barra = useRef<HTMLElement>(null)
@@ -37,7 +43,7 @@ export function Barra({ voci, t, lang, logo, nome, telefono, home }: {
       if (!apertura) return
       const r = apertura.getBoundingClientRect()
       setScorso(r.top < -24)
-      setEventi(r.bottom < 66)
+      setOltre(r.bottom < 66)
       const zone = [...document.querySelectorAll<HTMLElement>('[data-nav-zone]')].map((z) => ({ r: z.getBoundingClientRect(), chiara: z.dataset.navZone === 'light' }))
       const voci = [...(barra.current?.querySelectorAll<HTMLElement>('[data-nav-item]') ?? [])]
       const nuove = voci.filter((el) => {
@@ -58,19 +64,28 @@ export function Barra({ voci, t, lang, logo, nome, telefono, home }: {
     }
   }, [])
 
+  const nascosta = (v: VoceBarra) => !!v.dopoApertura && !oltre
+  // Una colonna per voce: le voci nascoste valgono 0 e si allargano quando compaiono.
+  // La prima visibile è più stretta, come nel design.
+  const visibili = voci.filter((v) => !nascosta(v))
+  const colonne = voci.map((v) => {
+    const peso = nascosta(v) ? 0 : v === visibili[0] ? 1 : oltre ? 1.5 : 2
+    return `minmax(0, ${peso}fr)`
+  }).join(' ')
   const tono = (chiave: string) => (!aperta && chiare.includes(chiave) ? 'chiaro' : undefined)
   const altra = lang === 'it' ? 'en' : 'it'
   // Il toggle punta sempre all'URL senza prefisso: il proxy salva la scelta e reindirizza.
   const cambio = `${percorsoAttuale.replace(/^\/en(?=\/|$)/, '') || '/'}?lingua=${altra}`
 
   return (
-    <header ref={barra} className="db-header" data-scorso={scorso ? 'si' : undefined} data-eventi={eventi ? 'on' : undefined} data-aperta={aperta ? 'si' : undefined}
+    <header ref={barra} className="db-header" data-scorso={scorso ? 'si' : undefined} data-oltre={oltre ? 'si' : undefined} data-aperta={aperta ? 'si' : undefined}
+      style={{ '--nav-colonne': colonne } as CSSProperties}
       onKeyDown={(e) => { if (e.key === 'Escape' && aperta) { setAperta(false); burger.current?.focus() } }}>
       <div className="db-nav-row">
         <nav aria-label={t.principale} className="db-nav-links">
           {voci.map((v, i) => (
             <a key={v.href} href={v.href} className="db-nav-link" data-nav-item={`l${i}`} data-tono={tono(`l${i}`)}
-              data-nascosta={v.eventi && !eventi ? '' : undefined} aria-hidden={v.eventi && !eventi ? true : undefined} tabIndex={v.eventi && !eventi ? -1 : undefined}>{v.testo}</a>
+              data-nascosta={nascosta(v) ? '' : undefined} aria-hidden={nascosta(v) || undefined} tabIndex={nascosta(v) ? -1 : undefined}>{v.testo}</a>
           ))}
         </nav>
         <button ref={burger} type="button" className="db-burger" data-nav-item="menu" data-tono={tono('menu')} onClick={() => setAperta(!aperta)}
@@ -90,7 +105,7 @@ export function Barra({ voci, t, lang, logo, nome, telefono, home }: {
       </div>
       {aperta && (
         <nav id="db-menu-mobile" className="db-mobile-nav" aria-label={t.principale}>
-          {voci.filter((v) => !v.eventi || eventi).map((v) => <a key={v.href} href={v.href} onClick={() => setAperta(false)}>{v.testo}</a>)}
+          {voci.filter((v) => !v.eventi || oltre).map((v) => <a key={v.href} href={v.href} onClick={() => setAperta(false)}>{v.testo}</a>)}
         </nav>
       )}
     </header>
