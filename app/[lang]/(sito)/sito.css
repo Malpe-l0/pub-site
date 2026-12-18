@@ -249,15 +249,22 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 /* Filtri tutti a sinistra: i cibi nella prima riga, le bevande in quella sotto. */
 .db-filtri { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 10px; }
 .db-filtri-gruppo { display: flex; flex-wrap: wrap; gap: 8px; }
-/* Da telefono i filtri stanno su una riga che scorre di lato e resta in alto mentre si
-   scorre il menu. Il fondo è pieno: su iPhone Safari usa quel colore anche sotto
-   l'orologio, così non si vede il contenuto nitido dietro. */
+/* Interruttore Cibo | Bevande: solo da telefono. */
+.db-filtri-tipo { display: none; }
+/* Da telefono la barra dei filtri resta in alto mentre si scorre il menu: in cima
+   l'interruttore Cibo | Bevande, sotto i filtri del gruppo scelto, che vanno a capo.
+   Il fondo è pieno: su iPhone Safari usa quel colore anche sotto l'orologio, così
+   non si vede il contenuto nitido dietro. */
 @media (max-width: 859px) {
-  .db-filtri { position: sticky; top: 0; z-index: 10; display: flex; gap: 8px; margin: 0 calc(-1 * var(--gutter)); padding: 12px var(--gutter);
-    overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; background: var(--surface-panel); border-bottom: var(--rule); }
-  .db-filtri::-webkit-scrollbar { display: none; }
-  .db-filtri-gruppo { flex: none; flex-wrap: nowrap; }
-  .db-filtri .db-btn { flex: none; white-space: nowrap; }
+  .db-filtri { position: sticky; top: 0; z-index: 10; gap: 10px; margin: 0 calc(-1 * var(--gutter)); padding: 12px var(--gutter);
+    background: var(--surface-panel); border-bottom: var(--rule); }
+  .db-filtri-tipo { display: grid; grid-template-columns: 1fr 1fr; width: 100%; border: 1px solid var(--dv-green-700); }
+  .db-filtri-tipo button { min-height: 44px; padding: 8px 12px; border: 0; background: transparent; color: var(--dv-green-700);
+    font: var(--text-caps); font-size: 13px; letter-spacing: var(--tracking-caps); text-transform: uppercase; cursor: pointer;
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
+  .db-filtri-tipo button[aria-pressed='true'] { background: var(--dv-green-700); color: var(--dv-cream-100); }
+  .db-filtri-altro { display: none; }
+  .db-filtri .db-btn { white-space: nowrap; min-height: 40px; }
 }
 .db-menu-gruppi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--space-7) var(--space-8); align-items: start; }
 .db-menu-gruppo h3 { margin: 0 0 6px; font: 400 clamp(32px, 3.2vw, 40px) / 1.1 var(--font-display); }
