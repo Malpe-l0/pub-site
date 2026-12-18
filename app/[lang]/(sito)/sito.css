@@ -249,23 +249,38 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 /* Filtri tutti a sinistra: i cibi nella prima riga, le bevande in quella sotto. */
 .db-filtri { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 10px; }
 .db-filtri-gruppo { display: flex; flex-wrap: wrap; gap: 8px; }
-/* Interruttore Cibo | Bevande: solo da telefono. */
-.db-filtri-tipo { display: none; }
-/* Da telefono la barra dei filtri resta in alto mentre si scorre il menu: in cima
-   l'interruttore Cibo | Bevande, sotto i filtri del gruppo scelto, che vanno a capo.
-   Il fondo è pieno: su iPhone Safari usa quel colore anche sotto l'orologio, così
-   non si vede il contenuto nitido dietro. */
+/* Tendina "Categoria": solo da telefono. */
+.db-filtri-scelta { display: none; }
+.db-sito dialog.db-tendina { display: none; }
+/* Da telefono la barra resta in alto mentre si scorre il menu, con un solo pulsante:
+   la categoria scelta. Toccandolo si apre dal basso l'elenco di tutte le categorie,
+   divise in Da mangiare e Da bere. Il fondo della barra è pieno: su iPhone Safari usa
+   quel colore anche sotto l'orologio, così non si vede il contenuto nitido dietro. */
 @media (max-width: 859px) {
-  .db-filtri { position: sticky; top: 0; z-index: 10; gap: 10px; margin: 0 calc(-1 * var(--gutter)); padding: 12px var(--gutter);
+  .db-filtri { position: sticky; top: 0; z-index: 10; display: block; margin: 0 calc(-1 * var(--gutter)); padding: 12px var(--gutter);
     background: var(--surface-panel); border-bottom: var(--rule); }
-  .db-filtri-tipo { display: grid; grid-template-columns: 1fr 1fr; width: 100%; border: 1px solid var(--dv-green-700); }
-  .db-filtri-tipo button { min-height: 44px; padding: 8px 12px; border: 0; background: transparent; color: var(--dv-green-700);
-    font: var(--text-caps); font-size: 13px; letter-spacing: var(--tracking-caps); text-transform: uppercase; cursor: pointer;
-    transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
-  .db-filtri-tipo button[aria-pressed='true'] { background: var(--dv-green-700); color: var(--dv-cream-100); }
-  .db-filtri-altro { display: none; }
-  .db-filtri .db-btn { white-space: nowrap; min-height: 40px; }
+  .db-filtri .db-filtri-gruppo { display: none; }
+  .db-filtri-scelta { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 10px 16px; border: 1px solid var(--dv-green-700);
+    background: transparent; color: var(--dv-green-700); font: var(--text-caps); font-size: 13px; letter-spacing: var(--tracking-caps); text-transform: uppercase; cursor: pointer; text-align: left; }
+  .db-filtri-scelta-etichetta { opacity: .65; }
+  .db-filtri-scelta-nome { margin-left: auto; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .db-filtri-scelta-freccia { font-size: 12px; }
+  .db-sito dialog.db-tendina[open] { display: block; position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; max-height: 80dvh; margin: 0; padding: 0; border: 0;
+    background: var(--surface-panel); color: var(--fg-1, inherit); box-shadow: 0 -10px 30px rgb(0 0 0 / .2); overflow: auto; overscroll-behavior: contain; animation: db-tendina-su .22s var(--ease); }
+  .db-sito dialog.db-tendina::backdrop { background: rgba(20, 17, 13, 0.5); }
+  .db-tendina-foglio { padding: 0 var(--gutter) calc(24px + env(safe-area-inset-bottom)); }
+  .db-tendina-testa { position: sticky; top: 0; display: flex; justify-content: center; align-items: center; height: 48px; background: inherit; }
+  .db-tendina-maniglia { width: 40px; height: 4px; border-radius: 2px; background: currentColor; opacity: .2; }
+  .db-tendina-chiudi { position: absolute; right: -8px; top: 2px; width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 28px; line-height: 1; cursor: pointer; }
+  .db-tendina-gruppo { margin: 8px 0 4px; font: var(--text-caps); font-size: 12px; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--dv-green-700); opacity: .8; }
+  .db-tendina ul { margin: 0 0 12px; padding: 0; list-style: none; }
+  .db-tendina li button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 52px; padding: 0; border: 0; border-bottom: var(--rule);
+    background: none; color: inherit; font: var(--text-body); font-size: 20px; text-align: left; cursor: pointer; }
+  .db-tendina li button[aria-current] { font-weight: 600; color: var(--dv-green-700); }
+  .db-tendina li button[aria-current]::after { content: '✓'; }
 }
+@keyframes db-tendina-su { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .db-sito dialog.db-tendina[open] { animation: none; } }
 .db-menu-gruppi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--space-7) var(--space-8); align-items: start; }
 .db-menu-gruppo h3 { margin: 0 0 6px; font: 400 clamp(32px, 3.2vw, 40px) / 1.1 var(--font-display); }
 .db-menu-nota { margin: 0 0 10px; font: var(--text-body); font-size: 18px; font-style: italic; color: var(--fg-2); }

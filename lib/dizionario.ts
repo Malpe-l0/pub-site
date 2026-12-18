@@ -60,6 +60,8 @@ const it = {
     lede: 'Cucina da pub, birre in bottiglia, vini, drink e distillati. Prezzi aggiornati.',
     cibo: 'Da mangiare',
     bevande: 'Da bere',
+    categoria: 'Categoria',
+    chiudi: 'Chiudi',
     allergeni:
       'Allergeni: se siete allergici o intolleranti a uno o più ingredienti, informate il nostro staff prima di ordinare.',
     inAggiornamento: 'Il menu è in aggiornamento.',
@@ -164,6 +166,8 @@ const en: typeof it = {
     lede: 'Pub food, bottled beers, wines, drinks and spirits. Current prices.',
     cibo: 'Food',
     bevande: 'Drinks',
+    categoria: 'Category',
+    chiudi: 'Close',
     allergeni: 'Allergens: if you have an allergy or intolerance, please tell our staff before ordering.',
     inAggiornamento: 'The menu is being updated.',
   },
