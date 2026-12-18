@@ -266,9 +266,13 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
   .db-filtri-scelta-nome { margin-left: auto; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .db-filtri-scelta-freccia { font-size: 12px; }
   .db-sito dialog.db-tendina[open] { display: block; position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; max-height: 80dvh; margin: 0; padding: 0; border: 0;
-    background: var(--surface-panel); color: var(--fg-1, inherit); box-shadow: 0 -10px 30px rgb(0 0 0 / .2); overflow: auto; overscroll-behavior: contain; animation: db-tendina-su .22s var(--ease); }
+    background: var(--surface-panel); color: var(--fg-1, inherit); overflow: auto; overscroll-behavior: contain; animation: db-tendina-su .22s var(--ease);
+    /* La seconda ombra è una copia piena del fondo, spostata sotto il bordo: quando Firefox
+       su iPhone nasconde la sua barra in basso, la schermata è più alta dello spazio in cui
+       il browser posiziona la tendina, e lì sotto si vedrebbe il menu della pagina. */
+    box-shadow: 0 -10px 30px rgb(0 0 0 / .2), 0 100vh 0 0 var(--surface-panel); }
   .db-sito dialog.db-tendina::backdrop { background: rgba(20, 17, 13, 0.5); }
-  .db-tendina-foglio { padding: 0 var(--gutter) calc(24px + env(safe-area-inset-bottom)); }
+  .db-tendina-foglio { padding: 0 var(--gutter) calc(24px + env(safe-area-inset-bottom)); outline: none; }
   .db-tendina-testa { position: sticky; top: 0; display: flex; justify-content: center; align-items: center; height: 48px; background: inherit; }
   .db-tendina-maniglia { width: 40px; height: 4px; border-radius: 2px; background: currentColor; opacity: .2; }
   .db-tendina-chiudi { position: absolute; right: -8px; top: 2px; width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 28px; line-height: 1; cursor: pointer; }
