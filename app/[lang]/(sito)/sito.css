@@ -233,7 +233,7 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 .db-spina-logo img { width: 100%; height: 100%; object-fit: contain; }
 .db-spina-logo svg { height: 86%; width: auto; display: block; }
 .db-spina-testi { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.db-spina-nome { margin: 0; font: 400 24px/1.15 var(--font-display); }
+.db-spina-nome { margin: 0; font: 400 24px/1.15 var(--font-display); -webkit-text-stroke: 0.6px currentColor; }
 .db-spina-desc { margin: 0; font: var(--text-body); font-size: 16px; color: var(--fg-2); max-width: 56ch; text-wrap: pretty; }
 .db-spina-num { font: var(--text-body); font-variant-numeric: tabular-nums; }
 .db-spina-vol { color: var(--fg-2); }
@@ -279,10 +279,10 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
   .db-lista-filtro .db-menu-gruppo h3 { font-size: 26px; }
   /* Freccia per tornare all'indice: compare dopo averlo superato. */
   .db-sito .db-torna-su { position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--dv-green-700); color: var(--dv-cream-100);
-    font: 400 22px/1 var(--font-caps); text-decoration: none; box-shadow: 0 4px 14px rgb(20 17 13 / .25);
-    opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility var(--dur) var(--ease); }
-  .db-sito .db-torna-su[data-visibile] { opacity: 1; visibility: visible; transform: none; }
+    display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--dv-green-700); background: var(--surface-panel); color: var(--dv-green-700);
+    font: 300 20px/1 var(--font-caps); text-decoration: none;
+    opacity: 0; visibility: hidden; transition: opacity var(--dur) var(--ease), visibility var(--dur) var(--ease); }
+  .db-sito .db-torna-su[data-visibile] { opacity: 1; visibility: visible; }
   html:has(.db-carta-lista) { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) { html:has(.db-carta-lista) { scroll-behavior: auto; } }
@@ -292,9 +292,10 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 .db-menu-voci { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
 .db-voce { display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-top: var(--rule); }
 .db-voce-riga { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-/* Voci del menu con lo stesso lettering della lista delle birre (.db-spina-*): nome in
-   Caslon Display tondo 24px, descrizione nel testo 16px grigio, prezzo nel testo 19px. */
-.db-voce-nome { margin: 0; font: 400 24px/1.15 var(--font-display); }
+/* Voci del menu: nome come quello delle birre (.db-spina-nome), Caslon Display 24px con un
+   grassetto leggero. Il Caslon ha solo il tondo e il bold pieno (700, troppo pesante):
+   il semigrassetto si ottiene con un contorno sottile del colore del testo. */
+.db-voce-nome { margin: 0; font: 400 24px/1.15 var(--font-display); -webkit-text-stroke: 0.6px currentColor; }
 .db-voce-prezzo { font: var(--text-body); font-size: 19px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .db-voce-desc { margin: 0; font: var(--text-body); font-size: 16px; color: var(--fg-2); max-width: 56ch; text-wrap: pretty; }
 /* Anteprima del menu nella home: le categorie in due colonne, ognuna porta a /menu. */
