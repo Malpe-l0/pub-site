@@ -145,6 +145,16 @@ CREATE TABLE IF NOT EXISTS foto_instagram (
       -- Le vecchie scadenze erano stime di 60 giorni, non dati verificati da Meta.
       UPDATE instagram_stato SET token_scade_il=NULL;
     `) },
+    (db) => { db.exec(`
+      -- Ogni categoria è cibo o bevande: il sito mostra i due gruppi su righe separate.
+      ALTER TABLE categorie ADD COLUMN tipo TEXT NOT NULL DEFAULT 'cibo' CHECK(tipo IN ('cibo','bevande'));
+    `)
+      // Prima stima dal nome; il gestore la corregge dal pannello.
+      const bevande = /birr|beer|vin[io]|wine|cocktail|drink|bevand|bibit|amar[oi]|liquor|distillat|spirit|whisk|gin\b|rum\b|caff|coffee|t[eè]\b|tisan|analcol|soft|spin[ae]|bottigli|aperitiv|spritz|bollicin|prosecco|champagne|sidr|cider|ale\b|stout|lager/i
+      const righe = db.prepare('SELECT id, nome FROM categorie').all() as { id: number; nome: string }[]
+      const segna = db.prepare("UPDATE categorie SET tipo = 'bevande' WHERE id = ?")
+      for (const r of righe) if (bevande.test(r.nome)) segna.run(r.id)
+    },
   ]
   const latest = (db.prepare('SELECT MAX(version) AS v FROM schema_migrations').get() as {v:number|null}).v || 0
   if (latest > migrations.length) throw new Error('Database più recente del codice: aggiorna l’applicazione.')

@@ -9,13 +9,18 @@ import { testo, numero, prezzo } from '@/lib/form'
 
 // --- Categorie ---
 
+function tipoCategoria(formData: FormData) {
+  return formData.get('tipo') === 'bevande' ? 'bevande' : 'cibo'
+}
+
 export async function creaCategoria(formData: FormData) {
   const amministratore = await richiediAdmin()
   const nome = testo(formData, 'nome')
   if (nome) {
-    db.prepare('INSERT INTO categorie (nome, ordine) VALUES (?, ?)').run(
+    db.prepare('INSERT INTO categorie (nome, ordine, tipo) VALUES (?, ?, ?)').run(
       nome,
-      numero(formData, 'ordine')
+      numero(formData, 'ordine'),
+      tipoCategoria(formData)
     )
   }
   registraAudit('menu.creaCategoria', amministratore.id)
@@ -26,9 +31,10 @@ export async function aggiornaCategoria(formData: FormData) {
   const amministratore = await richiediAdmin()
   const nome = testo(formData, 'nome')
   if (nome) {
-    db.prepare('UPDATE categorie SET nome = ?, ordine = ? WHERE id = ?').run(
+    db.prepare('UPDATE categorie SET nome = ?, ordine = ?, tipo = ? WHERE id = ?').run(
       nome,
       numero(formData, 'ordine'),
+      tipoCategoria(formData),
       numero(formData, 'id')
     )
   }

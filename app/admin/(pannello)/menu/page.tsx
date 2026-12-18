@@ -26,6 +26,13 @@ export default async function PaginaMenuAdmin() {
             <input name="nome" placeholder="Es. Birre alla spina" required />
           </label>
           <label>
+            Tipo (sul sito: cibo nella prima riga, bevande nella seconda)
+            <select name="tipo" defaultValue="cibo">
+              <option value="cibo">Cibo</option>
+              <option value="bevande">Bevande</option>
+            </select>
+          </label>
+          <label>
             Posizione (numero basso = più in alto)
             <input type="number" name="ordine" defaultValue={categorie.length} />
           </label>
@@ -35,7 +42,9 @@ export default async function PaginaMenuAdmin() {
 
       {categorie.map((categoria) => (
         <section key={categoria.id} aria-labelledby={`categoria-${categoria.id}`} className="mt-10">
-          <h2 id={`categoria-${categoria.id}`}>{categoria.nome}</h2>
+          <h2 id={`categoria-${categoria.id}`}>
+            {categoria.nome} <small>({categoria.tipo === 'bevande' ? 'Bevande' : 'Cibo'})</small>
+          </h2>
 
           {categoria.voci.length === 0 ? (
             <p>Nessuna voce.</p>
@@ -83,13 +92,20 @@ export default async function PaginaMenuAdmin() {
           </p>
 
           <details>
-            <summary>Rinomina o sposta la categoria</summary>
+            <summary>Rinomina, sposta o cambia tipo</summary>
             <form action={aggiornaCategoria}>
               <input type="hidden" name="id" value={categoria.id} />
               <label>
                 Nome categoria
                 <input name="nome" defaultValue={categoria.nome} required />
               </label>
+            <label>
+              Tipo (sul sito: cibo nella prima riga, bevande nella seconda)
+              <select name="tipo" defaultValue={categoria.tipo}>
+                <option value="cibo">Cibo</option>
+                <option value="bevande">Bevande</option>
+              </select>
+            </label>
               <label>
                 Posizione (numero basso = più in alto)
                 <input type="number" name="ordine" defaultValue={categoria.ordine} />

@@ -66,7 +66,7 @@ export function getPopup(): Popup {
 
 export function getCategorie(): Categoria[] {
   return db
-    .prepare('SELECT id, nome, ordine FROM categorie ORDER BY ordine, nome')
+    .prepare('SELECT id, nome, ordine, tipo FROM categorie ORDER BY ordine, nome')
     .all() as Categoria[]
 }
 
