@@ -23,8 +23,13 @@ export function Popup({
   const chiave = `${titolo}|${messaggio ?? ''}`
 
   useEffect(() => {
-    if (sessionStorage.getItem(CHIAVE_STORAGE) !== chiave) {
-      dialogo.current?.showModal()
+    const d = dialogo.current
+    if (d && sessionStorage.getItem(CHIAVE_STORAGE) !== chiave) {
+      d.showModal()
+      // showModal mette il focus sulla ×, che apparirebbe selezionata come se ci
+      // si fosse arrivati col Tab: lo spostiamo sulla finestra stessa.
+      // Il Tab porta comunque alla × ed Esc chiude come prima.
+      d.focus()
     }
   }, [chiave])
 
@@ -33,6 +38,7 @@ export function Popup({
   return (
     <dialog
       ref={dialogo}
+      tabIndex={-1}
       className="db-popup"
       onClose={ricordaChiusura}
       onClick={(e) => { if (e.target === dialogo.current) dialogo.current?.close() }}
