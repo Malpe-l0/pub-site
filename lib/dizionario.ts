@@ -96,7 +96,6 @@ const it = {
     piedi: 'a piedi',
     areaBlu: 'Parcheggi Area Blu.',
     apriParcheggio: 'apri su Maps',
-    duomo: 'Duomo',
   },
   eventi: {
     titolo: 'Eventi',
@@ -203,7 +202,6 @@ const en: typeof it = {
     piedi: 'walk',
     areaBlu: 'Area Blu car parks.',
     apriParcheggio: 'open in Maps',
-    duomo: 'Cathedral',
   },
   eventi: {
     titolo: 'Events',
