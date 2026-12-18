@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { CategoriaConVoci } from '@/lib/tipi'
 import { prezzoVoce } from '@/lib/prezzi'
 
@@ -34,6 +34,16 @@ export function CartaMenu({ categorie, etichette }: {
   const tendina = useRef<HTMLDialogElement>(null)
   const apriTendina = useRef<HTMLButtonElement>(null)
   const [aperta, setAperta] = useState(false)
+  // Con la tendina aperta la pagina sotto non scorre: così la barra degli indirizzi del
+  // browser (Firefox e Safari su iPhone) non si nasconde né ricompare mentre si sceglie,
+  // e non cambia l'altezza della schermata sotto la tendina.
+  useEffect(() => {
+    if (!aperta) return
+    const html = document.documentElement
+    const prima = html.style.overflow
+    html.style.overflow = 'hidden'
+    return () => { html.style.overflow = prima }
+  }, [aperta])
   const corrente = filtri[attivo] ?? filtri[0]
   if (!corrente) return null
 
@@ -81,7 +91,8 @@ export function CartaMenu({ categorie, etichette }: {
     </div>
     <dialog ref={tendina} className="db-tendina" aria-label={etichette.categoria} onClose={() => setAperta(false)}
       onClick={(e) => { if (e.target === e.currentTarget) chiudi() }}>
-      <div className="db-tendina-foglio">
+      {/* Il focus va sul foglio, non sulla ×: niente riquadro di focus all'apertura col dito. */}
+      <div className="db-tendina-foglio" tabIndex={-1} autoFocus>
         <div className="db-tendina-testa">
           <span aria-hidden className="db-tendina-maniglia" />
           <button type="button" className="db-tendina-chiudi" onClick={chiudi} aria-label={etichette.chiudi}>×</button>
