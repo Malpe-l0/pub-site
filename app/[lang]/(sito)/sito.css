@@ -158,6 +158,9 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 @media (max-width: 859px) {
   /* Da telefono la barra non segue lo scorrimento: resta in cima alla pagina. */
   .db-header { position: relative; }
+  /* Senza barra fissa, i link alle sezioni (#menu, #dove...) le portano in cima allo
+     schermo: lo spazio riservato alla barra del desktop lascerebbe vedere la sezione prima. */
+  html:has(.db-sito) { scroll-padding-top: env(safe-area-inset-top, 0px); }
   .db-nav-row { grid-template-columns: minmax(0, 1fr) auto; padding: 0 max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px)); }
   .db-nav-links { display: none; }
   .db-burger { display: grid; }
