@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import type { CategoriaConVoci } from '@/lib/tipi'
 import { prezzoVoce } from '@/lib/prezzi'
 
@@ -31,19 +32,47 @@ export function CartaMenu({ categorie, etichette }: {
   const [attivo, setAttivo] = useState(0)
   const barraFiltri = useRef<HTMLDivElement>(null)
   const voci = useRef<HTMLDivElement>(null)
-  const tendina = useRef<HTMLDialogElement>(null)
+  const tendina = useRef<HTMLDivElement>(null)
+  const foglio = useRef<HTMLDivElement>(null)
+  const [posizione, setPosizione] = useState<{ top: number; alto: number } | null>(null)
+  const [contenitore, setContenitore] = useState<Element | null>(null)
   const apriTendina = useRef<HTMLButtonElement>(null)
   const [aperta, setAperta] = useState(false)
   // Con la tendina aperta la pagina sotto non scorre: così la barra degli indirizzi del
-  // browser (Firefox e Safari su iPhone) non si nasconde né ricompare mentre si sceglie,
-  // e non cambia l'altezza della schermata sotto la tendina.
+  // browser (Firefox e Safari su iPhone) non si nasconde né ricompare mentre si sceglie.
+  // Tendina e velo non sono "fixed" ma posizionati nella pagina, appoggiati al fondo di ciò
+  // che si vede: Firefox su iPhone, con la sua barra in basso nascosta, ritaglia gli
+  // elementi fissi all'altezza della schermata con la barra e lascerebbe scoperta una
+  // striscia. Nella pagina invece fondo crema e velo continuano fin sotto il bordo.
   useEffect(() => {
     if (!aperta) return
     const html = document.documentElement
+    const pulsanteApri = apriTendina.current
     const prima = html.style.overflow
     html.style.overflow = 'hidden'
-    return () => { html.style.overflow = prima }
+    const appoggia = () => {
+      const alto = Math.max(window.innerHeight, window.visualViewport?.height ?? 0)
+      const h = tendina.current?.offsetHeight ?? 0
+      setPosizione({ top: window.scrollY + alto - h, alto })
+    }
+    appoggia()
+    const tasto = (e: KeyboardEvent) => { if (e.key === 'Escape') setAperta(false) }
+    window.addEventListener('keydown', tasto)
+    window.addEventListener('resize', appoggia)
+    window.visualViewport?.addEventListener('resize', appoggia)
+    return () => {
+      html.style.overflow = prima
+      window.removeEventListener('keydown', tasto)
+      window.removeEventListener('resize', appoggia)
+      window.visualViewport?.removeEventListener('resize', appoggia)
+      pulsanteApri?.focus({ preventScroll: true })
+    }
   }, [aperta])
+  // Il foglio prende il focus quando è visibile, cioè dopo che è stato posizionato.
+  const posizionata = posizione !== null
+  useEffect(() => {
+    if (aperta && posizionata) foglio.current?.focus({ preventScroll: true })
+  }, [aperta, posizionata])
   const corrente = filtri[attivo] ?? filtri[0]
   if (!corrente) return null
 
@@ -60,7 +89,7 @@ export function CartaMenu({ categorie, etichette }: {
       if (inizio < fissa) window.scrollTo({ top: window.scrollY + inizio - fissa - 16 })
     })
   }
-  const chiudi = () => tendina.current?.close()
+  const chiudi = () => setAperta(false)
   const pulsante = (f: Filtro) => {
     const i = filtri.indexOf(f)
     return (
@@ -83,39 +112,43 @@ export function CartaMenu({ categorie, etichette }: {
       ))}
       {/* Da telefono: un solo pulsante con la categoria scelta, che apre la tendina. */}
       <button ref={apriTendina} type="button" className="db-filtri-scelta" aria-haspopup="dialog" aria-expanded={aperta}
-        onClick={() => { tendina.current?.showModal(); setAperta(true) }}>
+        onClick={(e) => { setContenitore(e.currentTarget.closest('.db-sito')); setPosizione(null); setAperta(true) }}>
         <span className="db-filtri-scelta-etichetta">{etichette.categoria}</span>
         <span className="db-filtri-scelta-nome">{corrente.nome}</span>
         <span aria-hidden className="db-filtri-scelta-freccia">▾</span>
       </button>
     </div>
-    <dialog ref={tendina} className="db-tendina" aria-label={etichette.categoria} onClose={() => setAperta(false)}
-      onClick={(e) => { if (e.target === e.currentTarget) chiudi() }}>
+    {aperta && contenitore && createPortal(<>
+      <div className="db-tendina-velo" aria-hidden onClick={chiudi}
+        style={posizione ? { top: posizione.top - posizione.alto, height: posizione.alto * 3 } : undefined} />
       {/* Il focus va sul foglio, non sulla ×: niente riquadro di focus all'apertura col dito. */}
-      <div className="db-tendina-foglio" tabIndex={-1} autoFocus>
-        <div className="db-tendina-testa">
-          <span aria-hidden className="db-tendina-maniglia" />
-          <button type="button" className="db-tendina-chiudi" onClick={chiudi} aria-label={etichette.chiudi}>×</button>
+      <div ref={tendina} role="dialog" aria-modal="true" aria-label={etichette.categoria} className="db-tendina"
+        style={posizione ? { top: posizione.top } : { visibility: 'hidden' }}>
+        <div ref={foglio} className="db-tendina-foglio" tabIndex={-1}>
+          <div className="db-tendina-testa">
+            <span aria-hidden className="db-tendina-maniglia" />
+            <button type="button" className="db-tendina-chiudi" onClick={chiudi} aria-label={etichette.chiudi}>×</button>
+          </div>
+          {gruppi.map((g) => g.filtri.length > 0 && (
+            <section key={g.titolo} aria-label={g.titolo}>
+              <h3 className="db-tendina-gruppo">{g.titolo}</h3>
+              <ul>
+                {g.filtri.map((f) => {
+                  const i = filtri.indexOf(f)
+                  return (
+                    <li key={`${f.nome}-${i}`}>
+                      <button type="button" aria-current={f === corrente ? 'true' : undefined} onClick={() => { scegli(i); chiudi() }}>
+                        {f.nome}
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          ))}
         </div>
-        {gruppi.map((g) => g.filtri.length > 0 && (
-          <section key={g.titolo} aria-label={g.titolo}>
-            <h3 className="db-tendina-gruppo">{g.titolo}</h3>
-            <ul>
-              {g.filtri.map((f) => {
-                const i = filtri.indexOf(f)
-                return (
-                  <li key={`${f.nome}-${i}`}>
-                    <button type="button" aria-current={f === corrente ? 'true' : undefined} onClick={() => { scegli(i); chiudi() }}>
-                      {f.nome}
-                    </button>
-                  </li>
-                )
-              })}
-            </ul>
-          </section>
-        ))}
       </div>
-    </dialog>
+    </>, contenitore)}
     <div ref={voci} id="db-menu-voci" className="db-menu-gruppi" aria-live="polite">
       {corrente.categorie.map((c) => (
         <section key={c.id} className="db-menu-gruppo" aria-labelledby={`db-cat-${c.id}`}>
