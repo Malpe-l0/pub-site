@@ -68,35 +68,35 @@ db.prepare(
 
 // --- menu ---
 
-const categoria = db.prepare('INSERT INTO categorie (nome, ordine) VALUES (?, ?)')
+const categoria = db.prepare('INSERT INTO categorie (nome, ordine, tipo) VALUES (?, ?, ?)')
 const voce = db.prepare(
   `INSERT INTO voci_menu (nome, descrizione, prezzo_centesimi, categoria_id, disponibile, ordine)
    VALUES (?, ?, ?, ?, 1, ?)`
 )
 
-const spina = categoria.run('Birre alla spina', 0).lastInsertRowid
+const spina = categoria.run('Birre alla spina', 0, 'bevande').lastInsertRowid
 voce.run('Guinness', 'Stout irlandese, pinta', 600, spina, 0)
 voce.run('Kilkenny', 'Red ale cremosa, pinta', 600, spina, 1)
 voce.run('IPA della casa', 'Artigianale locale, 0,4 l', 550, spina, 2)
 voce.run('Lager', 'Chiara, 0,4 l', 450, spina, 3)
 
-const bottiglia = categoria.run('Birre in bottiglia', 1).lastInsertRowid
+const bottiglia = categoria.run('Birre in bottiglia', 1, 'bevande').lastInsertRowid
 voce.run('Chimay Bleue', 'Trappista belga, 33 cl', 650, bottiglia, 0)
 voce.run('Fuller’s London Pride', 'Ale inglese, 50 cl', 700, bottiglia, 1)
 voce.run('Weihenstephaner', 'Weiss bavarese, 50 cl', 600, bottiglia, 2)
 
-const panini = categoria.run('Panini & burger', 2).lastInsertRowid
+const panini = categoria.run('Panini & burger', 2, 'cibo').lastInsertRowid
 voce.run('Chelsea burger', 'Manzo 200 g, cheddar, bacon, salsa della casa', 950, panini, 0)
 voce.run('Pulled pork', 'Maiale sfilacciato, coleslaw, BBQ', 900, panini, 1)
 voce.run('Club sandwich', 'Pollo, uovo, bacon, triplo strato', 850, panini, 2)
 voce.run('Veggie burger', 'Burger di ceci, verdure grigliate', 800, panini, 3)
 
-const fritti = categoria.run('Fritti', 3).lastInsertRowid
+const fritti = categoria.run('Fritti', 3, 'cibo').lastInsertRowid
 voce.run('Fish & chips', 'Merluzzo in pastella di birra, patatine', 1000, fritti, 0)
 voce.run('Onion rings', 'Anelli di cipolla, salsa cheddar', 500, fritti, 1)
 voce.run('Patatine rustiche', 'Con buccia, doppia cottura', 400, fritti, 2)
 
-const dolci = categoria.run('Dolci', 4).lastInsertRowid
+const dolci = categoria.run('Dolci', 4, 'cibo').lastInsertRowid
 voce.run('Cheesecake', 'Ai frutti di bosco', 500, dolci, 0)
 voce.run('Brownie', 'Cioccolato fondente, gelato alla vaniglia', 550, dolci, 1)
 

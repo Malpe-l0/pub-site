@@ -24,10 +24,13 @@ export type Popup = {
   dataFine: string | null
 }
 
+export type TipoCategoria = 'cibo' | 'bevande'
+
 export type Categoria = {
   id: number
   nome: string
   ordine: number
+  tipo: TipoCategoria
 }
 
 export type VoceMenu = {
