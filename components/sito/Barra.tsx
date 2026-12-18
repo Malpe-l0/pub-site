@@ -7,8 +7,10 @@ import { telefonoHref } from '@/lib/contatti'
 
 /**
  * dopoApertura: la voce compare nella barra solo dopo aver superato l'apertura,
- * dove c'è già il suo riquadro (Menu ed Eventi). eventi: la voce Eventi, che
- * anche nel menu da telefono compare solo dopo l'apertura.
+ * dove c'è già il suo riquadro (Menu ed Eventi). Nel menu da telefono le voci ci
+ * sono sempre: lì la barra non segue lo scorrimento, quindi il pulsante ≡ si apre
+ * solo in cima alla pagina, dove una voce "dopo l'apertura" non comparirebbe mai.
+ * eventi: la voce Eventi, che il piè di pagina non ripete.
  */
 export type VoceBarra = { testo: string; href: string; dopoApertura?: boolean; eventi?: boolean; attiva?: boolean }
 
@@ -105,7 +107,7 @@ export function Barra({ voci, t, lang, logo, nome, telefono, home }: {
       </div>
       {aperta && (
         <nav id="db-menu-mobile" className="db-mobile-nav" aria-label={t.principale}>
-          {voci.filter((v) => !v.eventi || oltre).map((v) => <a key={v.href} href={v.href} onClick={() => setAperta(false)}>{v.testo}</a>)}
+          {voci.map((v) => <a key={v.href} href={v.href} onClick={() => setAperta(false)}>{v.testo}</a>)}
         </nav>
       )}
     </header>
