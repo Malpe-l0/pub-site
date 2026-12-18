@@ -328,37 +328,21 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 .db-dove-dati dd { margin: 0; font: var(--text-body); font-size: 19px; white-space: pre-line; }
 .db-sito .db-dove-dati dd a { text-decoration: none; }
 .db-dove-azioni { display: flex; flex-wrap: wrap; gap: 12px; }
-/* Mappa disegnata: strade dai dati OpenStreetMap, nomi e segnaposti in HTML sopra il disegno. */
-.db-mappa { margin: 0; padding: var(--section-pad) var(--gutter); display: flex; flex-direction: column; gap: var(--space-5); justify-content: center; }
-.db-mappa-carta { position: relative; width: 100%; max-width: 560px; background: var(--surface-panel); border: var(--rule); overflow: hidden; }
-.db-mappa-carta svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.db-mappa-parco { fill: var(--dv-green-400); opacity: 0.22; }
-.db-mappa-piazza { fill: var(--dv-cream-200); }
-.db-mappa-edificio { fill: var(--dv-cream-300); }
-.db-mappa-area-p { fill: var(--dv-brass); opacity: 0.28; }
-.db-mappa-via, .db-mappa-viale, .db-mappa-emilia { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.db-mappa-via { stroke: var(--dv-cream-300); stroke-width: 3; }
-.db-mappa-viale { stroke: var(--dv-green-400); stroke-width: 6; }
-.db-mappa-emilia { stroke: var(--dv-green-700); stroke-width: 5; }
-.db-mappa-nome { position: absolute; font: var(--text-caps); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-2); white-space: nowrap; pointer-events: none; }
-.db-mappa-strada { font-family: var(--font-serif); font-weight: 400; font-style: italic; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: var(--dv-green-700); }
-.db-mappa-p { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--dv-brass); color: var(--dv-stout); font: var(--text-caps); font-size: 12px; letter-spacing: 0; line-height: 1; flex: none; }
-.db-mappa-carta .db-mappa-p { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 3px var(--surface-panel); }
-.db-mappa-pub { position: absolute; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 50%; background: var(--dv-green-800); display: grid; place-items: center; box-shadow: 0 0 0 3px var(--surface-panel), 0 6px 16px rgba(20, 17, 13, 0.25); }
-.db-mappa-pub img { width: 72%; height: auto; filter: brightness(0) invert(0.94) sepia(0.25); }
-.db-mappa-legenda { display: flex; flex-direction: column; gap: var(--space-3); max-width: 560px; }
-.db-mappa-legenda h3 { margin: 0; font: var(--text-caps); font-size: 12px; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--fg-2); }
-.db-mappa-legenda ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
-.db-mappa-legenda li { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-top: var(--rule); font: var(--text-body); }
-.db-mappa-legenda li:last-child { border-bottom: var(--rule); }
-.db-sito .db-mappa-legenda a { flex: 1; color: var(--fg-1); text-decoration: none; }
-.db-sito .db-mappa-legenda a:hover { color: var(--dv-green-700); text-decoration: underline; text-underline-offset: 3px; }
-.db-mappa-nota { color: var(--fg-2); }
-.db-mappa-min { font: var(--text-caps); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-2); white-space: nowrap; }
-.db-mappa-legenda p { margin: 0; font-size: 14px; color: var(--fg-2); }
-.db-mappa-osm { font-size: 12px; opacity: 0.8; }
-/* Una colonna sola (sotto 2 × 420px): la mappa segue il testo senza un secondo spazio di sezione. */
-@media (max-width: 899px) { .db-mappa { padding-top: 0; } .db-mappa-pub { width: 44px; height: 44px; } }
+/* Parcheggi vicini, accanto all'indirizzo (la mappa disegnata è stata tolta). */
+.db-parcheggi { padding: var(--section-pad) var(--gutter); display: flex; flex-direction: column; gap: var(--space-3); justify-content: center; max-width: 560px; }
+.db-parcheggi h3 { margin: 0; font: var(--text-caps); font-size: 12px; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--fg-2); }
+.db-parcheggi ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.db-parcheggi li { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-top: var(--rule); font: var(--text-body); }
+.db-parcheggi li:last-child { border-bottom: var(--rule); }
+.db-parcheggi-p { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--dv-brass); color: var(--dv-stout); font: var(--text-caps); font-size: 12px; letter-spacing: 0; line-height: 1; flex: none; }
+.db-sito .db-parcheggi a { flex: 1; color: var(--fg-1); text-decoration: none; }
+.db-sito .db-parcheggi a:hover { color: var(--dv-green-700); text-decoration: underline; text-underline-offset: 3px; }
+.db-parcheggi-nota { color: var(--fg-2); }
+.db-parcheggi-min { font: var(--text-caps); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-2); white-space: nowrap; }
+.db-parcheggi p { margin: 0; font-size: 14px; color: var(--fg-2); }
+
+@media (max-width: 899px) { .db-parcheggi { padding-top: 0; } }
+
 /* "Tutta la galleria →": da telefono la freccia diventa verticale (↓). */
 .db-freccia-giu { display: inline-block; }
 @media (max-width: 859px) { .db-freccia-giu { transform: rotate(90deg); } }

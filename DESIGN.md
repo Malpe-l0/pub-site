@@ -41,17 +41,15 @@ Galleria" (Claude Design, design system The Devonshire). Stili in
 
 - **Home**, in quest'ordine: apertura divisa Menu / Eventi, orari, racconto con
   foto, birre alla spina con il riquadro (Beer Board), menu con filtri, anteprima
-  della galleria, dove siamo (con la mappa disegnata dei parcheggi vicini), eventi, piede.
+  della galleria, dove siamo (con l'elenco dei parcheggi vicini), eventi, piede.
 - **Galleria**: barra chiara, foto in colonne (3/2/1) con vista ingrandita.
 - `/menu` e `/dove` portano alle sezioni della home.
 
-## Mappa di Dove siamo
+## Parcheggi di Dove siamo
 
-`components/sito/MappaDove.tsx`: strade, piazze e parcheggi ricavati da OpenStreetMap
-(tracciati in `mappaTracciati.ts`, in metri, nord in alto). Il pub è il logo nel cerchio
-verde; i 4 parcheggi Area Blu più vicini sono numerati e in legenda (link a Maps). I
-nomi sono in HTML sopra il disegno, così restano leggibili sul telefono. Nessun dato
-esterno a runtime: è un disegno fisso, da rifare solo se cambiano i parcheggi.
+`components/sito/ParcheggiDove.tsx`: accanto all'indirizzo, l'elenco dei 4 parcheggi
+Area Blu più vicini con i minuti a piedi e il link a Maps. La mappa disegnata è stata
+tolta: i parcheggi si aggiornano direttamente nell'elenco del componente.
 
 ## Dal pannello
 

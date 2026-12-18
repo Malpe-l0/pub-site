@@ -11,7 +11,7 @@ import { Barra, type VoceBarra } from '@/components/sito/Barra'
 import { filtriMenu } from '@/lib/filtri-menu'
 import { Piede } from '@/components/sito/Piede'
 import { fotoDelLocale } from '@/components/sito/foto'
-import { MappaDove } from '@/components/sito/MappaDove'
+import { ParcheggiDove } from '@/components/sito/ParcheggiDove'
 import { alternatiPagina, descrizioneSito, immagineCondivisione, urlSito } from '@/lib/seo'
 import { datiStrutturatiHome, jsonLd } from '@/lib/dati-strutturati'
 
@@ -242,7 +242,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             {imp.indirizzo && <a href={mappeHref(imp.indirizzo)} className="db-btn db-btn-green" rel="noopener noreferrer">{t.dove.apriMaps} {'↗\uFE0E'}</a>}
           </div>
         </div>
-        <MappaDove t={t.dove} lang={lang} logo={logo} nome={nome} />
+        <ParcheggiDove t={t.dove} lang={lang} />
       </section>
 
       {mostra.eventi && (
