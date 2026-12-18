@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return { title: dizionario(lang).menu.titolo, alternates: alternatiPagina(lang, '/menu') }
 }
 
-/** Pagina del menu completo, con il selettore delle categorie. La home ne mostra solo un'anteprima. */
+/** Pagina del menu completo: da PC con i filtri, da telefono una lista lunga con l'indice. La home ne mostra solo un'anteprima. */
 export default async function PaginaMenu({ params }: { params: Promise<{ lang: string }> }) {
   const lang = (await params).lang as Lang
   const t = dizionario(lang)
@@ -25,7 +25,7 @@ export default async function PaginaMenu({ params }: { params: Promise<{ lang: s
             <p>{t.menu.lede}</p>
           </header>
           {brand.sezioni.menu && carta.length > 0
-            ? <CartaMenu categorie={carta} etichette={{ cibo: t.menu.cibo, bevande: t.menu.bevande, categoria: t.menu.categoria, chiudi: t.menu.chiudi }} />
+            ? <CartaMenu categorie={carta} etichette={{ cibo: t.menu.cibo, bevande: t.menu.bevande, indice: t.menu.indice, suInCima: t.menu.suInCima }} />
             : <p className="db-voce-desc">{t.menu.inAggiornamento}</p>}
           <p className="db-allergeni">{t.menu.allergeni}</p>
           <a href={percorso(lang, '/')} className="db-sottolinea db-pagina-menu-torna">← {t.menu.torna}</a>

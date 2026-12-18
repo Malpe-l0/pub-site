@@ -1,7 +1,7 @@
 import { getImpostazioni } from '@/lib/dati'
 import { dizionario, percorso, type Lang } from '@/lib/dizionario'
 import { righeIndirizzo, telefonoHref } from '@/lib/contatti'
-import { BarraChiara, type VoceBarra } from './Barra'
+import { Barra, BarraChiara, type VoceBarra } from './Barra'
 import { LinkLegali } from './Piede'
 
 /** Guscio delle pagine interne (Menu, Galleria, Privacy, Cookie): barra chiara e piede pagina semplice del design. */
@@ -20,7 +20,10 @@ export function PaginaChiara({ lang, attiva, children }: { lang: Lang; attiva?: 
     ...(brand.sezioni.eventi ? [{ testo: t.nav.eventi, href: sezione('eventi') }] : []),
   ]
   return <>
-    <BarraChiara voci={voci} t={t.nav} lang={lang} logo={brand.logo || '/dabaffo/baffi.svg'} nome={nome} telefono={imp.telefono} home={home} indietro={t.galleria.tornaBreve} />
+    {/* La pagina del menu usa la stessa barra della home (fissa scorrendo, logo che sparisce, ≡ da telefono). */}
+    {attiva === 'menu'
+      ? <Barra voci={voci} t={t.nav} lang={lang} logo={brand.logo || '/dabaffo/baffi.svg'} nome={nome} telefono={imp.telefono} home={home} chiara />
+      : <BarraChiara voci={voci} t={t.nav} lang={lang} logo={brand.logo || '/dabaffo/baffi.svg'} nome={nome} telefono={imp.telefono} home={home} indietro={t.galleria.tornaBreve} />}
     {children}
     <footer className="db-footer db-footer-semplice">
       <span className="db-footer-nome">{nome}</span>
