@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, type MouseEvent } from 'react'
+import { useRef, useState } from 'react'
 import type { CategoriaConVoci } from '@/lib/tipi'
 import { prezzoVoce } from '@/lib/prezzi'
 
@@ -19,54 +19,29 @@ export function filtriMenu(categorie: CategoriaConVoci[]): Filtro[] {
 }
 
 /**
- * Menu del design: filtri dei cibi nella prima riga e delle bevande in quella sotto, tutti a sinistra (casella
- * "È una categoria di bevande" nel pannello), poi le categorie del filtro scelto.
+ * Menu del design: da PC i filtri dei cibi nella prima riga e delle bevande in quella sotto,
+ * tutti a sinistra (casella "È una categoria di bevande" nel pannello); da telefono una
+ * tendina "Categoria". Sotto, le categorie del filtro scelto.
  */
 export function CartaMenu({ categorie, etichette }: {
   categorie: CategoriaConVoci[]
-  etichette: { cibo: string; bevande: string }
+  etichette: { cibo: string; bevande: string; categoria: string; chiudi: string }
 }) {
   const filtri = filtriMenu(categorie)
   const [attivo, setAttivo] = useState(0)
   const barraFiltri = useRef<HTMLDivElement>(null)
   const voci = useRef<HTMLDivElement>(null)
+  const tendina = useRef<HTMLDialogElement>(null)
+  const apriTendina = useRef<HTMLButtonElement>(null)
+  const [aperta, setAperta] = useState(false)
   const corrente = filtri[attivo] ?? filtri[0]
   if (!corrente) return null
 
-  // Da telefono la riga dei filtri resta in alto (sticky, vedi sito.css): toccando un
-  // filtro la riga si sposta per mostrarlo e, se si è già scesi nella lista, la pagina
-  // torna all'inizio della nuova categoria, appena sotto la riga.
-  const scegli = (i: number, e: MouseEvent<HTMLButtonElement>) => {
+  // Da telefono la barra resta in alto (sticky, vedi sito.css): scegliendo un filtro,
+  // se si è già scesi nella lista, la pagina torna all'inizio della nuova categoria,
+  // appena sotto la barra.
+  const scegli = (i: number) => {
     setAttivo(i)
-    const riga = barraFiltri.current, bottone = e.currentTarget
-    if (riga && riga.scrollWidth > riga.clientWidth)
-      riga.scrollTo({ left: bottone.offsetLeft - (riga.clientWidth - bottone.offsetWidth) / 2, behavior: 'smooth' })
-    requestAnimationFrame(() => {
-      if (!riga || !voci.current) return
-      const fissa = getComputedStyle(riga).position === 'sticky' ? riga.getBoundingClientRect().bottom : 0
-      const inizio = voci.current.getBoundingClientRect().top
-      if (inizio < fissa) window.scrollTo({ top: window.scrollY + inizio - fissa - 16 })
-    })
-  }
-  const pulsante = (f: Filtro) => {
-    const i = filtri.indexOf(f)
-    return (
-      <button key={`${f.nome}-${i}`} type="button" aria-pressed={f === corrente} aria-controls="db-menu-voci"
-        className={`db-btn db-btn-sm ${f === corrente ? 'db-btn-green' : 'db-btn-outline'}`} onClick={(e) => scegli(i, e)}>
-        {f.nome}
-      </button>
-    )
-  }
-
-  const cibi = filtri.filter((f) => !f.bevanda)
-  const bevande = filtri.filter((f) => f.bevanda)
-  // Da telefono un interruttore Cibo | Bevande mostra solo i filtri di un gruppo,
-  // che vanno a capo: niente da scorrere di lato. Da PC si vedono entrambe le righe.
-  const passaA = (bevanda: boolean) => {
-    if (corrente.bevanda === bevanda) return
-    const primo = filtri.findIndex((f) => f.bevanda === bevanda)
-    if (primo < 0) return
-    setAttivo(primo)
     requestAnimationFrame(() => {
       const riga = barraFiltri.current
       if (!riga || !voci.current) return
@@ -75,18 +50,61 @@ export function CartaMenu({ categorie, etichette }: {
       if (inizio < fissa) window.scrollTo({ top: window.scrollY + inizio - fissa - 16 })
     })
   }
+  const chiudi = () => tendina.current?.close()
+  const pulsante = (f: Filtro) => {
+    const i = filtri.indexOf(f)
+    return (
+      <button key={`${f.nome}-${i}`} type="button" aria-pressed={f === corrente} aria-controls="db-menu-voci"
+        className={`db-btn db-btn-sm ${f === corrente ? 'db-btn-green' : 'db-btn-outline'}`} onClick={() => scegli(i)}>
+        {f.nome}
+      </button>
+    )
+  }
+  const gruppi = [
+    { titolo: etichette.cibo, filtri: filtri.filter((f) => !f.bevanda) },
+    { titolo: etichette.bevande, filtri: filtri.filter((f) => f.bevanda) },
+  ]
 
   return <>
     <div ref={barraFiltri} className="db-filtri">
-      {cibi.length > 0 && bevande.length > 0 && (
-        <div className="db-filtri-tipo" role="group" aria-label={`${etichette.cibo} / ${etichette.bevande}`}>
-          <button type="button" aria-pressed={!corrente.bevanda} onClick={() => passaA(false)}>{etichette.cibo}</button>
-          <button type="button" aria-pressed={corrente.bevanda} onClick={() => passaA(true)}>{etichette.bevande}</button>
-        </div>
-      )}
-      <div role="group" aria-label={etichette.cibo} className={`db-filtri-gruppo${corrente.bevanda ? ' db-filtri-altro' : ''}`}>{cibi.map(pulsante)}</div>
-      <div role="group" aria-label={etichette.bevande} className={`db-filtri-gruppo${corrente.bevanda ? '' : ' db-filtri-altro'}`}>{bevande.map(pulsante)}</div>
+      {/* Da PC: due righe a sinistra, cibi sopra e bevande sotto. */}
+      {gruppi.map((g) => g.filtri.length > 0 && (
+        <div key={g.titolo} role="group" aria-label={g.titolo} className="db-filtri-gruppo">{g.filtri.map(pulsante)}</div>
+      ))}
+      {/* Da telefono: un solo pulsante con la categoria scelta, che apre la tendina. */}
+      <button ref={apriTendina} type="button" className="db-filtri-scelta" aria-haspopup="dialog" aria-expanded={aperta}
+        onClick={() => { tendina.current?.showModal(); setAperta(true) }}>
+        <span className="db-filtri-scelta-etichetta">{etichette.categoria}</span>
+        <span className="db-filtri-scelta-nome">{corrente.nome}</span>
+        <span aria-hidden className="db-filtri-scelta-freccia">▾</span>
+      </button>
     </div>
+    <dialog ref={tendina} className="db-tendina" aria-label={etichette.categoria} onClose={() => setAperta(false)}
+      onClick={(e) => { if (e.target === e.currentTarget) chiudi() }}>
+      <div className="db-tendina-foglio">
+        <div className="db-tendina-testa">
+          <span aria-hidden className="db-tendina-maniglia" />
+          <button type="button" className="db-tendina-chiudi" onClick={chiudi} aria-label={etichette.chiudi}>×</button>
+        </div>
+        {gruppi.map((g) => g.filtri.length > 0 && (
+          <section key={g.titolo} aria-label={g.titolo}>
+            <h3 className="db-tendina-gruppo">{g.titolo}</h3>
+            <ul>
+              {g.filtri.map((f) => {
+                const i = filtri.indexOf(f)
+                return (
+                  <li key={`${f.nome}-${i}`}>
+                    <button type="button" aria-current={f === corrente ? 'true' : undefined} onClick={() => { scegli(i); chiudi() }}>
+                      {f.nome}
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </dialog>
     <div ref={voci} id="db-menu-voci" className="db-menu-gruppi" aria-live="polite">
       {corrente.categorie.map((c) => (
         <section key={c.id} className="db-menu-gruppo" aria-labelledby={`db-cat-${c.id}`}>

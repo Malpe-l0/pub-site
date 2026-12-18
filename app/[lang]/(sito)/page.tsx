@@ -178,7 +178,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <p>{copia('home.menuBlurb', t.menu.lede)}</p>
             </header>
             {carta.length > 0
-              ? <CartaMenu categorie={carta} etichette={{ cibo: t.menu.cibo, bevande: t.menu.bevande }} />
+              ? <CartaMenu categorie={carta} etichette={{ cibo: t.menu.cibo, bevande: t.menu.bevande, categoria: t.menu.categoria, chiudi: t.menu.chiudi }} />
               : <p className="db-voce-desc">{t.menu.inAggiornamento}</p>}
             <p className="db-allergeni">{t.menu.allergeni}</p>
           </div>
