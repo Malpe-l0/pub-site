@@ -4,20 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { CategoriaConVoci } from '@/lib/tipi'
 import { prezzoVoce } from '@/lib/prezzi'
-
-type Filtro = { nome: string; bevanda: boolean; categorie: CategoriaConVoci[] }
-
-/** Categorie con lo stesso "filtro" del pannello stanno sotto un solo pulsante, nell'ordine del menu. */
-export function filtriMenu(categorie: CategoriaConVoci[]): Filtro[] {
-  const filtri: Filtro[] = []
-  for (const c of categorie) {
-    const nome = c.gruppo || c.nome
-    const esistente = filtri.find((f) => f.nome === nome && f.bevanda === c.bevanda)
-    if (esistente) esistente.categorie.push(c)
-    else filtri.push({ nome, bevanda: c.bevanda, categorie: [c] })
-  }
-  return filtri
-}
+import { ancoraFiltro, filtriMenu, type Filtro } from '@/lib/filtri-menu'
 
 /**
  * Menu del design: da PC i filtri dei cibi nella prima riga e delle bevande in quella sotto,
@@ -30,6 +17,17 @@ export function CartaMenu({ categorie, etichette }: {
 }) {
   const filtri = filtriMenu(categorie)
   const [attivo, setAttivo] = useState(0)
+  // Dalla home si arriva qui con l'ancora del filtro scelto (es. /menu#drink).
+  useEffect(() => {
+    const leggi = () => {
+      const i = filtri.findIndex((f) => ancoraFiltro(f.nome) === decodeURIComponent(location.hash.slice(1)))
+      if (i >= 0) setAttivo(i)
+    }
+    leggi()
+    window.addEventListener('hashchange', leggi)
+    return () => window.removeEventListener('hashchange', leggi)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const barraFiltri = useRef<HTMLDivElement>(null)
   const voci = useRef<HTMLDivElement>(null)
   const tendina = useRef<HTMLDivElement>(null)

@@ -61,6 +61,8 @@ const it = {
     cibo: 'Da mangiare',
     bevande: 'Da bere',
     categoria: 'Categoria',
+    completo: 'Vedi il menu completo',
+    torna: 'Torna al sito',
     chiudi: 'Chiudi',
     allergeni:
       'Allergeni: se siete allergici o intolleranti a uno o più ingredienti, informate il nostro staff prima di ordinare.',
@@ -167,6 +169,8 @@ const en: typeof it = {
     cibo: 'Food',
     bevande: 'Drinks',
     categoria: 'Category',
+    completo: 'See the full menu',
+    torna: 'Back to the site',
     chiudi: 'Close',
     allergeni: 'Allergens: if you have an allergy or intolerance, please tell our staff before ordering.',
     inAggiornamento: 'The menu is being updated.',

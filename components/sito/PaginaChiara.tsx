@@ -4,8 +4,8 @@ import { righeIndirizzo, telefonoHref } from '@/lib/contatti'
 import { BarraChiara, type VoceBarra } from './Barra'
 import { LinkLegali } from './Piede'
 
-/** Guscio delle pagine interne (Galleria, Privacy, Cookie): barra chiara e piede pagina semplice del design. */
-export function PaginaChiara({ lang, attiva, children }: { lang: Lang; attiva?: 'galleria'; children: React.ReactNode }) {
+/** Guscio delle pagine interne (Menu, Galleria, Privacy, Cookie): barra chiara e piede pagina semplice del design. */
+export function PaginaChiara({ lang, attiva, children }: { lang: Lang; attiva?: 'galleria' | 'menu'; children: React.ReactNode }) {
   const t = dizionario(lang)
   const imp = getImpostazioni()
   const brand = imp.branding
@@ -14,7 +14,7 @@ export function PaginaChiara({ lang, attiva, children }: { lang: Lang; attiva?: 
   const sezione = (id: string) => percorso(lang, `/#${id}`)
   const voci: VoceBarra[] = [
     ...(brand.sezioni.birre && brand.birre.length > 0 ? [{ testo: t.nav.voci[0], href: sezione('birre') }] : []),
-    ...(brand.sezioni.menu ? [{ testo: t.nav.voci[1], href: sezione('menu') }] : []),
+    ...(brand.sezioni.menu ? [{ testo: t.nav.voci[1], href: percorso(lang, '/menu'), attiva: attiva === 'menu' }] : []),
     { testo: t.nav.voci[2], href: percorso(lang, '/galleria'), attiva: attiva === 'galleria' },
     { testo: t.nav.voci[3], href: sezione('dove') },
     ...(brand.sezioni.eventi ? [{ testo: t.nav.eventi, href: sezione('eventi') }] : []),

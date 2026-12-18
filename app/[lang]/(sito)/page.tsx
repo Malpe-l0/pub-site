@@ -8,7 +8,7 @@ import { eventiPerGiorno, giornoEvento, orarioEvento } from '@/lib/dataora'
 import { prezzoVoce } from '@/lib/prezzi'
 import { mappeHref, righeIndirizzo, telefonoHref } from '@/lib/contatti'
 import { Barra, type VoceBarra } from '@/components/sito/Barra'
-import { CartaMenu } from '@/components/sito/CartaMenu'
+import { ancoraFiltro, filtriMenu } from '@/lib/filtri-menu'
 import { Piede } from '@/components/sito/Piede'
 import { fotoDelLocale } from '@/components/sito/foto'
 import { MappaDove } from '@/components/sito/MappaDove'
@@ -54,7 +54,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
   const voci: VoceBarra[] = [
     ...(mostra.birre ? [{ testo: t.nav.voci[0], href: '#birre' }] : []),
-    ...(mostra.menu ? [{ testo: t.nav.voci[1], href: '#menu', dopoApertura: true }] : []),
+    ...(mostra.menu ? [{ testo: t.nav.voci[1], href: percorso(lang, '/menu'), dopoApertura: true }] : []),
     ...(mostra.galleria ? [{ testo: t.nav.voci[2], href: '#galleria' }] : []),
     { testo: t.nav.voci[3], href: '#dove' },
     ...(mostra.eventi ? [{ testo: t.nav.eventi, href: '#eventi', dopoApertura: true, eventi: true }] : []),
@@ -78,7 +78,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <div className="db-meta-testo">
             <h2>{t.apertura.menu}</h2>
             <p>{t.apertura.menuFrase}</p>
-            <a href="#menu" className="db-btn">{t.apertura.vediMenu}</a>
+            <a href={percorso(lang, '/menu')} className="db-btn">{t.apertura.vediMenu}</a>
           </div>
         </div>
         <div className="db-meta">
@@ -177,10 +177,30 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <h2>{copia('home.ilMenu', t.menu.titolo)}</h2>
               <p>{copia('home.menuBlurb', t.menu.lede)}</p>
             </header>
+            {/* Nella home solo un'anteprima: le categorie, ognuna porta alla pagina del menu già aperta lì. */}
             {carta.length > 0
-              ? <CartaMenu categorie={carta} etichette={{ cibo: t.menu.cibo, bevande: t.menu.bevande, categoria: t.menu.categoria, chiudi: t.menu.chiudi }} />
+              ? <div className="db-menu-anteprima">
+                  {[{ titolo: t.menu.cibo, bevanda: false }, { titolo: t.menu.bevande, bevanda: true }].map((g) => {
+                    const filtri = filtriMenu(carta).filter((f) => f.bevanda === g.bevanda)
+                    return filtri.length > 0 && (
+                      <div key={g.titolo} className="db-menu-anteprima-gruppo">
+                        <h3>{g.titolo}</h3>
+                        <ul>
+                          {filtri.map((f) => (
+                            <li key={f.nome}>
+                              <a href={`${percorso(lang, '/menu')}#${ancoraFiltro(f.nome)}`}>
+                                <span>{f.nome}</span>
+                                <span className="db-menu-anteprima-conta">{f.categorie.reduce((n, c) => n + c.voci.length, 0)}</span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )
+                  })}
+                </div>
               : <p className="db-voce-desc">{t.menu.inAggiornamento}</p>}
-            <p className="db-allergeni">{t.menu.allergeni}</p>
+            <div><a href={percorso(lang, '/menu')} className="db-btn db-btn-green">{t.menu.completo} <span aria-hidden="true">→</span></a></div>
           </div>
         </section>
       )}
