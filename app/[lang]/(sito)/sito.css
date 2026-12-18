@@ -298,16 +298,6 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 .db-voce-nome { margin: 0; font: 400 24px/1.15 var(--font-display); -webkit-text-stroke: 0.6px currentColor; }
 .db-voce-prezzo { font: var(--text-body); font-size: 19px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .db-voce-desc { margin: 0; font: var(--text-body); font-size: 16px; color: var(--fg-2); max-width: 56ch; text-wrap: pretty; }
-/* Anteprima del menu nella home: le categorie in due colonne, ognuna porta a /menu. */
-.db-menu-anteprima { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-8); }
-.db-menu-anteprima-gruppo h3 { margin: 0 0 8px; font: var(--text-caps); font-size: 13px; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--dv-green-700); }
-.db-menu-anteprima ul { margin: 0; padding: 0; list-style: none; border-top: var(--rule); }
-.db-menu-anteprima li a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; min-height: 56px; padding: 14px 0; border-bottom: var(--rule);
-  color: var(--fg-1); text-decoration: none; font: 400 clamp(24px, 2.4vw, 30px) / 1.15 var(--font-display); transition: color var(--dur) var(--ease); }
-.db-menu-anteprima li a:hover { color: var(--dv-green-700); }
-.db-menu-anteprima li a::after { content: '→'; font: var(--text-body); color: var(--dv-green-700); }
-.db-menu-anteprima-conta { margin-left: auto; font: var(--text-body); font-size: 15px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
-@media (max-width: 859px) { .db-menu-anteprima { grid-template-columns: 1fr; } }
 .db-pagina-menu { flex: 1; }
 .db-pagina-menu h1 { margin: 0; font: var(--text-display); letter-spacing: -0.005em; }
 .db-pagina-menu-torna { align-self: flex-start; }
