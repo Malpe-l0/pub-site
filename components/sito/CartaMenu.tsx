@@ -19,7 +19,7 @@ export function filtriMenu(categorie: CategoriaConVoci[]): Filtro[] {
 }
 
 /**
- * Menu del design: filtri dei cibi a sinistra e delle bevande a destra (casella
+ * Menu del design: filtri dei cibi nella prima riga e delle bevande in quella sotto, tutti a sinistra (casella
  * "È una categoria di bevande" nel pannello), poi le categorie del filtro scelto.
  */
 export function CartaMenu({ categorie, etichette }: {
@@ -58,10 +58,34 @@ export function CartaMenu({ categorie, etichette }: {
     )
   }
 
+  const cibi = filtri.filter((f) => !f.bevanda)
+  const bevande = filtri.filter((f) => f.bevanda)
+  // Da telefono un interruttore Cibo | Bevande mostra solo i filtri di un gruppo,
+  // che vanno a capo: niente da scorrere di lato. Da PC si vedono entrambe le righe.
+  const passaA = (bevanda: boolean) => {
+    if (corrente.bevanda === bevanda) return
+    const primo = filtri.findIndex((f) => f.bevanda === bevanda)
+    if (primo < 0) return
+    setAttivo(primo)
+    requestAnimationFrame(() => {
+      const riga = barraFiltri.current
+      if (!riga || !voci.current) return
+      const fissa = getComputedStyle(riga).position === 'sticky' ? riga.getBoundingClientRect().bottom : 0
+      const inizio = voci.current.getBoundingClientRect().top
+      if (inizio < fissa) window.scrollTo({ top: window.scrollY + inizio - fissa - 16 })
+    })
+  }
+
   return <>
     <div ref={barraFiltri} className="db-filtri">
-      <div role="group" aria-label={etichette.cibo} className="db-filtri-gruppo">{filtri.filter((f) => !f.bevanda).map(pulsante)}</div>
-      <div role="group" aria-label={etichette.bevande} className="db-filtri-gruppo">{filtri.filter((f) => f.bevanda).map(pulsante)}</div>
+      {cibi.length > 0 && bevande.length > 0 && (
+        <div className="db-filtri-tipo" role="group" aria-label={`${etichette.cibo} / ${etichette.bevande}`}>
+          <button type="button" aria-pressed={!corrente.bevanda} onClick={() => passaA(false)}>{etichette.cibo}</button>
+          <button type="button" aria-pressed={corrente.bevanda} onClick={() => passaA(true)}>{etichette.bevande}</button>
+        </div>
+      )}
+      <div role="group" aria-label={etichette.cibo} className={`db-filtri-gruppo${corrente.bevanda ? ' db-filtri-altro' : ''}`}>{cibi.map(pulsante)}</div>
+      <div role="group" aria-label={etichette.bevande} className={`db-filtri-gruppo${corrente.bevanda ? '' : ' db-filtri-altro'}`}>{bevande.map(pulsante)}</div>
     </div>
     <div ref={voci} id="db-menu-voci" className="db-menu-gruppi" aria-live="polite">
       {corrente.categorie.map((c) => (
