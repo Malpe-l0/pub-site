@@ -292,7 +292,8 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 .db-menu-voci { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
 .db-voce { display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-top: var(--rule); }
 .db-voce-riga { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.db-voce-nome { margin: 0; font: var(--text-body); font-size: 22px; font-weight: 600; }
+/* Nomi dei piatti in tondo, non in grassetto: li distingue la dimensione rispetto alla descrizione. */
+.db-voce-nome { margin: 0; font: var(--text-body); font-size: 22px; font-weight: 400; color: var(--fg-1, inherit); }
 .db-voce-prezzo { font: var(--text-body); font-size: 22px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .db-voce-desc { margin: 0; font: var(--text-body); font-size: 18px; color: var(--fg-2); max-width: 52ch; text-wrap: pretty; }
 /* Anteprima del menu nella home: le categorie in due colonne, ognuna porta a /menu. */
