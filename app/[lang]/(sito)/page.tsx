@@ -8,7 +8,7 @@ import { eventiPerGiorno, giornoEvento, orarioEvento } from '@/lib/dataora'
 import { prezzoVoce } from '@/lib/prezzi'
 import { mappeHref, righeIndirizzo, telefonoHref } from '@/lib/contatti'
 import { Barra, type VoceBarra } from '@/components/sito/Barra'
-import { ancoraFiltro, filtriMenu } from '@/lib/filtri-menu'
+import { filtriMenu } from '@/lib/filtri-menu'
 import { Piede } from '@/components/sito/Piede'
 import { fotoDelLocale } from '@/components/sito/foto'
 import { MappaDove } from '@/components/sito/MappaDove'
@@ -41,6 +41,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const menu = getMenuPubblico().filter((c) => c.voci.length > 0)
   const riquadro = brand.riquadroCategoria ? menu.find((c) => c.id === brand.riquadroCategoria) : undefined
   const carta = menu.filter((c) => c !== riquadro)
+  const filtriCibo = filtriMenu(carta).filter((f) => !f.bevanda)
+  const vetrina = filtriCibo.find((f) => /hamburger|burger/i.test(f.nome)) ?? filtriCibo[0]
   const eventi = brand.sezioni.eventi ? getEventiFuturi() : []
   // Senza servizi attivi la sezione non compare, anche se è abilitata in Aspetto e testi.
   const servizi = brand.sezioni.servizi ? getServiziAttivi() : []
@@ -177,27 +179,27 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <h2>{copia('home.ilMenu', t.menu.titolo)}</h2>
               <p>{copia('home.menuBlurb', t.menu.lede)}</p>
             </header>
-            {/* Nella home solo un'anteprima: le categorie, ognuna porta alla pagina del menu già aperta lì. */}
-            {carta.length > 0
-              ? <div className="db-menu-anteprima">
-                  {[{ titolo: t.menu.cibo, bevanda: false }, { titolo: t.menu.bevande, bevanda: true }].map((g) => {
-                    const filtri = filtriMenu(carta).filter((f) => f.bevanda === g.bevanda)
-                    return filtri.length > 0 && (
-                      <div key={g.titolo} className="db-menu-anteprima-gruppo">
-                        <h3>{g.titolo}</h3>
-                        <ul>
-                          {filtri.map((f) => (
-                            <li key={f.nome}>
-                              <a href={`${percorso(lang, '/menu')}#${ancoraFiltro(f.nome)}`}>
-                                <span>{f.nome}</span>
-                                <span className="db-menu-anteprima-conta">{f.categorie.reduce((n, c) => n + c.voci.length, 0)}</span>
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )
-                  })}
+            {/* Nella home solo un assaggio: gli hamburger (o, se non ci sono, il primo filtro dei
+                cibi), poi il pulsante per la pagina del menu completo. */}
+            {vetrina
+              ? <div className="db-menu-gruppi">
+                  {vetrina.categorie.map((c) => (
+                    <section key={c.id} className="db-menu-gruppo" aria-labelledby={`db-home-cat-${c.id}`}>
+                      <h3 id={`db-home-cat-${c.id}`}>{c.nome}</h3>
+                      {c.nota && <p className="db-menu-nota">{c.nota}</p>}
+                      <ul className="db-menu-voci">
+                        {c.voci.map((v) => (
+                          <li key={v.id} className="db-voce">
+                            <div className="db-voce-riga">
+                              <h4 className="db-voce-nome">{v.nome}</h4>
+                              <span className="db-voce-prezzo">{prezzoVoce(v)}</span>
+                            </div>
+                            {v.descrizione && <p className="db-voce-desc">{v.descrizione}</p>}
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ))}
                 </div>
               : <p className="db-voce-desc">{t.menu.inAggiornamento}</p>}
             <div><a href={percorso(lang, '/menu')} className="db-btn db-btn-green">{t.menu.completo} <span aria-hidden="true">→</span></a></div>
