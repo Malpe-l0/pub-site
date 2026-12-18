@@ -1,4 +1,5 @@
 {$SITE_DOMAIN} {
+  encode zstd gzip
   request_body {
     max_size 45MB
   }
@@ -6,4 +7,10 @@
     header_up X-Real-IP {remote_host}
     header_up X-Forwarded-Host {host}
   }
+}
+
+# www.dominio.it porta all'indirizzo principale. Caddy ottiene il certificato
+# anche per www, quindi serve un record DNS www che punti allo stesso server.
+www.{$SITE_DOMAIN} {
+  redir https://{$SITE_DOMAIN}{uri} permanent
 }
