@@ -168,9 +168,10 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
   .db-logo-nome { font-size: 38px; }
   .db-logo-dal { font-size: 15px; }
 }
-/* Pagina del menu: la barra della home su fondo crema. Occupa il suo spazio in cima
-   (non c'è un'apertura sotto) e resta fissa scorrendo; voci, ≡ e logo verdi. */
-.db-header-pagina { height: auto; }
+/* Pagina del menu: la barra della home su fondo crema. Come nella home galleggia sopra
+   la pagina (nessuna fascia separata): la pagina parte dall'alto e lascia spazio a barra
+   e logo; scorrendo il logo sparisce e compare il vetro. Voci, ≡ e logo verdi. */
+.db-menu.db-pagina-menu { border-top: 0; padding-top: calc(var(--sicura-alto) + var(--nav-h) + 100px + var(--section-pad)); }
 .db-sito .db-header-pagina .db-logo, .db-sito .db-header-pagina .db-logo:hover { color: var(--dv-green-800); text-shadow: none; }
 .db-header-pagina .db-logo img { filter: brightness(0) invert(26%) sepia(22%) saturate(700%) hue-rotate(82deg); }
 /* Con il menu da telefono aperto il fondo è verde: Chiama torna crema come nella home. */
