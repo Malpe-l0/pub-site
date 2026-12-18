@@ -19,7 +19,7 @@ export function filtriMenu(categorie: CategoriaConVoci[]): Filtro[] {
 }
 
 /**
- * Menu del design: filtri dei cibi a sinistra e delle bevande a destra (casella
+ * Menu del design: filtri dei cibi nella prima riga e delle bevande in quella sotto, tutti a sinistra (casella
  * "È una categoria di bevande" nel pannello), poi le categorie del filtro scelto.
  */
 export function CartaMenu({ categorie, etichette }: {

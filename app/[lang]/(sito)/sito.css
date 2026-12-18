@@ -246,9 +246,9 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
 
 /* ---------- Menu ---------- */
 .db-menu { background: var(--surface-panel); padding: var(--section-pad) var(--gutter); border-top: var(--rule); }
-.db-filtri { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px 40px; }
+/* Filtri tutti a sinistra: i cibi nella prima riga, le bevande in quella sotto. */
+.db-filtri { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 10px; }
 .db-filtri-gruppo { display: flex; flex-wrap: wrap; gap: 8px; }
-.db-filtri-gruppo + .db-filtri-gruppo { justify-content: flex-end; }
 /* Da telefono i filtri stanno su una riga che scorre di lato e resta in alto mentre si
    scorre il menu. Il fondo è pieno: su iPhone Safari usa quel colore anche sotto
    l'orologio, così non si vede il contenuto nitido dietro. */
@@ -257,7 +257,6 @@ body:has(.db-sito) { margin: 0; background: var(--dv-cream-100); }
     overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; background: var(--surface-panel); border-bottom: var(--rule); }
   .db-filtri::-webkit-scrollbar { display: none; }
   .db-filtri-gruppo { flex: none; flex-wrap: nowrap; }
-  .db-filtri-gruppo + .db-filtri-gruppo { justify-content: flex-start; }
   .db-filtri .db-btn { flex: none; white-space: nowrap; }
 }
 .db-menu-gruppi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--space-7) var(--space-8); align-items: start; }
